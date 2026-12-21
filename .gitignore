@@ -1,0 +1,15 @@
+node_modules/
+.next/
+dist/
+*.log
+*.tsbuildinfo
+.env*
+.vercel
+.DS_Store
+.screenshots/
+
+# Per-sentence audio pieces for the ear check (scripts/audio/render-edge.py). Regenerable; the joined clips in public/hsk/audio
+# ARE committed (the app serves them).
+.audio-pieces/
+# The key-free blind re-solve sheet is a working file; the solver's answers (scripts/pack/blind-resolve.json) are committed.
+scripts/pack/blind-sheet.json
