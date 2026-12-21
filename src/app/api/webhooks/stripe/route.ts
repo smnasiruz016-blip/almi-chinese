@@ -227,31 +227,18 @@ export async function POST(request: Request): Promise<NextResponse> {
   // Raw body required for signature verification — do NOT JSON.parse first.
   const rawBody = await request.text();
 
-  let event: Stripe.Event;
-  // Accept EITHER an almi-billing-router HMAC (a forwarded event) OR a direct Stripe signature.
-  if (verifyRouterSignature(rawBody, request.headers.get("x-almi-router-signature"))) {
-    event = JSON.parse(rawBody) as Stripe.Event; // trusted via the router's per-product HMAC
-  } else {
-    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-    if (!webhookSecret || webhookSecret.length < 10) {
-      console.error(`${logPrefix()} STRIPE_WEBHOOK_SECRET not configured`);
-      return new NextResponse("Webhook secret not configured", { status: 500 });
-    }
-    const sig = request.headers.get("stripe-signature");
-    if (!sig) {
-      console.error(`${logPrefix()} missing stripe-signature header`);
-      return new NextResponse("Missing signature", { status: 400 });
-    }
-    const stripe = getStripeClient();
-    try {
-      event = stripe.webhooks.constructEvent(rawBody, sig, webhookSecret);
-    } catch (err) {
-      console.error(`${logPrefix()} signature verification failed:`, {
-        message: err instanceof Error ? err.message : String(err),
-      });
-      return new NextResponse("Invalid signature", { status: 400 });
-    }
+  // Payments reach AlmiChinese ONLY through almi-billing-router (owner, 22 Dec 2026: one shared Stripe account, no account of
+  // its own). The router verifies Stripe's signature and forwards the event signed with this product's HMAC. There is no
+  // direct-Stripe path and no STRIPE_WEBHOOK_SECRET here: an unsigned or Stripe-signed request is refused.
+  if (!process.env.ROUTER_WEBHOOK_SECRET) {
+    console.error(`${logPrefix()} ROUTER_WEBHOOK_SECRET not configured`);
+    return new NextResponse("Router secret not configured", { status: 500 });
   }
+  if (!verifyRouterSignature(rawBody, request.headers.get("x-almi-router-signature"))) {
+    console.error(`${logPrefix()} refused: not signed by almi-billing-router`);
+    return new NextResponse("Invalid signature", { status: 400 });
+  }
+  const event = JSON.parse(rawBody) as Stripe.Event; // trusted via the router's per-product HMAC
 
   if (await alreadyProcessed(event.id)) {
     console.log(`${logPrefix()} already processed, skipping`, {

@@ -5,7 +5,8 @@ import { isOwner } from "@/lib/auth/owner-check";
 // the "AlmiChinese Pro" product in the shared AlmiWorld Stripe account.
 // Until set, billing is disabled at runtime by isBillingEnabled().
 export const STRIPE_PRICE_MONTHLY = process.env.STRIPE_PRICE_ID_MONTHLY ?? "";
-export const STRIPE_PRICE_YEARLY = process.env.STRIPE_PRICE_ID_YEARLY ?? "";
+// One plan only ($12/month). No yearly price exists, so no yearly env is read; "" makes every yearly request fail closed.
+export const STRIPE_PRICE_YEARLY = "";
 
 export type PlanKey = "FREE" | "PRO_MONTHLY" | "PRO_YEARLY";
 

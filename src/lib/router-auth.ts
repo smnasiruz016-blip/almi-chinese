@@ -2,8 +2,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 // Accept events forwarded by almi-billing-router (the consolidated Stripe webhook). Scheme mirrors
 // Stripe's: header "X-Almi-Router-Signature: t=<unix>,v1=<hex>", HMAC-SHA256 of `${t}.${rawBody}`
-// with ROUTER_WEBHOOK_SECRET, 5-minute replay guard. Returns false (fall back to Stripe verify) on
-// any problem — never throws.
+// with ROUTER_WEBHOOK_SECRET, 5-minute replay guard. Returns false on any problem (the webhook
+// then refuses the request; there is no direct-Stripe fallback) — never throws.
 export function verifyRouterSignature(rawBody: string, header: string | null): boolean {
   const secret = process.env.ROUTER_WEBHOOK_SECRET;
   if (!secret || !header) return false;

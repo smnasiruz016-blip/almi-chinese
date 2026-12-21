@@ -16,15 +16,27 @@ export async function GET(): Promise<NextResponse> {
     }
   let approvedReviews: number | null = null;
   let dbError: string | null = null;
+  let db: "ok" | "error" = "error";
+  let tables: number | null = null;
+  let migrationsApplied: number | null = null;
   try {
-    approvedReviews = await prisma.review.count({ where: { approved: true } });
+    // Counts only: never a host, a URL or an error message (public endpoint).
+    const t = await prisma.$queryRaw<{ n: bigint }[]>`SELECT count(*)::bigint AS n FROM information_schema.tables WHERE table_schema = current_schema() AND table_type = 'BASE TABLE'`;
+    tables = Number(t[0]?.n ?? 0);
+    db = "ok";
+    const hasMig = await prisma.$queryRaw<{ n: bigint }[]>`SELECT count(*)::bigint AS n FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = '_prisma_migrations'`;
+    if (Number(hasMig[0]?.n ?? 0) > 0) {
+      const m = await prisma.$queryRaw<{ n: bigint }[]>`SELECT count(*)::bigint AS n FROM "_prisma_migrations" WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL`;
+      migrationsApplied = Number(m[0]?.n ?? 0);
+    } else migrationsApplied = 0;
+    if (migrationsApplied > 0) approvedReviews = await prisma.review.count({ where: { approved: true } });
   } catch (e) {
     // Public endpoint: only the error CLASS goes out (a Prisma message can name the database host); the full text goes to the log.
     console.error("[status] database check failed", e);
     dbError = e instanceof Error ? e.name : "db error";
   }
   return NextResponse.json(
-    { ok: true, product: "almi-chinese", packVersion: BUNDLE.packVersion, itemsActive: BUNDLE.items.length, items, approvedReviews, dbError },
+    { ok: true, product: "almi-chinese", packVersion: BUNDLE.packVersion, itemsActive: BUNDLE.items.length, items, db, tables, migrationsApplied, approvedReviews, dbError },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

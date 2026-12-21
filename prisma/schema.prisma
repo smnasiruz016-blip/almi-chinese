@@ -10,8 +10,10 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DATABASE_URL_UNPOOLED")
+  // The owner connected Neon through the Vercel integration with env prefix "DATABASE_URL" (22 Dec 2026), so the names are
+  // prefixed: the pooled Prisma URL for the app, the non-pooling URL for migrations. There is NO plain DATABASE_URL here.
+  url       = env("DATABASE_URL_POSTGRES_PRISMA_URL")
+  directUrl = env("DATABASE_URL_POSTGRES_URL_NON_POOLING")
 }
 
 enum Locale {

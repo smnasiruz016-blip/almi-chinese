@@ -20,7 +20,7 @@ const safeId = (v: string): string =>
 export async function GET() {
   const key = process.env.STRIPE_SECRET_KEY ?? "";
   const mode = keyMode(key);
-  const priceVars = ["STRIPE_PRICE_ID_MONTHLY", "STRIPE_PRICE_ID_YEARLY", "STRIPE_PRICE_ID"] as const;
+  const priceVars = ["STRIPE_PRICE_ID_MONTHLY"] as const;
   const present: Record<string, string> = {};
   for (const v of priceVars) {
     const val = process.env[v];
@@ -31,6 +31,7 @@ export async function GET() {
     keyPresent: Boolean(key),
     keyMode: mode,
     priceVarsPresent: Object.keys(present),
+    routerSecretSet: Boolean(process.env.ROUTER_WEBHOOK_SECRET), // payments arrive only through almi-billing-router
   };
   if (!key) {
     out.ok = false;
