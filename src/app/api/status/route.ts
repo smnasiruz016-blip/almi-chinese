@@ -19,7 +19,9 @@ export async function GET(): Promise<NextResponse> {
   try {
     approvedReviews = await prisma.review.count({ where: { approved: true } });
   } catch (e) {
-    dbError = e instanceof Error ? e.message : "db error";
+    // Public endpoint: only the error CLASS goes out (a Prisma message can name the database host); the full text goes to the log.
+    console.error("[status] database check failed", e);
+    dbError = e instanceof Error ? e.name : "db error";
   }
   return NextResponse.json(
     { ok: true, product: "almi-chinese", packVersion: BUNDLE.packVersion, itemsActive: BUNDLE.items.length, items, approvedReviews, dbError },
