@@ -8,6 +8,8 @@ export const MODELS = {
   // the dual-persona engine. Best quality/cost balance for structured-output
   // graders and in-character conversation.
   SONNET: "claude-sonnet-4-6",
+  // The language teacher (src/lib/teach/ai.ts). Prices below read on Anthropic's pricing page on 23 Dec 2026.
+  TEACHER: "claude-sonnet-5-6",
 } as const;
 
 export type ModelId = (typeof MODELS)[keyof typeof MODELS];
@@ -45,6 +47,7 @@ export const PRICING_USD_PER_MTOK: Record<
   ModelId,
   { input: number; output: number; cacheRead: number; cacheWrite5m: number }
 > = {
+  "claude-sonnet-5-6": { input: 2.0, output: 10.0, cacheRead: 0.1, cacheWrite5m: 2.5 },
   "claude-sonnet-4-6": {
     input: 3.0,
     output: 15.0,

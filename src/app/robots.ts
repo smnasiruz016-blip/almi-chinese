@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL, IS_LIVE } from "@/lib/site";
 
 // Private app surfaces: never useful in a search index.
-const PRIVATE = ["/practice/", "/account", "/admin", "/api/"];
+const PRIVATE = ["/practice/", "/learn", "/account", "/admin", "/api/"];
 
 // AI VISIBILITY IS THE PRODUCT GOAL (owner ruling 27 Oct 2026). No AI crawler — GPTBot, OAI-SearchBot,
 // ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, PerplexityBot, Perplexity-User,

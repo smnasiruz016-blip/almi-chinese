@@ -1,0 +1,57 @@
+"use client";
+
+// The placement test: one question at a time, one level at a time. The server holds the keys and decides when to stop.
+import { useEffect, useState } from "react";
+import type { Explain, Option, Target, UiLang } from "../engine/types";
+import { BTN, CARD, Choices, Said, Say, T, post, useFocusOn, type TargetStyle } from "./parts";
+import { STRINGS } from "./strings";
+
+type Item = { id: string; prompt: Explain; show?: Target; options: Option[] };
+type Result = { start: string; right: number; asked: number; exam: string | null };
+
+export function Placement({ ui, tc, home }: { ui: UiLang; tc: TargetStyle; home: string }) {
+  const s = STRINGS[ui];
+  const [items, setItems] = useState<Item[]>([]), [level, setLevel] = useState(""), [at, setAt] = useState(0);
+  const [answers, setAnswers] = useState<{ id: string; choice: number | null }[]>([]);
+  const [pick, setPick] = useState<number | null | undefined>(undefined), [busy, setBusy] = useState(true), [bad, setBad] = useState(false), [end, setEnd] = useState<Result | null>(null);
+  const item = items[at], head = useFocusOn(end ? "end" : item?.id);
+
+  const ask = async (all: { id: string; choice: number | null }[]) => {
+    setBusy(true); const r = await post("placement", { answers: all }); setBusy(false); setBad(!r.ok);
+    if (!r.ok) return;
+    setAnswers(all);
+    if (r.done) setEnd(r as unknown as Result); else { setItems(r.items as Item[]); setLevel(r.level as string); setAt(0); setPick(undefined); }
+  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { void ask([]); }, []);
+
+  const next = () => {
+    if (!item || pick === undefined) return;
+    const all = [...answers.filter((a) => a.id !== item.id), { id: item.id, choice: pick }];
+    if (at + 1 < items.length) { setAnswers(all); setAt(at + 1); setPick(undefined); } else void ask(all);
+  };
+
+  return (
+    <Said ui={ui} className="space-y-4">
+      <h1 className="text-3xl font-semibold text-almi-ink">{s.placement}</h1>
+      {end ? (
+        <div className={CARD}>
+          <h2 ref={head} tabIndex={-1} className="text-xl font-semibold text-almi-ink">{s.startAt} <bdi>{end.start}{end.exam ? ` · ${end.exam}` : ""}</bdi></h2>
+          <p className="mt-1 text-almi-text"><bdi>{end.right} / {end.asked}</bdi> {s.rightOf}</p>
+          <a href={home} className={`${BTN} mt-4`}>{s.begin}</a>
+        </div>
+      ) : item ? (
+        <div className={CARD}>
+          <h2 ref={head} tabIndex={-1} className="text-sm font-semibold text-almi-text-muted">{s.level} <bdi>{level}</bdi> · {s.question} {at + 1} {s.of} {items.length}</h2>
+          <fieldset className="mt-2 min-w-0 space-y-3" disabled={busy}>
+            <legend className="text-lg font-semibold text-almi-ink"><Say e={item.prompt} ui={ui} tc={tc} /></legend>
+            {item.show ? <T t={item.show} tc={tc} ui={ui} big /> : null}
+            <Choices name={item.id} options={item.options} value={pick} onPick={setPick} tc={tc} ui={ui} extra={s.dontKnow} />
+          </fieldset>
+          <button type="button" className={`${BTN} mt-4`} disabled={busy || pick === undefined} onClick={next}>{s.next}</button>
+        </div>
+      ) : null}
+      <p role="alert" className="text-sm text-almi-coral-deep">{bad ? s.tryAgain : ""}</p>
+    </Said>
+  );
+}

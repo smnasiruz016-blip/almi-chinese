@@ -38,7 +38,7 @@ const TRADITIONAL = /[們個這來時說對會為學國過後麼還開長點樣�
 const TONE_NUMBER = /[a-zü]+[1-5]\b/i;
 const TONE_MARK = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
 
-function checkZh(z: unknown, where: string, errs: string[], opts: { needPinyin?: boolean } = {}): z is Zh {
+export function checkZh(z: unknown, where: string, errs: string[], opts: { needPinyin?: boolean } = {}): z is Zh {
   if (!z || typeof z !== "object" || typeof (z as Zh).zh !== "string" || !(z as Zh).zh.trim()) {
     errs.push(`${where}: missing Chinese text`);
     return false;

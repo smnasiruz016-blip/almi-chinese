@@ -17,5 +17,12 @@ AlmiWorld practice for the **HSK 3.0** Chinese proficiency test, as CTI runs it 
 4. `npx tsx scripts/pack/blind-export.mts`, then an independent blind re-solve into `scripts/pack/blind-resolve.json`.
 5. Import again; `npx tsx scripts/gates/hsk-content-gate.mts` must be GREEN.
 
+## The language teacher (`/learn`)
+Placement test, lesson path, explanations in English, Roman Urdu or Arabic, exercises, speaking, AI conversation, review of weak words.
+- **`src/teach` is one engine for every AlmiWorld language app.** It names no language and imports nothing from the product; copy the folder unchanged. A product adds `src/lib/teach/product.ts` (language, voices, text rules), `store.ts`, `ai.ts`, the API route, the `/learn` pages, the four `Teach…` tables and its lesson bundle.
+- **Lessons** come only from the verified pack: `npx tsx scripts/teach/import-lessons.mts` (steps in the file, format in the pack README, part 2). Until then `src/data/teach/bundle.json` is empty and the page says lessons are coming. `scripts/teach/fixtures` is test material and may never be served.
+- **Money**: lessons and audio cost nothing per learner. AI conversation is for paid accounts, inside a daily cap per learner (`src/teach/engine/cap.ts`: $0.15 and 20 messages per UTC day), reserved in the database BEFORE each call. If the database does not answer, no call is made. `npx tsx scripts/teach/cost-table.mts` prints the computed costs; `--count` uses the free token-counting endpoint once this app has its key.
+- **Proofs**: `scripts/gates/teach-gate.mts` (every build, with `--red`); `scripts/teach/cap-db-proof.mts` (the cap on a local Postgres).
+
 ## Build
 `npm run build` runs the gates, `prisma generate`, then `prisma migrate deploy` **only when `VERCEL_ENV=production`** (`scripts/build/migrate-if-production.mjs`; a preview never migrates), then `next build`. Do not run `npm run build` locally.

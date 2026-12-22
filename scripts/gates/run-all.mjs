@@ -20,6 +20,8 @@ const GATES = [
   ["Chinese text --red", ["node", "scripts/gates/hsk-text-gate.mjs", "--red"]],
   ["HSK content (bundle)", [tsx, "scripts/gates/hsk-content-gate.mts"]],
   ["HSK content --red", [tsx, "scripts/gates/hsk-content-gate.mts", "--red"]],
+  ["language teacher", [tsx, "scripts/gates/teach-gate.mts"]],
+  ["language teacher --red", [tsx, "scripts/gates/teach-gate.mts", "--red"]],
   ["marking", [tsx, "scripts/tests/marking.test.mts"]],
   ["marking --red", [tsx, "scripts/tests/marking.test.mts", "--red"]],
 ];
