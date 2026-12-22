@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { getStripeClient } from "@/lib/billing/stripe";
+import { getStripeClient, isOwnEvent } from "@/lib/billing/stripe";
 import { verifyRouterSignature } from "@/lib/router-auth";
 import { prisma } from "@/lib/prisma";
 import { isBillingEnabled, priceIdToPlanLabel } from "@/lib/billing/plans";
@@ -239,6 +239,12 @@ export async function POST(request: Request): Promise<NextResponse> {
     return new NextResponse("Invalid signature", { status: 400 });
   }
   const event = JSON.parse(rawBody) as Stripe.Event; // trusted via the router's per-product HMAC
+
+  // Another product's event (a routing mistake) must never change an account here. 200, so the router does not send it again.
+  if (!isOwnEvent(event)) {
+    console.error(`${logPrefix()} ignored: not an AlmiChinese event`, { eventId: event.id, eventType: event.type });
+    return NextResponse.json({ received: true, ignored: true });
+  }
 
   if (await alreadyProcessed(event.id)) {
     console.log(`${logPrefix()} already processed, skipping`, {

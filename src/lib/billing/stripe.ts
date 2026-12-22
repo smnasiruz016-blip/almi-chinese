@@ -10,6 +10,14 @@ import { SITE_URL } from "@/lib/site";
 // string and nothing fails. It must equal the tag the owner registers for THIS product in almi-billing-router.
 const ROUTER_PRODUCT_TAG = "almi-chinese";
 
+/** Is this event ours? All products share one Stripe account. Reads the tag where the router reads it: on the session or subscription,
+ *  or on an invoice's subscription. No tag means not ours: every AlmiChinese checkout sets it. */
+export function isOwnEvent(event: Stripe.Event): boolean {
+  type Meta = { metadata?: Record<string, string> | null } | null;
+  const o = event.data.object as unknown as { metadata?: Record<string, string> | null; subscription_details?: Meta; parent?: { subscription_details?: Meta } | null };
+  return (o.metadata?.product ?? o.parent?.subscription_details?.metadata?.product ?? o.subscription_details?.metadata?.product) === ROUTER_PRODUCT_TAG;
+}
+
 // RR-397: new checkouts get NO card trial (the free 48 hours start at sign-up, with no card: ./taste.ts); running trials keep Stripe's own end date
 import { trialForNewCheckout } from "./offer";
 

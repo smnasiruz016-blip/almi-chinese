@@ -25,6 +25,7 @@ const GATES = [
   ["HSK content --red", [tsx, "scripts/gates/hsk-content-gate.mts", "--red"]],
   ["language teacher", [tsx, "scripts/gates/teach-gate.mts"]],
   ["language teacher --red", [tsx, "scripts/gates/teach-gate.mts", "--red"]],
+  ["webhook product", [tsx, "scripts/gates/webhook-product.test.mts"]],
   ["marking", [tsx, "scripts/tests/marking.test.mts"]],
   ["marking --red", [tsx, "scripts/tests/marking.test.mts", "--red"]],
 ];
