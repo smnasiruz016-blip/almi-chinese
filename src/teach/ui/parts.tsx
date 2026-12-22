@@ -9,7 +9,7 @@ import { STRINGS, dirOf } from "./strings";
 
 export type TargetStyle = { langTag: string; readingTag?: string; textClass: string; readingClass: string; /** regex class of the taught script, to mark its words inside an explanation */ script?: string };
 
-export const BTN = "inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full bg-almi-coral-text px-6 font-semibold text-white hover:bg-almi-ink disabled:opacity-50";
+export const BTN = "inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full bg-almi-coral px-6 font-semibold text-almi-ink hover:bg-almi-coral-deep disabled:opacity-50";
 export const BTN2 = "inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border border-almi-ink/20 bg-white px-5 font-semibold text-almi-ink hover:border-almi-teal disabled:opacity-50";
 export const CARD = "rounded-2xl border border-almi-ink/10 bg-white p-4 shadow-sm sm:p-5";
 export const NOTE = "rounded-2xl border border-almi-accent/40 bg-almi-accent/10 px-4 py-4 text-sm text-almi-ink";

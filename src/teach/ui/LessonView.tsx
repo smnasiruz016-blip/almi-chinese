@@ -27,7 +27,7 @@ export function LessonView({ lesson, warmUp, focus, ui, tc, talk, home }: { less
         {focus.length ? <p className="mt-2 text-sm text-almi-text">{s.focus}: <bdi>{focus.join(" · ")}</bdi></p> : null}
       </header>
       <nav aria-label={s.path} className="flex flex-wrap gap-2">
-        {PARTS.map((p) => <button key={p} type="button" aria-current={p === part ? "step" : undefined} onClick={() => { setPart(p); setAt(0); }} className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold ${p === part ? "border-almi-teal-text bg-almi-teal-text text-white" : "border-almi-ink/20 bg-white text-almi-ink"}`}>{s[p]}</button>)}
+        {PARTS.map((p) => <button key={p} type="button" aria-current={p === part ? "step" : undefined} onClick={() => { setPart(p); setAt(0); }} className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold ${p === part ? "border-almi-coral bg-almi-coral text-almi-ink" : "border-almi-ink/20 bg-white text-almi-ink"}`}>{s[p]}</button>)}
       </nav>
       <section className="space-y-4">
         <h2 ref={head} tabIndex={-1} className="text-xl font-semibold text-almi-ink">{s[part]}{part === "exercises" && at < all.length ? <> <bdi>{at + 1} / {all.length}</bdi></> : null}</h2>
