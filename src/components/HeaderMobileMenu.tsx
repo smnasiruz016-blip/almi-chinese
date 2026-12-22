@@ -81,7 +81,7 @@ export function HeaderMobileMenu() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-3 text-lg font-semibold text-almi-ink hover:bg-almi-bg-peach hover:text-almi-coral"
+                className="rounded-md px-3 py-3 text-lg font-semibold text-almi-ink hover:bg-almi-bg-peach hover:text-almi-coral-text"
               >
                 {item.label}
               </Link>

@@ -7,7 +7,7 @@ import { GET_STARTED_HREF, GET_STARTED_LABEL, navFor } from "./header-nav";
 import { useSignedIn } from "./useSignedIn";
 
 const LINK =
-  "rounded-sm text-base font-semibold text-almi-ink hover:text-almi-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-almi-coral focus-visible:ring-offset-2 focus-visible:ring-offset-almi-bg";
+  "rounded-sm text-base font-semibold text-almi-ink hover:text-almi-coral-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-almi-coral focus-visible:ring-offset-2 focus-visible:ring-offset-almi-bg";
 
 export function HeaderAuthNav() {
   const signedIn = useSignedIn();

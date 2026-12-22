@@ -22,7 +22,7 @@ type Reveal = {
 };
 
 const OBJECTIVE = ["MCQ_SINGLE", "TRUE_FALSE", "MATCHING", "ORDERING", "CHAR_FILL"];
-const BTN = "inline-flex min-h-[44px] items-center justify-center rounded-full bg-almi-coral px-6 font-semibold text-white hover:bg-almi-coral-deep disabled:opacity-50";
+const BTN = "inline-flex min-h-[44px] items-center justify-center rounded-full bg-almi-coral px-6 font-semibold text-almi-ink hover:bg-almi-coral-deep disabled:opacity-50";
 const BTN2 = "inline-flex min-h-[44px] items-center justify-center rounded-full border border-almi-ink/20 bg-white px-5 font-semibold text-almi-ink hover:border-almi-teal disabled:opacity-50";
 
 export function ItemRunner({ items }: { items: ClientItem[] }) {

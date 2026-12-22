@@ -7,6 +7,7 @@ import { join } from "node:path";
 const tsx = join(process.cwd(), "node_modules", ".bin", process.platform === "win32" ? "tsx.cmd" : "tsx");
 const GATES = [
   ["health", ["node", "scripts/seo/health-gate.mjs"]],
+  ["health --red", ["node", "scripts/seo/health-gate.mjs", "--red"]],
   ["family nav", ["node", "scripts/gates/family-nav.mjs"]],
   ["free 48 hours offer", ["node", "scripts/gates/offer-48h.mjs"]],
   ["RR-454 header", ["node", "scripts/gates/rr454-header.mjs"]],
