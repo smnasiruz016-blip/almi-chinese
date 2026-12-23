@@ -38,12 +38,15 @@ async function write(s: Saved) {
 }
 const word = (id: string, [box, dueDay, misses]: Saved["w"][string]): WordState => ({ id, box, dueDay, misses });
 
+/** The saved lessons as the database side gives them. The empty key is only the "lesson finished" mark: it is never an answer. */
+export const lessonRows = (l: Saved["l"]) => Object.entries(l).map(([lessonId, saved]) => { const { "": mark, ...answers } = saved; return { lessonId, answers, done: mark !== undefined }; });
+
 /** The same rules as the database side in store.ts. */
 export const guest = {
   profile: async () => { const { p } = await read(); return { uiLang: p?.uiLang ?? "en", startLevel: p?.startLevel ?? null }; },
   async saveProfile(data: { uiLang?: string; startLevel?: string }) { const s = await read(); s.p = { ...s.p, ...(data.uiLang ? { uiLang: data.uiLang } : {}), ...(data.startLevel ? { startLevel: data.startLevel } : {}) }; await write(s); },
   words: async () => Object.entries((await read()).w).map(([id, v]) => word(id, v)),
-  lessons: async () => Object.entries((await read()).l).map(([lessonId, answers]) => ({ lessonId, answers, done: "" in answers })),
+  lessons: async () => lessonRows((await read()).l),
   async results(rs: { id: string; right: boolean }[], today: number) {
     const s = await read();
     for (const { id, right } of rs) { if (!s.w[id] && right) continue; const n = answered(s.w[id] ? word(id, s.w[id]) : newWord(id, today), right, today); s.w[id] = [n.box, n.dueDay, n.misses]; }

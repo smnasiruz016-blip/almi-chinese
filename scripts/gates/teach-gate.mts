@@ -131,6 +131,7 @@ async function check(w: World): Promise<string[]> {
     const old = process.env.VERCEL_ENV, on = (v?: string) => { if (v === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = v; return w.guest!.guestsAllowed() || w.guest!.isGuest("preview-guest"); };
     const open = [undefined, "production", "development", ""].filter(on), pre = on("preview"); on(old);
     need("guest", !open.length, `the guest exists where VERCEL_ENV is ${open.map(String).join(", ")}`); need("guest", pre, "the guest does not exist on a preview");
+    const row = w.guest!.lessonRows({ x: { a: 1, b: 0, "": 1 } })[0]; need("guest", row.done && Object.keys(row.answers).join() === "a,b" && !w.guest!.lessonRows({ x: { a: 1 } })[0].done, "the finished mark of a lesson is counted as an answer");
     need("guest", !/prisma\.|getAnthropic/.test(w.files["src/lib/teach/guest.ts"]), "the guest uses the database or the AI");
     const users = Object.entries(w.files).filter(([f, t]) => /teachUser|requireTeachUser/i.test(t) && f !== "src/lib/teach/guest.ts").map(([f]) => f).filter((f) => !/^src\/app\/(\(app\)\/(learn\/|layout\.tsx)|api\/teach\/)/.test(f)); need("guest", !users.length, `the guest can open ${users.join(", ")}`);
     for (const fn of ["profileOf", "saveProfile", "wordStates", "lessonStates", "recordResults", "recordExercise"]) need("guest", new RegExp(`function ${fn}\\([\\s\\S]{0,260}?isGuest\\(userId\\)`).test(store ?? ""), `${fn} goes to the database for a guest`);
@@ -188,6 +189,7 @@ const PLANTS: [string, string, (w: World) => void][] = [
   ["a page says teachers checked the lessons", "honesty", (w) => { w.files["src/app/page.tsx"] += '\nconst x = "Every lesson is checked by a Chinese teacher";'; }],
   ["another quality line", "honesty", (w) => { const S = w.strings!.STRINGS; w.strings!.STRINGS = { ...S, en: { ...S.en, quality: "Verified lessons" } }; }],
   ["the guest exists in production", "guest", (w) => { w.guest!.guestsAllowed = () => true; }],
+  ["the finished mark is counted as a right answer", "guest", (w) => { w.guest!.lessonRows = (l: Record<string, Record<string, 0 | 1>>) => Object.entries(l).map(([lessonId, answers]) => ({ lessonId, answers, done: "" in answers })) as never; }],
   ["the guest can open the practice pages", "guest", (w) => { w.files["src/app/(app)/practice/page.tsx"] += "\nrequireTeachUser();"; }],
   ["a guest answer is written to the database", "guest", (w) => src(w, "src/lib/teach/store.ts", "if (isGuest(userId)) return guest.exercise", "if (false) return guest.exercise")],
   ["a verify date that does not exist", "content", (w) => { const b = withClips(good()); b.lessons[0].provenance.verifiedOn = "2026-02-31"; w.bundle = b; w.clip = () => true; }],
