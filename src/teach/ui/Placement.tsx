@@ -2,12 +2,13 @@
 
 // The placement test: one question at a time, one level at a time. The server holds the keys and decides when to stop.
 import { useEffect, useState } from "react";
-import type { Explain, Option, Target, UiLang } from "../engine/types";
-import { BTN, CARD, Choices, Said, Say, T, post, useFocusOn, type TargetStyle } from "./parts";
+import { FIRST, type Explain, type Option, type Target, type UiLang } from "../engine/types";
+import { BTN, BTN2, CARD, Choices, Said, Say, T, post, useFocusOn, type TargetStyle } from "./parts";
 import { STRINGS } from "./strings";
 
 type Item = { id: string; prompt: Explain; show?: Target; options: Option[] };
-type Result = { start: string; right: number; asked: number; exam: string | null };
+/** `offer`: the learner is above the lessons there are; this button takes them to the first ones all the same. */
+type Result = { message: Explain; offer: Explain | null; right: number; asked: number };
 
 export function Placement({ ui, tc, home }: { ui: UiLang; tc: TargetStyle; home: string }) {
   const s = STRINGS[ui];
@@ -25,6 +26,8 @@ export function Placement({ ui, tc, home }: { ui: UiLang; tc: TargetStyle; home:
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { void ask([]); }, []);
 
+  const review = async () => { setBusy(true); const r = await post("profile", { start: FIRST }); setBad(!r.ok); if (r.ok) window.location.assign(home); else setBusy(false); };
+
   const next = () => {
     if (!item || pick === undefined) return;
     const all = [...answers.filter((a) => a.id !== item.id), { id: item.id, choice: pick }];
@@ -36,9 +39,10 @@ export function Placement({ ui, tc, home }: { ui: UiLang; tc: TargetStyle; home:
       <h1 className="text-3xl font-semibold text-almi-ink">{s.placement}</h1>
       {end ? (
         <div className={CARD}>
-          <h2 ref={head} tabIndex={-1} className="text-xl font-semibold text-almi-ink">{s.startAt} <bdi>{end.start}{end.exam ? ` · ${end.exam}` : ""}</bdi></h2>
-          <p className="mt-1 text-almi-text"><bdi>{end.right} / {end.asked}</bdi> {s.rightOf}</p>
-          <a href={home} className={`${BTN} mt-4`}>{s.begin}</a>
+          <h2 ref={head} tabIndex={-1} className="text-xl font-semibold text-almi-ink"><Say e={end.message} ui={ui} tc={tc} /></h2>
+          <p className="mt-1 text-almi-text"><bdi dir="ltr">{end.right} / {end.asked}</bdi> {s.rightOf}</p>
+          {end.offer ? <div className="mt-4 flex flex-wrap gap-3"><button type="button" className={BTN} disabled={busy} onClick={() => void review()}>{end.offer[ui]}</button><a href={home} className={BTN2}>{s.begin}</a></div>
+            : <a href={home} className={`${BTN} mt-4`}>{s.begin}</a>}
         </div>
       ) : item ? (
         <div className={CARD}>

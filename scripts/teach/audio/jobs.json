@@ -1,0 +1,1515 @@
+{
+ "packVersion": "2026-12-23.2",
+ "jobs": [
+  {
+   "id": "100100942969210e",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你",
+     "rate": "-35%",
+     "reading": "nǐ"
+    }
+   ]
+  },
+  {
+   "id": "4b8402e9b16a8b2b",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "您",
+     "rate": "-35%",
+     "reading": "nín"
+    }
+   ]
+  },
+  {
+   "id": "572a4f545ba9e67d",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "好",
+     "rate": "-35%",
+     "reading": "hǎo"
+    }
+   ]
+  },
+  {
+   "id": "4a0512da75dd82ae",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你好"
+    }
+   ]
+  },
+  {
+   "id": "845ad8bce7ee408b",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我",
+     "rate": "-35%",
+     "reading": "wǒ"
+    }
+   ]
+  },
+  {
+   "id": "fb5bc1e2af88bd7b",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "他",
+     "rate": "-35%",
+     "reading": "tā"
+    }
+   ]
+  },
+  {
+   "id": "6b918baa9b4fc9c8",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "她",
+     "rate": "-35%",
+     "reading": "tā"
+    }
+   ]
+  },
+  {
+   "id": "2a0ecdd3a5f3e350",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我们"
+    }
+   ]
+  },
+  {
+   "id": "3129245e442b4db8",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你们"
+    }
+   ]
+  },
+  {
+   "id": "1da664571aa98fc9",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "是",
+     "rate": "-35%",
+     "reading": "shì"
+    }
+   ]
+  },
+  {
+   "id": "bb8a703b55e827b8",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "不",
+     "rate": "-35%",
+     "reading": "bù"
+    }
+   ]
+  },
+  {
+   "id": "4b7acbd9b4d5ee57",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "吗",
+     "rate": "-35%",
+     "reading": "ma"
+    }
+   ]
+  },
+  {
+   "id": "61a8463117e7bdd0",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "很",
+     "rate": "-35%",
+     "reading": "hěn"
+    }
+   ]
+  },
+  {
+   "id": "ab598bbdee7e51c0",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "都",
+     "rate": "-35%",
+     "reading": "dōu"
+    }
+   ]
+  },
+  {
+   "id": "0706bd43cf009e4a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "谢谢"
+    }
+   ]
+  },
+  {
+   "id": "7734dd401bee486a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "不客气"
+    }
+   ]
+  },
+  {
+   "id": "d70821d77400c6fc",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "对不起"
+    }
+   ]
+  },
+  {
+   "id": "d25fc8aeecb9eb3d",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "没关系"
+    }
+   ]
+  },
+  {
+   "id": "eb93ae674b531796",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "再见"
+    }
+   ]
+  },
+  {
+   "id": "a9425c0b6f081537",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "老师"
+    }
+   ]
+  },
+  {
+   "id": "d30ddd46ed4abb0c",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "学生"
+    }
+   ]
+  },
+  {
+   "id": "e81fce17995069c9",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我是学生。"
+    }
+   ]
+  },
+  {
+   "id": "c41c8ed7ca0cbf29",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "她是老师。"
+    }
+   ]
+  },
+  {
+   "id": "d4635dd5f51df251",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你是老师吗？"
+    }
+   ]
+  },
+  {
+   "id": "2c7c9633c24955cf",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "不是，我是学生。"
+    }
+   ]
+  },
+  {
+   "id": "93e86e6e7c48e013",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我不是老师。"
+    }
+   ]
+  },
+  {
+   "id": "657af3df16217a0a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我很好。"
+    }
+   ]
+  },
+  {
+   "id": "970798ec6256a362",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "王老师很好。"
+    }
+   ]
+  },
+  {
+   "id": "11011aaf9168ed3a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我们都是学生。"
+    }
+   ]
+  },
+  {
+   "id": "1b83b371989b3f7c",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你们都是学生吗？"
+    }
+   ]
+  },
+  {
+   "id": "94c810c952858794",
+   "lines": [
+    {
+     "voice": "zh-CN-YunyangNeural",
+     "zh": "你们好！我是王老师。"
+    }
+   ]
+  },
+  {
+   "id": "a2b356dd7514100d",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "老师好！"
+    }
+   ]
+  },
+  {
+   "id": "c40c4cbafdcfce66",
+   "lines": [
+    {
+     "voice": "zh-CN-YunyangNeural",
+     "zh": "你是学生吗？"
+    }
+   ]
+  },
+  {
+   "id": "2ebf60fb0248f2e3",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "是，我是学生。"
+    }
+   ]
+  },
+  {
+   "id": "fa91b36fababad15",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "老师，她是学生吗？"
+    }
+   ]
+  },
+  {
+   "id": "569a38368ce00793",
+   "lines": [
+    {
+     "voice": "zh-CN-YunyangNeural",
+     "zh": "不是，她是老师。"
+    }
+   ]
+  },
+  {
+   "id": "9c4a24fa3a2140a5",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "对不起！"
+    }
+   ]
+  },
+  {
+   "id": "25ac70788b3f0259",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "没关系。"
+    }
+   ]
+  },
+  {
+   "id": "9e9e21f13b3b9c72",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "您好！您是老师吗？"
+    }
+   ]
+  },
+  {
+   "id": "a559beeed962dd44",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "我们都是学生！"
+    }
+   ]
+  },
+  {
+   "id": "4a7e92a3402ddbb3",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "很好！再见！"
+    }
+   ]
+  },
+  {
+   "id": "0b849d9ff8b77201",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "再见！"
+    }
+   ]
+  },
+  {
+   "id": "d9ce82ceeb64f894",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你是学生吗？"
+    }
+   ]
+  },
+  {
+   "id": "e350810cee445c67",
+   "lines": [
+    {
+     "voice": "zh-CN-YunyangNeural",
+     "zh": "不是，我是老师。"
+    }
+   ]
+  },
+  {
+   "id": "d307838a3909c110",
+   "lines": [
+    {
+     "voice": "zh-CN-YunyangNeural",
+     "zh": "你们好！"
+    }
+   ]
+  },
+  {
+   "id": "2436d37bee65de1b",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "老师好！"
+    }
+   ]
+  },
+  {
+   "id": "3bdf687f4f6f699d",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我是学生，我不是老师。"
+    }
+   ]
+  },
+  {
+   "id": "f97e3700e44f5835",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你好吗？我很好。"
+    }
+   ]
+  },
+  {
+   "id": "4c2b6cd6c1f20c8e",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "谢谢！再见！"
+    }
+   ]
+  },
+  {
+   "id": "f9ed8948798557f7",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你好！我是王老师。你是学生吗？"
+    }
+   ]
+  },
+  {
+   "id": "0cbcf3daca3e9e43",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "叫",
+     "rate": "-35%",
+     "reading": "jiào"
+    }
+   ]
+  },
+  {
+   "id": "29965ceb529832ab",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "什么"
+    }
+   ]
+  },
+  {
+   "id": "4023ef060d8a0fc3",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "名字"
+    }
+   ]
+  },
+  {
+   "id": "e2741bd6e4cc2849",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "认识"
+    }
+   ]
+  },
+  {
+   "id": "5b5ed879e2c978be",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "高兴"
+    }
+   ]
+  },
+  {
+   "id": "52c3e34cde57a627",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "也",
+     "rate": "-50%",
+     "reading": "yě"
+    }
+   ]
+  },
+  {
+   "id": "d28be998a77a76af",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "呢",
+     "rate": "-35%",
+     "reading": "ne"
+    }
+   ]
+  },
+  {
+   "id": "b4e17c491fa9c62b",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "哪",
+     "rate": "-35%",
+     "reading": "nǎ"
+    }
+   ]
+  },
+  {
+   "id": "2d294254dc5bf272",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "国",
+     "rate": "-35%",
+     "reading": "guó"
+    }
+   ]
+  },
+  {
+   "id": "12b8099b5d943e3e",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "人",
+     "rate": "-35%",
+     "reading": "rén"
+    }
+   ]
+  },
+  {
+   "id": "6a5262eb7720195e",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "中国"
+    }
+   ]
+  },
+  {
+   "id": "f755a5e0303f178e",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "的",
+     "rate": "-35%",
+     "reading": "de",
+     "from": "我的"
+    }
+   ]
+  },
+  {
+   "id": "5bcaa66db12d2e04",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "朋友"
+    }
+   ]
+  },
+  {
+   "id": "9d24362f8103047e",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "同学"
+    }
+   ]
+  },
+  {
+   "id": "01d45e9dd8842165",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "谁",
+     "rate": "-35%",
+     "reading": "shéi"
+    }
+   ]
+  },
+  {
+   "id": "b6ae5ea56e183c04",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "有",
+     "rate": "-35%",
+     "reading": "yǒu"
+    }
+   ]
+  },
+  {
+   "id": "f9c449c3cf07fea4",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "家",
+     "rate": "-35%",
+     "reading": "jiā"
+    }
+   ]
+  },
+  {
+   "id": "a1040419b35f6619",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "和",
+     "rate": "-35%",
+     "reading": "hé"
+    }
+   ]
+  },
+  {
+   "id": "6586c4d2d8fd6a0a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "爸爸"
+    }
+   ]
+  },
+  {
+   "id": "ca8ce041c4702df4",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "妈妈"
+    }
+   ]
+  },
+  {
+   "id": "db3e904ef68d0a97",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "几",
+     "rate": "-35%",
+     "reading": "jǐ"
+    }
+   ]
+  },
+  {
+   "id": "bda96d036b198935",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "口",
+     "rate": "-35%",
+     "reading": "kǒu"
+    }
+   ]
+  },
+  {
+   "id": "6cedd735152eb858",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "个",
+     "rate": "-35%",
+     "reading": "gè"
+    }
+   ]
+  },
+  {
+   "id": "25142735cf42e1ca",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你叫什么名字？"
+    }
+   ]
+  },
+  {
+   "id": "4cbad0543cea8ca5",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "他是谁？"
+    }
+   ]
+  },
+  {
+   "id": "acda654c962ea21c",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我是中国人。"
+    }
+   ]
+  },
+  {
+   "id": "03a083ad1e1f29b7",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你是哪国人？"
+    }
+   ]
+  },
+  {
+   "id": "ae08cd7d31f9162c",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我也很高兴。"
+    }
+   ]
+  },
+  {
+   "id": "a125603f3d9854f4",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你呢？"
+    }
+   ]
+  },
+  {
+   "id": "8d4edf65bf58960a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "她是我的同学。"
+    }
+   ]
+  },
+  {
+   "id": "0972e56f3640a073",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "他是我爸爸。"
+    }
+   ]
+  },
+  {
+   "id": "959fc8fa02b65ca6",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我家有三口人。"
+    }
+   ]
+  },
+  {
+   "id": "126585438603eb0a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我有一个中国朋友。"
+    }
+   ]
+  },
+  {
+   "id": "bfeae043a233940f",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "你好！我叫阿里。你叫什么名字？"
+    }
+   ]
+  },
+  {
+   "id": "cbbdd88e2ee5720a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你好！我叫玛丽。"
+    }
+   ]
+  },
+  {
+   "id": "170d2c5591b87ebf",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "认识你很高兴。"
+    }
+   ]
+  },
+  {
+   "id": "7b959d080dc0f169",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我也很高兴。你是哪国人？"
+    }
+   ]
+  },
+  {
+   "id": "55f0bffe2fe93c13",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "我是巴基斯坦人。你呢？"
+    }
+   ]
+  },
+  {
+   "id": "4d1380b02db575b6",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我是英国人。"
+    }
+   ]
+  },
+  {
+   "id": "b58116583b477138",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "他是我爸爸。她是我妈妈。"
+    }
+   ]
+  },
+  {
+   "id": "bd3fbebf454397d3",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你家有几口人？"
+    }
+   ]
+  },
+  {
+   "id": "7dfd72484b73971a",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "我家有三口人：爸爸、妈妈和我。"
+    }
+   ]
+  },
+  {
+   "id": "f826c48a484c1d8d",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你爸爸是老师吗？"
+    }
+   ]
+  },
+  {
+   "id": "1fc1e56a585bf9da",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "是。我妈妈也是老师。"
+    }
+   ]
+  },
+  {
+   "id": "ced5eed45f532af5",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "她是你的朋友吗？"
+    }
+   ]
+  },
+  {
+   "id": "26d4fee5eb666ac0",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "不是，她是我的同学。"
+    }
+   ]
+  },
+  {
+   "id": "6c56b5824c2b3fc2",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "我家有五口人。"
+    }
+   ]
+  },
+  {
+   "id": "e8ca6beeb4346e88",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "认识你很高兴。"
+    }
+   ]
+  },
+  {
+   "id": "8089ca3c9f190d0a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我是巴基斯坦人，你呢？"
+    }
+   ]
+  },
+  {
+   "id": "b6376d20a694b415",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我家有三口人：爸爸、妈妈和我。"
+    }
+   ]
+  },
+  {
+   "id": "7fbb0187adfcc318",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你好！我叫玛丽。你叫什么名字？"
+    }
+   ]
+  },
+  {
+   "id": "e18abbb17f5a16a6",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "零",
+     "rate": "-35%",
+     "reading": "líng"
+    }
+   ]
+  },
+  {
+   "id": "6e1a0af6f55bd34a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "一",
+     "rate": "-35%",
+     "reading": "yī"
+    }
+   ]
+  },
+  {
+   "id": "9f27be13d59adeda",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoyiNeural",
+     "zh": "二",
+     "rate": "-35%",
+     "reading": "èr"
+    }
+   ]
+  },
+  {
+   "id": "095bb066a093328a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "三",
+     "rate": "-35%",
+     "reading": "sān"
+    }
+   ]
+  },
+  {
+   "id": "c8d3033d6ac98c4f",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "四",
+     "rate": "-35%",
+     "reading": "sì"
+    }
+   ]
+  },
+  {
+   "id": "eb791786235f6939",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "五",
+     "rate": "-15%",
+     "reading": "wǔ"
+    }
+   ]
+  },
+  {
+   "id": "d4dd1307dc79617b",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "六",
+     "rate": "-35%",
+     "reading": "liù"
+    }
+   ]
+  },
+  {
+   "id": "f7ee30f42534c0ca",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "七",
+     "rate": "-35%",
+     "reading": "qī"
+    }
+   ]
+  },
+  {
+   "id": "27fe3dfbc382ffc8",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "八",
+     "rate": "-35%",
+     "reading": "bā"
+    }
+   ]
+  },
+  {
+   "id": "39c1a5fe97628594",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "九",
+     "rate": "-35%",
+     "reading": "jiǔ"
+    }
+   ]
+  },
+  {
+   "id": "d02be0708a143322",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "十",
+     "rate": "-35%",
+     "reading": "shí"
+    }
+   ]
+  },
+  {
+   "id": "7aa26b7c58bb5dbf",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "百",
+     "rate": "-35%",
+     "reading": "bǎi"
+    }
+   ]
+  },
+  {
+   "id": "b7f0e3796cfac4ea",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "千",
+     "rate": "-35%",
+     "reading": "qiān"
+    }
+   ]
+  },
+  {
+   "id": "12a4be5abcc61b4f",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "两",
+     "rate": "-35%",
+     "reading": "liǎng"
+    }
+   ]
+  },
+  {
+   "id": "635dab0b6b3e63fb",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "岁",
+     "rate": "-35%",
+     "reading": "suì"
+    }
+   ]
+  },
+  {
+   "id": "e0c6e9c02997dfe6",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "多",
+     "rate": "-35%",
+     "reading": "duō"
+    }
+   ]
+  },
+  {
+   "id": "0b7e9c449698ce97",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "大",
+     "rate": "-35%",
+     "reading": "dà"
+    }
+   ]
+  },
+  {
+   "id": "9aee5c4507306ff5",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "年",
+     "rate": "-35%",
+     "reading": "nián"
+    }
+   ]
+  },
+  {
+   "id": "94d5ac382252d38e",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoyiNeural",
+     "zh": "月",
+     "rate": "-35%",
+     "reading": "yuè"
+    }
+   ]
+  },
+  {
+   "id": "c0f4a4bdabbc5dcb",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "号",
+     "rate": "-35%",
+     "reading": "hào"
+    }
+   ]
+  },
+  {
+   "id": "25981f04b505a24a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "星期"
+    }
+   ]
+  },
+  {
+   "id": "8cdf4b6f88716db4",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "今天"
+    }
+   ]
+  },
+  {
+   "id": "98cfd3b2848c9dbd",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "明天"
+    }
+   ]
+  },
+  {
+   "id": "f6599a5d202380a0",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "昨天"
+    }
+   ]
+  },
+  {
+   "id": "c4d8d970765a52c3",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "现在"
+    }
+   ]
+  },
+  {
+   "id": "f719beee709af2a4",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "点",
+     "rate": "-35%",
+     "reading": "diǎn"
+    }
+   ]
+  },
+  {
+   "id": "da7f0ddf87d19606",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "分",
+     "rate": "-35%",
+     "reading": "fēn"
+    }
+   ]
+  },
+  {
+   "id": "9595b18ff259153a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "半",
+     "rate": "-35%",
+     "reading": "bàn"
+    }
+   ]
+  },
+  {
+   "id": "b245f057064784cc",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "二十二"
+    }
+   ]
+  },
+  {
+   "id": "3b250cb633940fd0",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "九十九"
+    }
+   ]
+  },
+  {
+   "id": "959a6507c37a0d56",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "一百零五"
+    }
+   ]
+  },
+  {
+   "id": "bee93ace13a5cbbb",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我们有一百个学生。"
+    }
+   ]
+  },
+  {
+   "id": "424d1f7ea0006e1e",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "两千"
+    }
+   ]
+  },
+  {
+   "id": "2b13ad9ccf009027",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我有两个朋友。"
+    }
+   ]
+  },
+  {
+   "id": "273258e14dbb1bf4",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "今天二号。"
+    }
+   ]
+  },
+  {
+   "id": "332006243060e126",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你多大？"
+    }
+   ]
+  },
+  {
+   "id": "86537671a73263cc",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我二十二岁。"
+    }
+   ]
+  },
+  {
+   "id": "40e3c36a5fa18f6d",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "今天星期三。"
+    }
+   ]
+  },
+  {
+   "id": "64adec192bbc1a0b",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "二〇二六年十二月二十三号"
+    }
+   ]
+  },
+  {
+   "id": "23ca96a008cafdd3",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "现在三点十分。"
+    }
+   ]
+  },
+  {
+   "id": "47edcb3141d51434",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "现在几点？"
+    }
+   ]
+  },
+  {
+   "id": "cbfb92bafce09dff",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "阿里，你多大？"
+    }
+   ]
+  },
+  {
+   "id": "845825a635e8a23b",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "我二十二岁。你呢？"
+    }
+   ]
+  },
+  {
+   "id": "d0ca68047fb0ba0a",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "我也二十二岁！"
+    }
+   ]
+  },
+  {
+   "id": "a31c4e4e49336a23",
+   "lines": [
+    {
+     "voice": "zh-CN-YunyangNeural",
+     "zh": "小明，你几岁？"
+    }
+   ]
+  },
+  {
+   "id": "8c52fff1dc396757",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiaNeural",
+     "zh": "我八岁。"
+    }
+   ]
+  },
+  {
+   "id": "7f78c037559072a4",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "今天几号？"
+    }
+   ]
+  },
+  {
+   "id": "6b94c489a3b3830f",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "今天十二月二十三号。"
+    }
+   ]
+  },
+  {
+   "id": "d61eaefbcdc76ad1",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "今天星期几？"
+    }
+   ]
+  },
+  {
+   "id": "2ef026bca205b0d5",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "今天星期三，明天星期四。"
+    }
+   ]
+  },
+  {
+   "id": "b7fcfc3ccda426c5",
+   "lines": [
+    {
+     "voice": "zh-CN-YunxiNeural",
+     "zh": "现在几点？"
+    }
+   ]
+  },
+  {
+   "id": "1d40bef4de68691c",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "现在三点半。"
+    }
+   ]
+  },
+  {
+   "id": "d04dd0fe8561cd76",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "今天五月一号。"
+    }
+   ]
+  },
+  {
+   "id": "92075cec3bc49c52",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "现在九点半。"
+    }
+   ]
+  },
+  {
+   "id": "87c38f582ec484c9",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "今天十二月二十三号，星期三。"
+    }
+   ]
+  },
+  {
+   "id": "5307ba83e4a8a799",
+   "lines": [
+    {
+     "voice": "zh-CN-XiaoxiaoNeural",
+     "zh": "你好！你多大？"
+    }
+   ]
+  }
+ ]
+}

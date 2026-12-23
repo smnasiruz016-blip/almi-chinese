@@ -23,7 +23,7 @@ export function weakIds(words: WordState[]): string[] {
 export const dueWords = (words: WordState[], today: number) => words.filter((w) => w.dueDay <= today).sort((a, b) => a.dueDay - b.dueDay || b.misses - a.misses).map((w) => w.id);
 
 /** Exercises from FINISHED lessons that practise what is weak now; they open the next lesson. So the lesson adapts, and every
- *  exercise in it is still one a person verified. */
+ *  exercise in it still comes from an imported, checked lesson. */
 export function warmUp(all: Lesson[], current: Lesson, lessons: LessonState[], words: WordState[], max = 3): { lessonId: string; exercise: Exercise }[] {
   const done = new Set(lessons.filter((l) => l.done).map((l) => l.lessonId)), out: { lessonId: string; exercise: Exercise }[] = [], used = new Set<string>();
   for (const id of weakIds(words)) {

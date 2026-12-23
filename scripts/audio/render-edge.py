@@ -28,7 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 GAP = 0.45
-ALLOWED = {"zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural", "zh-CN-YunxiNeural", "zh-CN-YunjianNeural", "zh-CN-YunyangNeural"}
+ALLOWED = {"zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural", "zh-CN-YunxiNeural", "zh-CN-YunjianNeural", "zh-CN-YunyangNeural", "zh-CN-YunxiaNeural"}
 
 
 def ff(args):
@@ -46,17 +46,36 @@ def duration(path):
     return int(h) * 3600 + int(mi) * 60 + float(s)
 
 
-async def synth(text, voice, path):
+async def synth(text, voice, path, rate="+0%"):
     last = None
     for _ in range(20):
         try:
-            await asyncio.wait_for(edge_tts.Communicate(text, voice).save(str(path)), timeout=60)
+            await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate).save(str(path)), timeout=60)
             if path.stat().st_size > 0:
                 return
         except Exception as e:  # edge-tts drops connections now and then; short retries get through
             last = e
         await asyncio.sleep(1.5)
     raise SystemExit(f"edge-tts failed for {voice}: {last}")
+
+
+def last_syllable(path):
+    """keep what follows the silence before the last consonant; refuse a phrase that has no real silence there"""
+    import wave
+    import numpy as np
+    with wave.open(str(path)) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    n = 240
+    e = np.array([np.sqrt((x[i:i + n].astype(float) ** 2).mean()) for i in range(0, len(x) - n, n)])
+    a, b = int(len(e) * 0.3), int(len(e) * 0.8)
+    k = a + int(e[a:b].argmin())
+    if e[k] > 0.01 * e.max():
+        raise SystemExit(f"{path}: no silence before the last syllable, it cannot be cut out cleanly")
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(24000)
+        w.writeframes(x[k * n:].tobytes())
 
 
 async def render(job, out_dir, pieces_dir):
@@ -67,9 +86,11 @@ async def render(job, out_dir, pieces_dir):
         if line["voice"] not in ALLOWED:
             raise SystemExit(f"{job['id']}: voice {line['voice']} is not one of the free zh-CN voices")
         mp3 = pdir / f"{k:02d}.mp3"
-        await synth(line["zh"], line["voice"], mp3)
+        await synth(line.get("from", line["zh"]), line["voice"], mp3, line.get("rate", "+0%"))
         wav = pdir / f"{k:02d}.wav"
         ff(["-i", str(mp3), "-ar", "24000", "-ac", "1", "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse", str(wav)])
+        if line.get("from"):  # this one syllable, cut out of a phrase
+            last_syllable(wav)
         wavs.append(wav)
     gap = pdir / "gap.wav"
     ff(["-f", "lavfi", "-i", f"anullsrc=r=24000:cl=mono", "-t", str(GAP), str(gap)])
@@ -92,17 +113,23 @@ async def main():
     ap.add_argument("--out-dir", default=str(ROOT / "public/hsk/audio"))
     ap.add_argument("--pieces-dir", default=str(ROOT / ".audio-pieces"))
     ap.add_argument("--report", default=str(ROOT / "scripts/audio/renders.json"))
+    ap.add_argument("--workers", type=int, default=4, help="clips asked for at the same time")
     a = ap.parse_args()
     jobs = json.loads(pathlib.Path(a.jobs).read_text(encoding="utf-8"))["jobs"]
     out_dir, pieces_dir, report = pathlib.Path(a.out_dir), pathlib.Path(a.pieces_dir), pathlib.Path(a.report)
     out_dir.mkdir(parents=True, exist_ok=True)
     done = json.loads(report.read_text(encoding="utf-8")) if report.exists() else {}
-    for job in jobs:
+    gate = asyncio.Semaphore(a.workers)
+
+    async def one(job):
         if not a.all and job["id"] in done and (out_dir / done[job["id"]]["file"]).exists():
-            continue
-        done[job["id"]] = await render(job, out_dir, pieces_dir)
+            return
+        async with gate:
+            done[job["id"]] = await render(job, out_dir, pieces_dir)
         report.write_text(json.dumps(done, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"rendered {job['id']} ({done[job['id']]['seconds']} s, {len(job['lines'])} sentences)")
+
+    await asyncio.gather(*(one(j) for j in jobs))
     print(f"{len(done)} clip(s) in {report}")
 
 

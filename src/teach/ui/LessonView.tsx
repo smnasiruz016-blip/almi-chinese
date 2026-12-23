@@ -10,10 +10,12 @@ import { STRINGS } from "./strings";
 import { Talk, type TalkState } from "./Talk";
 
 export type LessonForView = { id: string; level: string; title: Explain; goal: Explain; words: Word[]; grammar: GrammarPoint[]; dialogues: Lesson["dialogues"]; notes?: Lesson["notes"]; exercises: ExerciseForCard[]; speaking: Target[]; talk: { scene: Explain; opening: Target } };
-const PARTS = ["words", "grammar", "dialogue", "exercises", "speaking", "talk"] as const;
+const ALL_PARTS = ["words", "grammar", "dialogue", "exercises", "speaking", "talk"] as const;
 
 export function LessonView({ lesson, warmUp, focus, ui, tc, talk, home }: { lesson: LessonForView; warmUp: { lessonId: string; exercise: ExerciseForCard }[]; focus: string[]; ui: UiLang; tc: TargetStyle; talk: TalkState; home: string }) {
-  const s = STRINGS[ui], [part, setPart] = useState<(typeof PARTS)[number]>("words"), [at, setAt] = useState(0);
+  // a review lesson has no new words, and perhaps no grammar: no empty part is offered
+  const PARTS = ALL_PARTS.filter((p) => (p !== "words" || lesson.words.length) && (p !== "grammar" || lesson.grammar.length || lesson.notes?.length));
+  const s = STRINGS[ui], [part, setPart] = useState<(typeof ALL_PARTS)[number]>(PARTS[0]), [at, setAt] = useState(0);
   const head = useFocusOn(`${part}${at}`), after = PARTS[PARTS.indexOf(part) + 1];
   // the learner's weak points first (from finished lessons), then this lesson's own exercises
   const all = [...warmUp, ...lesson.exercises.map((exercise) => ({ lessonId: lesson.id, exercise }))];
@@ -30,7 +32,7 @@ export function LessonView({ lesson, warmUp, focus, ui, tc, talk, home }: { less
         {PARTS.map((p) => <button key={p} type="button" aria-current={p === part ? "step" : undefined} onClick={() => { setPart(p); setAt(0); }} className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold ${p === part ? "border-almi-coral bg-almi-coral text-almi-ink" : "border-almi-ink/20 bg-white text-almi-ink"}`}>{s[p]}</button>)}
       </nav>
       <section className="space-y-4">
-        <h2 ref={head} tabIndex={-1} className="text-xl font-semibold text-almi-ink">{s[part]}{part === "exercises" && at < all.length ? <> <bdi>{at + 1} / {all.length}</bdi></> : null}</h2>
+        <h2 ref={head} tabIndex={-1} className="text-xl font-semibold text-almi-ink">{s[part]}{part === "exercises" && at < all.length ? <> <bdi dir="ltr">{at + 1} / {all.length}</bdi></> : null}</h2>
         {part === "words" ? <ul className="grid gap-3 sm:grid-cols-2">{lesson.words.map((w) => <li key={w.id} className={`${CARD} flex items-start justify-between gap-3`}><T t={w} tc={tc} ui={ui} big gloss /><Listen t={w} ui={ui} /></li>)}</ul> : null}
         {part === "grammar" ? lesson.grammar.map((g) => (
           <article key={g.id} className={CARD}>

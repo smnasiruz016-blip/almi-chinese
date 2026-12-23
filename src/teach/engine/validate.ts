@@ -1,11 +1,13 @@
 // VALIDATION · the same function refuses a bad pack at import and a bad bundle in the build. A lesson ships only when it is complete in
 // EVERY explanation language, names a checker who is not its author, and every clip was ear-checked for the text as it is now.
 import { CEFR, UI_LANGS, type Explain, type Lesson, type Option, type PlacementItem, type Provenance, type Target, type TeachBundle, type TeachConfig } from "./types";
-import { PER_LEVEL } from "./placement";
 
 /** Words that mark test material. One of these anywhere in a served bundle fails the build. */
 export const FIXTURE_MARK = /[Ff]ixture|FIXTURE|[Pp]laceholder|[Ll]orem ipsum|\bTODO\b|\bTBD\b/; // case matters: "todo" is a real word in some languages
 export const MIN = { words: 5, grammar: 1, exercises: 6, speaking: 3, dialogues: 1 };
+/** A real calendar day (31 February is not one). */
+export const realDay = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+const NOBODY = /\b(pending|unknown|none|n\/a|not yet|to be)\b/i;
 const ARABIC = /\p{Script=Arabic}/u;
 
 export function validateTeach(b: TeachBundle, cfg: TeachConfig, opts: { needAudio: boolean; allowFixture?: boolean }): string[] {
@@ -16,13 +18,13 @@ export function validateTeach(b: TeachBundle, cfg: TeachConfig, opts: { needAudi
     if (b.lessons.length || b.placement.length || Object.keys(b.audio ?? {}).length) bad("teach content present but no verified pack version");
     return errs;
   }
-  const ids = new Set<string>(), uniq = (id: string, w: string) => { if (!/^[a-z0-9-]+$/.test(id ?? "")) bad(`${w}: id "${id}" must be lower-case letters, digits and dashes`); if (ids.has(id)) bad(`${w}: id "${id}" used twice`); ids.add(id); };
+  const ids = new Set<string>(), uniq = (id: string, w: string) => { if (!/^[a-zü0-9-]+$/.test(id ?? "")) bad(`${w}: id "${id}" must be lower-case letters, digits and dashes`); if (ids.has(id)) bad(`${w}: id "${id}" used twice`); ids.add(id); };
   const explain = (e: Explain | undefined, w: string) => {
     for (const l of UI_LANGS) if (typeof e?.[l] !== "string" || !e[l].trim()) bad(`${w}: explanation missing in ${l}`);
     if (e?.["ur-Latn"] && ARABIC.test(e["ur-Latn"])) bad(`${w}: ur-Latn must be in Roman letters`);
     if (e?.ar && !ARABIC.test(e.ar)) bad(`${w}: ar has no Arabic text`);
   };
-  const target = (t: Target | undefined, lv: Lesson["level"], w: string, audio: boolean) => {
+  const target = (t: Target | undefined, lv: string, w: string, audio: boolean) => {
     if (typeof t?.text !== "string" || !t.text.trim()) { bad(`${w}: text missing`); return; }
     errs.push(...cfg.checkTarget(t, lv, w));
     if (t.gloss) explain(t.gloss, `${w}.gloss`);
@@ -34,10 +36,14 @@ export function validateTeach(b: TeachBundle, cfg: TeachConfig, opts: { needAudi
     }
   };
   const prov = (p: Provenance | undefined, w: string) => {
-    if (!p?.author?.trim() || !p.verifiedBy?.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(p.verifiedOn ?? "")) bad(`${w}: provenance (author, verifiedBy, verifiedOn) incomplete`);
-    else if (p.author.trim().toLowerCase() === p.verifiedBy.trim().toLowerCase()) bad(`${w}: author and verifier are the same`);
+    if (!p?.author?.trim() || !p.verifiedBy?.trim() || !p.verifiedOn) { bad(`${w}: provenance (author, verifiedBy, verifiedOn) incomplete`); return; }
+    if (p.author.trim().toLowerCase() === p.verifiedBy.trim().toLowerCase()) bad(`${w}: author and verifier are the same`);
+    if (NOBODY.test(p.verifiedBy)) bad(`${w}: not verified yet (verifiedBy "${p.verifiedBy}")`);
+    if (!realDay(p.verifiedOn)) bad(`${w}: verifiedOn "${p.verifiedOn}" is not a real date`);
+    else if (!realDay(b.importedAt)) bad(`${w}: the bundle has no import date to compare verifiedOn with`);
+    else if (p.verifiedOn > b.importedAt) bad(`${w}: verifiedOn ${p.verifiedOn} is after the import (${b.importedAt})`);
   };
-  const choice = (o: Option[] | undefined, k: number, lv: Lesson["level"], w: string, min: number) => {
+  const choice = (o: Option[] | undefined, k: number, lv: string, w: string, min: number) => {
     if (!Array.isArray(o) || o.length < min) { bad(`${w}: at least ${min} options`); return; }
     o.forEach((x, i) => { const y = `${w}.options[${i}]`; if ("text" in x) target(x, lv, y, false); else if ("say" in x) explain(x.say, y); else if (!x.reading?.trim()) bad(`${y}: empty`); });
     // in EVERY language: two different words with the same translation would make two right answers
@@ -46,20 +52,29 @@ export function validateTeach(b: TeachBundle, cfg: TeachConfig, opts: { needAudi
   };
 
   for (const [lv, e] of Object.entries(b.examLevels ?? {})) if (!(CEFR as readonly string[]).includes(lv) || !e?.name?.trim() || !/^https:\/\//.test(e.source ?? "")) bad(`examLevels.${lv}: needs a name and an https source`);
-  for (const l of CEFR) { const n = b.placement.filter((i) => i.level === l).length; if (n && n < PER_LEVEL) bad(`placement ${l}: ${n} questions, ${PER_LEVEL} needed`); }
+  const pol = b.placementPolicy, levels = pol?.levels ?? [];
+  if (b.placement.length && !pol) bad("placement questions without a placement policy");
+  if (pol) {
+    if (!levels.length || new Set(levels).size !== levels.length) bad("placement policy: levels must be a list without repeats");
+    if (!Number.isInteger(pol.perLevel) || pol.perLevel < 1 || !Number.isInteger(pol.passRight) || pol.passRight < 1 || pol.passRight > pol.perLevel) bad("placement policy: the pass rule is impossible");
+    if (pol.results?.length !== levels.length + 1) bad(`placement policy: ${pol.results?.length ?? 0} result messages, ${levels.length + 1} needed`);
+    pol.results?.forEach((r, i) => explain(r, `placement policy.results[${i}]`)); explain(pol.offerReview, "placement policy.offerReview");
+    for (const l of levels) { const n = b.placement.filter((i) => i.level === l).length; if (n !== pol.perLevel) bad(`placement ${l}: ${n} questions, ${pol.perLevel} needed`); }
+  }
   if (b.lessons.length && !b.placement.length) bad("lessons without a placement test");
-  b.placement.forEach((i: PlacementItem) => { const w = `placement ${i.id}`; uniq(i.id, w); if (!CEFR.includes(i.level)) bad(`${w}: unknown level`); explain(i.prompt, `${w}.prompt`); if (i.show) target(i.show, i.level, `${w}.show`, false); choice(i.options, i.correct, i.level, w, 3); prov(i.provenance, w); });
+  b.placement.forEach((i: PlacementItem) => { const w = `placement ${i.id}`; uniq(i.id, w); if (!levels.includes(i.level)) bad(`${w}: unknown level ${i.level}`); explain(i.prompt, `${w}.prompt`); if (i.show) target(i.show, i.level, `${w}.show`, false); choice(i.options, i.correct, i.level, w, 3); prov(i.provenance, w); });
   // a placement whose keys sit mostly in one place can be passed by guessing it
-  for (const l of CEFR) { const ks = b.placement.filter((i) => i.level === l).map((i) => i.correct); if (ks.length >= PER_LEVEL && new Set(ks).size < 2) bad(`placement ${l}: every key is at the same place`); }
+  for (const l of levels) { const ks = b.placement.filter((i) => i.level === l).map((i) => i.correct); if (ks.length > 1 && new Set(ks).size < 2) bad(`placement ${l}: every key is at the same place`); }
 
   const orders = new Set<string>(), taught = new Set<string>();
   const sorted = [...b.lessons].sort((x, y) => CEFR.indexOf(x.level) - CEFR.indexOf(y.level) || x.order - y.order);
   for (const l of sorted) {
-    const w = `lesson ${l.id}`; uniq(l.id, w);
+    const w = `lesson ${l.id}`; uniq(l.id, w); if (/ü/.test(l.id)) bad(`${w}: a lesson id is part of its web address, so no ü`);
+    if (l.kind !== undefined && l.kind !== "review") bad(`${w}: unknown kind "${l.kind}"`);
     if (!CEFR.includes(l.level)) { bad(`${w}: unknown level ${l.level}`); continue; }
     if (!Number.isInteger(l.order) || l.order < 1 || orders.has(`${l.level}${l.order}`)) bad(`${w}: order must be a whole number used once in ${l.level}`); orders.add(`${l.level}${l.order}`);
     explain(l.title, `${w}.title`); explain(l.goal, `${w}.goal`); prov(l.provenance, w);
-    for (const k of Object.keys(MIN) as (keyof typeof MIN)[]) if (!Array.isArray(l[k]) || l[k].length < MIN[k]) bad(`${w}: ${l[k]?.length ?? 0} ${k}, at least ${MIN[k]}`);
+    for (const k of Object.keys(MIN) as (keyof typeof MIN)[]) if (!Array.isArray(l[k]) || l[k].length < (l.kind === "review" && (k === "words" || k === "grammar") ? 0 : MIN[k])) bad(`${w}: ${l[k]?.length ?? 0} ${k}, at least ${MIN[k]}`);
     (l.words ?? []).forEach((x) => { uniq(x.id, w); taught.add(x.id); target(x, l.level, `${w} word ${x.id}`, true); explain(x.gloss, `${w} word ${x.id}.gloss`); });
     (l.grammar ?? []).forEach((g) => { const y = `${w} grammar ${g.id}`; uniq(g.id, w); taught.add(g.id); explain(g.title, `${y}.title`); explain(g.explain, `${y}.explain`); if (!g.examples?.length) bad(`${y}: no example`); (g.examples ?? []).forEach((t, i) => { target(t, l.level, `${y}.examples[${i}]`, true); explain(t.gloss, `${y}.examples[${i}].gloss`); }); });
     const voice = (v: string, y: string) => { if (!cfg.voices.includes(v)) bad(`${y}: voice "${v}" is not one of ${cfg.voices.join(", ")}`); };

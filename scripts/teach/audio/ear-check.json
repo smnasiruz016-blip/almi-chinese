@@ -1,0 +1,2436 @@
+{
+ "packVersion": "2026-12-23.2",
+ "model": "small",
+ "rule": "char similarity >= 0.85 per sentence, joined length within 0.35 s; same sound with tone, or the same number in digits (field 'by'); one-syllable clips it could not confirm: scripts/audio/one-syllable.py",
+ "clips": {
+  "100100942969210e": {
+   "pass": true,
+   "seconds": 0.41,
+   "piecesSeconds": 0.41,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你",
+     "heard": "你",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "4b8402e9b16a8b2b": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "您",
+     "heard": "你",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 您 你 年; tone 2: pitch 218→212→289 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "572a4f545ba9e67d": {
+   "pass": true,
+   "seconds": 0.42,
+   "piecesSeconds": 0.42,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "好",
+     "heard": "好",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "4a0512da75dd82ae": {
+   "pass": true,
+   "seconds": 0.45,
+   "piecesSeconds": 0.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你好",
+     "heard": "你好。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "845ad8bce7ee408b": {
+   "pass": true,
+   "seconds": 0.39,
+   "piecesSeconds": 0.39,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我",
+     "heard": "我",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "fb5bc1e2af88bd7b": {
+   "pass": true,
+   "seconds": 0.4,
+   "piecesSeconds": 0.4,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "他",
+     "heard": "嗨",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 它 他 她; tone 1: pitch 307→306→309 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "6b918baa9b4fc9c8": {
+   "pass": true,
+   "seconds": 0.4,
+   "piecesSeconds": 0.4,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "她",
+     "heard": "嗨",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 它 他 她; tone 1: pitch 307→306→309 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "2a0ecdd3a5f3e350": {
+   "pass": true,
+   "seconds": 0.39,
+   "piecesSeconds": 0.39,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我们",
+     "heard": "我们",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "3129245e442b4db8": {
+   "pass": true,
+   "seconds": 0.43,
+   "piecesSeconds": 0.43,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你们",
+     "heard": "你们",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "1da664571aa98fc9": {
+   "pass": true,
+   "seconds": 0.52,
+   "piecesSeconds": 0.52,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "是",
+     "heard": "是",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "bb8a703b55e827b8": {
+   "pass": true,
+   "seconds": 0.39,
+   "piecesSeconds": 0.39,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "不",
+     "heard": "",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 不 读 分; tone 4: pitch 324→206→227 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "4b7acbd9b4d5ee57": {
+   "pass": true,
+   "seconds": 0.42,
+   "piecesSeconds": 0.42,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "吗",
+     "heard": "嘛",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "same sound"
+    }
+   ]
+  },
+  "61a8463117e7bdd0": {
+   "pass": true,
+   "seconds": 0.47,
+   "piecesSeconds": 0.47,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "很",
+     "heard": "哼",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 很 和 还; tone 3: pitch 219→205→226 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "ab598bbdee7e51c0": {
+   "pass": true,
+   "seconds": 0.4,
+   "piecesSeconds": 0.4,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "都",
+     "heard": "",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 都 多 到; tone 1: pitch 308→308→324 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "0706bd43cf009e4a": {
+   "pass": true,
+   "seconds": 0.5,
+   "piecesSeconds": 0.5,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "谢谢",
+     "heard": "谢谢!",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "7734dd401bee486a": {
+   "pass": true,
+   "seconds": 0.64,
+   "piecesSeconds": 0.64,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "不客气",
+     "heard": "不客气!",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "d70821d77400c6fc": {
+   "pass": true,
+   "seconds": 0.59,
+   "piecesSeconds": 0.59,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "对不起",
+     "heard": "对不起。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "d25fc8aeecb9eb3d": {
+   "pass": true,
+   "seconds": 0.69,
+   "piecesSeconds": 0.69,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "没关系",
+     "heard": "没关系。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "eb93ae674b531796": {
+   "pass": true,
+   "seconds": 0.47,
+   "piecesSeconds": 0.47,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "再见",
+     "heard": "再见",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "a9425c0b6f081537": {
+   "pass": true,
+   "seconds": 0.52,
+   "piecesSeconds": 0.52,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "老师",
+     "heard": "老师",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "d30ddd46ed4abb0c": {
+   "pass": true,
+   "seconds": 0.53,
+   "piecesSeconds": 0.53,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "学生",
+     "heard": "学生",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "e81fce17995069c9": {
+   "pass": true,
+   "seconds": 0.81,
+   "piecesSeconds": 0.81,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我是学生。",
+     "heard": "我是学生。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "c41c8ed7ca0cbf29": {
+   "pass": true,
+   "seconds": 0.8,
+   "piecesSeconds": 0.8,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "她是老师。",
+     "heard": "他是老师。",
+     "score": 0.75,
+     "pass": true,
+     "model": "small",
+     "by": "same sound"
+    }
+   ]
+  },
+  "d4635dd5f51df251": {
+   "pass": true,
+   "seconds": 0.89,
+   "piecesSeconds": 0.89,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你是老师吗？",
+     "heard": "你是老师吗?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "2c7c9633c24955cf": {
+   "pass": true,
+   "seconds": 1.45,
+   "piecesSeconds": 1.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "不是，我是学生。",
+     "heard": "不是 我是学生。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "93e86e6e7c48e013": {
+   "pass": true,
+   "seconds": 0.97,
+   "piecesSeconds": 0.97,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我不是老师。",
+     "heard": "我不是老师。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "657af3df16217a0a": {
+   "pass": true,
+   "seconds": 0.63,
+   "piecesSeconds": 0.63,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我很好。",
+     "heard": "我很好。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "970798ec6256a362": {
+   "pass": true,
+   "seconds": 1.02,
+   "piecesSeconds": 1.02,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "王老师很好。",
+     "heard": "王老师很好。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "11011aaf9168ed3a": {
+   "pass": true,
+   "seconds": 1.05,
+   "piecesSeconds": 1.05,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我们都是学生。",
+     "heard": "我们都是学生。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "1b83b371989b3f7c": {
+   "pass": true,
+   "seconds": 1.19,
+   "piecesSeconds": 1.19,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你们都是学生吗？",
+     "heard": "你们都是学生吗?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "94c810c952858794": {
+   "pass": true,
+   "seconds": 1.88,
+   "piecesSeconds": 1.88,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你们好！我是王老师。",
+     "heard": "你们好,我是王老师。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "a2b356dd7514100d": {
+   "pass": true,
+   "seconds": 0.58,
+   "piecesSeconds": 0.58,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "老师好！",
+     "heard": "老师好。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "c40c4cbafdcfce66": {
+   "pass": true,
+   "seconds": 0.73,
+   "piecesSeconds": 0.73,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你是学生吗？",
+     "heard": "你是学生吗?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "2ebf60fb0248f2e3": {
+   "pass": true,
+   "seconds": 1.34,
+   "piecesSeconds": 1.34,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "是，我是学生。",
+     "heard": "是,我是学生。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "fa91b36fababad15": {
+   "pass": true,
+   "seconds": 1.64,
+   "piecesSeconds": 1.64,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "老师，她是学生吗？",
+     "heard": "老师,他是学生吗?",
+     "score": 0.857,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "569a38368ce00793": {
+   "pass": true,
+   "seconds": 1.14,
+   "piecesSeconds": 1.14,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "不是，她是老师。",
+     "heard": "不是,他是老师。",
+     "score": 0.833,
+     "pass": true,
+     "model": "small",
+     "by": "same sound"
+    }
+   ]
+  },
+  "9c4a24fa3a2140a5": {
+   "pass": true,
+   "seconds": 0.52,
+   "piecesSeconds": 0.52,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "对不起！",
+     "heard": "对不起。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "25ac70788b3f0259": {
+   "pass": true,
+   "seconds": 0.69,
+   "piecesSeconds": 0.69,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "没关系。",
+     "heard": "没关系。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "9e9e21f13b3b9c72": {
+   "pass": true,
+   "seconds": 2.01,
+   "piecesSeconds": 2.01,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "您好！您是老师吗？",
+     "heard": "您好,您是老师吗?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "a559beeed962dd44": {
+   "pass": true,
+   "seconds": 0.82,
+   "piecesSeconds": 0.82,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我们都是学生！",
+     "heard": "我们都是学生。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "4a7e92a3402ddbb3": {
+   "pass": true,
+   "seconds": 1.57,
+   "piecesSeconds": 1.57,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "很好！再见！",
+     "heard": "很好! 再见!",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "0b849d9ff8b77201": {
+   "pass": true,
+   "seconds": 0.4,
+   "piecesSeconds": 0.4,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "再见！",
+     "heard": "再见。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "d9ce82ceeb64f894": {
+   "pass": true,
+   "seconds": 0.92,
+   "piecesSeconds": 0.92,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你是学生吗？",
+     "heard": "你是学生吗?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "e350810cee445c67": {
+   "pass": true,
+   "seconds": 1.01,
+   "piecesSeconds": 1.01,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "不是，我是老师。",
+     "heard": "不是 我是老师。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "d307838a3909c110": {
+   "pass": true,
+   "seconds": 0.41,
+   "piecesSeconds": 0.41,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你们好！",
+     "heard": "你们好!",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "2436d37bee65de1b": {
+   "pass": true,
+   "seconds": 0.65,
+   "piecesSeconds": 0.65,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "老师好！",
+     "heard": "老师好。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "3bdf687f4f6f699d": {
+   "pass": true,
+   "seconds": 1.91,
+   "piecesSeconds": 1.91,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我是学生，我不是老师。",
+     "heard": "我是学生,我不是老师。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "f97e3700e44f5835": {
+   "pass": true,
+   "seconds": 1.85,
+   "piecesSeconds": 1.85,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你好吗？我很好。",
+     "heard": "你好吗? 我很好。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "4c2b6cd6c1f20c8e": {
+   "pass": true,
+   "seconds": 1.61,
+   "piecesSeconds": 1.61,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "谢谢！再见！",
+     "heard": "谢谢 再见",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "f9ed8948798557f7": {
+   "pass": true,
+   "seconds": 3.62,
+   "piecesSeconds": 3.62,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你好！我是王老师。你是学生吗？",
+     "heard": "你好,我是王老师。你是学生吗?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "0cbcf3daca3e9e43": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "叫",
+     "heard": "叫",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "29965ceb529832ab": {
+   "pass": true,
+   "seconds": 0.43,
+   "piecesSeconds": 0.43,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "什么",
+     "heard": "什么?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "4023ef060d8a0fc3": {
+   "pass": true,
+   "seconds": 0.48,
+   "piecesSeconds": 0.48,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "名字",
+     "heard": "名字",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "e2741bd6e4cc2849": {
+   "pass": true,
+   "seconds": 0.51,
+   "piecesSeconds": 0.51,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "认识",
+     "heard": "认识",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "5b5ed879e2c978be": {
+   "pass": true,
+   "seconds": 0.5,
+   "piecesSeconds": 0.5,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "高兴",
+     "heard": "高兴",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "52c3e34cde57a627": {
+   "pass": true,
+   "seconds": 0.52,
+   "piecesSeconds": 0.52,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "也",
+     "heard": "Yeah",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 也 一 有; tone 3: pitch 228→205→212 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "d28be998a77a76af": {
+   "pass": true,
+   "seconds": 0.42,
+   "piecesSeconds": 0.42,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "呢",
+     "heard": "Nah",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 那 呢 哪; tone neutral: pitch 297→229→248 Hz; vowel 604 Hz (个 热 课 572, 那 大 他 1213)",
+     "by": "consonant chosen, vowel and tone measured"
+    }
+   ]
+  },
+  "b4e17c491fa9c62b": {
+   "pass": true,
+   "seconds": 0.6,
+   "piecesSeconds": 0.6,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "哪",
+     "heard": "呐...",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 那 哪 呢; tone 3: pitch 136→117→134 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "2d294254dc5bf272": {
+   "pass": true,
+   "seconds": 0.46,
+   "piecesSeconds": 0.46,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "国",
+     "heard": "果",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 国 狗 口; tone 2: pitch 214→203→277 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "12b8099b5d943e3e": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "人",
+     "heard": "人?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "6a5262eb7720195e": {
+   "pass": true,
+   "seconds": 0.5,
+   "piecesSeconds": 0.5,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "中国",
+     "heard": "中国",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "f755a5e0303f178e": {
+   "pass": true,
+   "seconds": 0.33,
+   "piecesSeconds": 0.33,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "的",
+     "heard": "",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 大 它 到; tone neutral: pitch 281→279→302 Hz; vowel 579 Hz (个 热 课 572, 那 大 他 1213)",
+     "by": "consonant chosen, vowel and tone measured"
+    }
+   ]
+  },
+  "5bcaa66db12d2e04": {
+   "pass": true,
+   "seconds": 0.46,
+   "piecesSeconds": 0.46,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "朋友",
+     "heard": "朋友",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "9d24362f8103047e": {
+   "pass": true,
+   "seconds": 0.54,
+   "piecesSeconds": 0.54,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "同学",
+     "heard": "同学",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "01d45e9dd8842165": {
+   "pass": true,
+   "seconds": 0.52,
+   "piecesSeconds": 0.52,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "谁",
+     "heard": "谁?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "b6ae5ea56e183c04": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "有",
+     "heard": "有",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "f9c449c3cf07fea4": {
+   "pass": true,
+   "seconds": 0.46,
+   "piecesSeconds": 0.46,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "家",
+     "heard": "亲爱。",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 家 叫 吃; tone 1: pitch 314→314→320 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "a1040419b35f6619": {
+   "pass": true,
+   "seconds": 0.49,
+   "piecesSeconds": 0.49,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "和",
+     "heard": "和",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "6586c4d2d8fd6a0a": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "爸爸",
+     "heard": "爸爸",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "ca8ce041c4702df4": {
+   "pass": true,
+   "seconds": 0.45,
+   "piecesSeconds": 0.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "妈妈",
+     "heard": "妈妈",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "db3e904ef68d0a97": {
+   "pass": true,
+   "seconds": 0.48,
+   "piecesSeconds": 0.48,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "几",
+     "heard": "其",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 几 去 读; tone 3: pitch 217→208→232 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "bda96d036b198935": {
+   "pass": true,
+   "seconds": 0.45,
+   "piecesSeconds": 0.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "口",
+     "heard": "口",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "6cedd735152eb858": {
+   "pass": true,
+   "seconds": 0.45,
+   "piecesSeconds": 0.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "个",
+     "heard": "哥",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "same sound"
+    }
+   ]
+  },
+  "25142735cf42e1ca": {
+   "pass": true,
+   "seconds": 1.05,
+   "piecesSeconds": 1.05,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你叫什么名字？",
+     "heard": "你叫什么名字?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "4cbad0543cea8ca5": {
+   "pass": true,
+   "seconds": 0.64,
+   "piecesSeconds": 0.64,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "他是谁？",
+     "heard": "他是谁?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "acda654c962ea21c": {
+   "pass": true,
+   "seconds": 1.0,
+   "piecesSeconds": 1.0,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我是中国人。",
+     "heard": "我是中国人。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "03a083ad1e1f29b7": {
+   "pass": true,
+   "seconds": 0.99,
+   "piecesSeconds": 0.99,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你是哪国人？",
+     "heard": "你是哪国人?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "ae08cd7d31f9162c": {
+   "pass": true,
+   "seconds": 0.89,
+   "piecesSeconds": 0.89,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我也很高兴。",
+     "heard": "我也很高兴。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "a125603f3d9854f4": {
+   "pass": true,
+   "seconds": 0.43,
+   "piecesSeconds": 0.43,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你呢？",
+     "heard": "你呢?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "8d4edf65bf58960a": {
+   "pass": true,
+   "seconds": 1.14,
+   "piecesSeconds": 1.14,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "她是我的同学。",
+     "heard": "她是我的同学。",
+     "score": 1.0,
+     "pass": true,
+     "model": "medium"
+    }
+   ]
+  },
+  "0972e56f3640a073": {
+   "pass": true,
+   "seconds": 0.9,
+   "piecesSeconds": 0.9,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "他是我爸爸。",
+     "heard": "他是我爸爸。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "959fc8fa02b65ca6": {
+   "pass": true,
+   "seconds": 1.15,
+   "piecesSeconds": 1.15,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我家有三口人。",
+     "heard": "我家有三口人。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "126585438603eb0a": {
+   "pass": true,
+   "seconds": 1.3,
+   "piecesSeconds": 1.3,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我有一个中国朋友。",
+     "heard": "我有一个中国朋友。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "bfeae043a233940f": {
+   "pass": true,
+   "seconds": 3.33,
+   "piecesSeconds": 3.33,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你好！我叫阿里。你叫什么名字？",
+     "heard": "你好 我叫阿里 你叫什么名字?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "cbbdd88e2ee5720a": {
+   "pass": true,
+   "seconds": 1.87,
+   "piecesSeconds": 1.87,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你好！我叫玛丽。",
+     "heard": "你好,我叫玛丽。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "170d2c5591b87ebf": {
+   "pass": true,
+   "seconds": 0.84,
+   "piecesSeconds": 0.84,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "认识你很高兴。",
+     "heard": "认识你很高兴。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "7b959d080dc0f169": {
+   "pass": true,
+   "seconds": 2.51,
+   "piecesSeconds": 2.51,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我也很高兴。你是哪国人？",
+     "heard": "我也很高兴。你是哪国人?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "55f0bffe2fe93c13": {
+   "pass": true,
+   "seconds": 2.45,
+   "piecesSeconds": 2.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我是巴基斯坦人。你呢？",
+     "heard": "我是巴基斯坦人,你呢?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "4d1380b02db575b6": {
+   "pass": true,
+   "seconds": 0.93,
+   "piecesSeconds": 0.93,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我是英国人。",
+     "heard": "我是英国人。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "b58116583b477138": {
+   "pass": true,
+   "seconds": 2.22,
+   "piecesSeconds": 2.22,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "他是我爸爸。她是我妈妈。",
+     "heard": "他是我爸爸,他是我妈妈。",
+     "score": 0.9,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "bd3fbebf454397d3": {
+   "pass": true,
+   "seconds": 1.16,
+   "piecesSeconds": 1.16,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你家有几口人？",
+     "heard": "你家有几口人?",
+     "score": 1.0,
+     "pass": true,
+     "model": "medium"
+    }
+   ]
+  },
+  "7dfd72484b73971a": {
+   "pass": true,
+   "seconds": 2.95,
+   "piecesSeconds": 2.95,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我家有三口人：爸爸、妈妈和我。",
+     "heard": "我家有三口人,爸爸,妈妈和我。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "f826c48a484c1d8d": {
+   "pass": true,
+   "seconds": 1.22,
+   "piecesSeconds": 1.22,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你爸爸是老师吗？",
+     "heard": "你爸爸是老师吗?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "1fc1e56a585bf9da": {
+   "pass": true,
+   "seconds": 2.07,
+   "piecesSeconds": 2.07,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "是。我妈妈也是老师。",
+     "heard": "是,我妈妈也是老师。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "ced5eed45f532af5": {
+   "pass": true,
+   "seconds": 1.15,
+   "piecesSeconds": 1.15,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "她是你的朋友吗？",
+     "heard": "他是你的朋友吗?",
+     "score": 0.857,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "26d4fee5eb666ac0": {
+   "pass": true,
+   "seconds": 1.5,
+   "piecesSeconds": 1.5,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "不是，她是我的同学。",
+     "heard": "不是,他是我的同学。",
+     "score": 0.875,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "6c56b5824c2b3fc2": {
+   "pass": true,
+   "seconds": 0.98,
+   "piecesSeconds": 0.98,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我家有五口人。",
+     "heard": "我家有五口人。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "e8ca6beeb4346e88": {
+   "pass": true,
+   "seconds": 1.15,
+   "piecesSeconds": 1.15,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "认识你很高兴。",
+     "heard": "认识你很高兴。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "8089ca3c9f190d0a": {
+   "pass": true,
+   "seconds": 1.93,
+   "piecesSeconds": 1.93,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我是巴基斯坦人，你呢？",
+     "heard": "我是巴基斯坦人,你呢?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "b6376d20a694b415": {
+   "pass": true,
+   "seconds": 2.85,
+   "piecesSeconds": 2.85,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我家有三口人：爸爸、妈妈和我。",
+     "heard": "我家有三口人,爸爸,妈妈和我。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "7fbb0187adfcc318": {
+   "pass": true,
+   "seconds": 3.57,
+   "piecesSeconds": 3.57,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你好！我叫玛丽。你叫什么名字？",
+     "heard": "你好,我叫玛丽。你叫什么名字?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "e18abbb17f5a16a6": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "零",
+     "heard": "0",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "6e1a0af6f55bd34a": {
+   "pass": true,
+   "seconds": 0.4,
+   "piecesSeconds": 0.4,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "一",
+     "heard": "1",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "9f27be13d59adeda": {
+   "pass": true,
+   "seconds": 0.27,
+   "piecesSeconds": 0.27,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "二",
+     "heard": "啊",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 二 爱 有; tone 4: pitch 346→264→271 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "095bb066a093328a": {
+   "pass": true,
+   "seconds": 0.53,
+   "piecesSeconds": 0.53,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "三",
+     "heard": "3",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "c8d3033d6ac98c4f": {
+   "pass": true,
+   "seconds": 0.54,
+   "piecesSeconds": 0.54,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "四",
+     "heard": "四",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "eb791786235f6939": {
+   "pass": true,
+   "seconds": 0.34,
+   "piecesSeconds": 0.34,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "五",
+     "heard": "我",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 五 我 有; tone 3: pitch 209→200→227 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "d4dd1307dc79617b": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "六",
+     "heard": "6.",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "f7ee30f42534c0ca": {
+   "pass": true,
+   "seconds": 0.52,
+   "piecesSeconds": 0.52,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "七",
+     "heard": "七",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "27fe3dfbc382ffc8": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "八",
+     "heard": "拜拜",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 八 吧 大; tone 1: pitch 314→308→314 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "39c1a5fe97628594": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "九",
+     "heard": "9.",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "d02be0708a143322": {
+   "pass": true,
+   "seconds": 0.57,
+   "piecesSeconds": 0.57,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "十",
+     "heard": "是",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 十 是 水; tone 2: pitch 212→205→269 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "7aa26b7c58bb5dbf": {
+   "pass": true,
+   "seconds": 0.46,
+   "piecesSeconds": 0.46,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "百",
+     "heard": "拜拜",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 百 喂 来; tone 3: pitch 222→203→220 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "b7f0e3796cfac4ea": {
+   "pass": true,
+   "seconds": 0.49,
+   "piecesSeconds": 0.49,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "千",
+     "heard": "切",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 千 前 些; tone 1: pitch 308→308→310 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "12a4be5abcc61b4f": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "两",
+     "heard": "凉",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 两 了 冷; tone 3: pitch 225→205→226 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "635dab0b6b3e63fb": {
+   "pass": true,
+   "seconds": 0.56,
+   "piecesSeconds": 0.56,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "岁",
+     "heard": "是",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 岁 睡 水; tone 4: pitch 324→207→210 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "e0c6e9c02997dfe6": {
+   "pass": true,
+   "seconds": 0.37,
+   "piecesSeconds": 0.37,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "多",
+     "heard": "",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 多 读 都; tone 1: pitch 300→298→306 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "0b7e9c449698ce97": {
+   "pass": true,
+   "seconds": 0.44,
+   "piecesSeconds": 0.44,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "大",
+     "heard": "",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 大 读 到; tone 4: pitch 340→218→221 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "9aee5c4507306ff5": {
+   "pass": true,
+   "seconds": 0.45,
+   "piecesSeconds": 0.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "年",
+     "heard": "你",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 年 您 你; tone 2: pitch 219→208→277 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "94d5ac382252d38e": {
+   "pass": true,
+   "seconds": 0.29,
+   "piecesSeconds": 0.29,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "月",
+     "heard": "月",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "c0f4a4bdabbc5dcb": {
+   "pass": true,
+   "seconds": 0.41,
+   "piecesSeconds": 0.41,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "号",
+     "heard": "好",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "same sound"
+    }
+   ]
+  },
+  "25981f04b505a24a": {
+   "pass": true,
+   "seconds": 0.55,
+   "piecesSeconds": 0.55,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "星期",
+     "heard": "星期",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "8cdf4b6f88716db4": {
+   "pass": true,
+   "seconds": 0.52,
+   "piecesSeconds": 0.52,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天",
+     "heard": "今天",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "98cfd3b2848c9dbd": {
+   "pass": true,
+   "seconds": 0.53,
+   "piecesSeconds": 0.53,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "明天",
+     "heard": "明天",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "f6599a5d202380a0": {
+   "pass": true,
+   "seconds": 0.51,
+   "piecesSeconds": 0.51,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "昨天",
+     "heard": "昨天",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "c4d8d970765a52c3": {
+   "pass": true,
+   "seconds": 0.51,
+   "piecesSeconds": 0.51,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "现在",
+     "heard": "现在",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "f719beee709af2a4": {
+   "pass": true,
+   "seconds": 0.45,
+   "piecesSeconds": 0.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "点",
+     "heard": "别忘了点赞、订阅、转发、打赏、打赏、打赏、打赏、打赏、打赏。",
+     "score": 0.091,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 点 天 听; tone 3: pitch 234→198→213 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "da7f0ddf87d19606": {
+   "pass": true,
+   "seconds": 0.45,
+   "piecesSeconds": 0.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "分",
+     "heard": "分",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "9595b18ff259153a": {
+   "pass": true,
+   "seconds": 0.43,
+   "piecesSeconds": 0.43,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "半",
+     "heard": "拜拜!",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "evidence": "best of 137 words: 半 吧 本; tone 4: pitch 326→211→215 Hz",
+     "by": "syllable chosen, tone measured"
+    }
+   ]
+  },
+  "b245f057064784cc": {
+   "pass": true,
+   "seconds": 0.56,
+   "piecesSeconds": 0.56,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "二十二",
+     "heard": "22",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "3b250cb633940fd0": {
+   "pass": true,
+   "seconds": 0.67,
+   "piecesSeconds": 0.67,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "九十九",
+     "heard": "99.",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "959a6507c37a0d56": {
+   "pass": true,
+   "seconds": 0.81,
+   "piecesSeconds": 0.81,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "一百零五",
+     "heard": "105",
+     "score": 0.0,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "bee93ace13a5cbbb": {
+   "pass": true,
+   "seconds": 1.31,
+   "piecesSeconds": 1.31,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我们有一百个学生。",
+     "heard": "我们有一百个学生。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "424d1f7ea0006e1e": {
+   "pass": true,
+   "seconds": 0.51,
+   "piecesSeconds": 0.51,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "两千",
+     "heard": "两千",
+     "score": 1.0,
+     "pass": true,
+     "model": "large-v3"
+    }
+   ]
+  },
+  "2b13ad9ccf009027": {
+   "pass": true,
+   "seconds": 1.02,
+   "piecesSeconds": 1.02,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我有两个朋友。",
+     "heard": "我有两个朋友。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "273258e14dbb1bf4": {
+   "pass": true,
+   "seconds": 0.82,
+   "piecesSeconds": 0.82,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天二号。",
+     "heard": "今天二号",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "332006243060e126": {
+   "pass": true,
+   "seconds": 0.66,
+   "piecesSeconds": 0.66,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你多大？",
+     "heard": "你多大!",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "86537671a73263cc": {
+   "pass": true,
+   "seconds": 0.89,
+   "piecesSeconds": 0.89,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我二十二岁。",
+     "heard": "我22岁",
+     "score": 0.444,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "40e3c36a5fa18f6d": {
+   "pass": true,
+   "seconds": 1.03,
+   "piecesSeconds": 1.03,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天星期三。",
+     "heard": "今天星期三",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "64adec192bbc1a0b": {
+   "pass": true,
+   "seconds": 2.21,
+   "piecesSeconds": 2.21,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "二〇二六年十二月二十三号",
+     "heard": "2026年12月23号",
+     "score": 0.261,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "23ca96a008cafdd3": {
+   "pass": true,
+   "seconds": 1.31,
+   "piecesSeconds": 1.31,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "现在三点十分。",
+     "heard": "现在3点10分。",
+     "score": 0.615,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "47edcb3141d51434": {
+   "pass": true,
+   "seconds": 0.87,
+   "piecesSeconds": 0.87,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "现在几点？",
+     "heard": "现在几点。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "cbfb92bafce09dff": {
+   "pass": true,
+   "seconds": 1.26,
+   "piecesSeconds": 1.26,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "阿里，你多大？",
+     "heard": "阿里,你多大。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "845825a635e8a23b": {
+   "pass": true,
+   "seconds": 1.89,
+   "piecesSeconds": 1.89,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我二十二岁。你呢？",
+     "heard": "我22岁,你呢?",
+     "score": 0.615,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "d0ca68047fb0ba0a": {
+   "pass": true,
+   "seconds": 0.99,
+   "piecesSeconds": 0.99,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我也二十二岁！",
+     "heard": "我也22岁",
+     "score": 0.545,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "a31c4e4e49336a23": {
+   "pass": true,
+   "seconds": 1.07,
+   "piecesSeconds": 1.07,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "小明，你几岁？",
+     "heard": "小明,你几岁?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "8c52fff1dc396757": {
+   "pass": true,
+   "seconds": 0.56,
+   "piecesSeconds": 0.56,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "我八岁。",
+     "heard": "我八岁",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "7f78c037559072a4": {
+   "pass": true,
+   "seconds": 0.64,
+   "piecesSeconds": 0.64,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天几号？",
+     "heard": "今天几号",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "6b94c489a3b3830f": {
+   "pass": true,
+   "seconds": 1.66,
+   "piecesSeconds": 1.66,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天十二月二十三号。",
+     "heard": "今天12月23号",
+     "score": 0.471,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "d61eaefbcdc76ad1": {
+   "pass": true,
+   "seconds": 0.98,
+   "piecesSeconds": 0.98,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天星期几？",
+     "heard": "今天星期几",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "2ef026bca205b0d5": {
+   "pass": true,
+   "seconds": 2.22,
+   "piecesSeconds": 2.22,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天星期三，明天星期四。",
+     "heard": "今天星期三 明天星期四",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "b7fcfc3ccda426c5": {
+   "pass": true,
+   "seconds": 0.63,
+   "piecesSeconds": 0.63,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "现在几点？",
+     "heard": "现在几点?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "1d40bef4de68691c": {
+   "pass": true,
+   "seconds": 1.09,
+   "piecesSeconds": 1.09,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "现在三点半。",
+     "heard": "现在3点半。",
+     "score": 0.8,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "d04dd0fe8561cd76": {
+   "pass": true,
+   "seconds": 1.14,
+   "piecesSeconds": 1.14,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天五月一号。",
+     "heard": "今天5月1号",
+     "score": 0.667,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "92075cec3bc49c52": {
+   "pass": true,
+   "seconds": 1.05,
+   "piecesSeconds": 1.05,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "现在九点半。",
+     "heard": "现在九点半。",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  },
+  "87c38f582ec484c9": {
+   "pass": true,
+   "seconds": 2.45,
+   "piecesSeconds": 2.45,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "今天十二月二十三号，星期三。",
+     "heard": "今天12月23号 星期三",
+     "score": 0.609,
+     "pass": true,
+     "model": "small",
+     "by": "number in digits"
+    }
+   ]
+  },
+  "5307ba83e4a8a799": {
+   "pass": true,
+   "seconds": 1.71,
+   "piecesSeconds": 1.71,
+   "lengthOk": true,
+   "lines": [
+    {
+     "zh": "你好！你多大？",
+     "heard": "你好!你多大?",
+     "score": 1.0,
+     "pass": true,
+     "model": "small"
+    }
+   ]
+  }
+ }
+}

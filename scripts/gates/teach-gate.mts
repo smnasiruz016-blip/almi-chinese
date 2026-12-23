@@ -4,6 +4,9 @@
 //   language    an explanation language is missing a string, is in the wrong script, or the AI is not told to use it
 //   cap         a learner can pass the daily money or message cap, also with many requests at the same moment
 //   content     a lesson that is not from a verified pack is served (test material, missing checker, missing language, unchecked clip)
+//   words       a served Chinese text uses a word outside the official list and the declared names and forms
+//   honesty     a screen or a lesson says a teacher or a native speaker checked it, or the quality line is not the agreed one
+//   guest       the preview guest exists anywhere but on a Vercel preview, or can reach the database or the AI
 //   engine      src/teach names a product or language, or imports anything from outside itself
 // Every part is loaded separately, so on code without the teacher each part says itself that it is missing.
 // Run: npx tsx scripts/gates/teach-gate.mts [--red]
@@ -20,9 +23,10 @@ const E = "src/teach/engine";
 const world = async () => ({
   placement: await load(`${E}/placement.ts`), path: await load(`${E}/path.ts`), review: await load(`${E}/review.ts`), mark: await load(`${E}/mark.ts`), cap: await load(`${E}/cap.ts`), talk: await load(`${E}/talk.ts`),
   validate: await load(`${E}/validate.ts`), types: await load(`${E}/types.ts`), strings: await load("src/teach/ui/strings.ts"), product: await load("src/lib/teach/product.ts"),
-  fixture: await load("scripts/teach/fixtures/fixture.ts"),
+  fixture: await load("scripts/teach/fixtures/fixture.ts"), words: await load("scripts/teach/words.ts"),
   bundle: existsSync(join(ROOT, "src/data/teach/bundle.json")) ? JSON.parse(readFileSync(join(ROOT, "src/data/teach/bundle.json"), "utf8")) : null,
   files: Object.fromEntries(walk(join(ROOT, "src")).filter((f) => !f.endsWith("bundle.json")).map((f) => [relative(ROOT, f).replace(/\\/g, "/"), readFileSync(f, "utf8")])) as Record<string, string>,
+  guest: await load("src/lib/teach/guest.ts"),
   clip: (f: string) => existsSync(join(ROOT, "public/teach/audio", f)),
   // the cap's store with the same rule as the SQL in store.ts: test and add in ONE step
   store: () => { const d = new Map<string, { turns: number; units: number }>(); return {
@@ -39,15 +43,15 @@ async function check(w: World): Promise<string[]> {
   const fx = w.fixture?.fixture();
 
   await part("placement", [w.placement, fx, route, w.product], () => {
-    const run = (know: string[]) => { const a: { id: string; choice: number | null }[] = []; for (let i = 0; i < 20; i++) { const s = w.placement!.placementStep(fx.placement, a); if (s.done) return s; for (const q of s.items) a.push({ id: q.id, choice: know.includes(q.level) ? q.correct : null }); } return { start: "never ends" }; };
-    need("placement", run([]).start === "A1", `a beginner starts at ${run([]).start}`);
-    need("placement", run(["A1"]).start === "A2", `a learner who passes A1 starts at ${run(["A1"]).start}`);
-    need("placement", run(["A1", "A2"]).start === "B1", `a learner who passes A1 and A2 starts at ${run(["A1", "A2"]).start}`);
-    need("placement", run(["A2"]).start === "A1", "a learner who fails A1 may not skip it");
+    const run = (know: string[]) => { const a: { id: string; choice: number | null }[] = []; for (let i = 0; i < 20; i++) { const s = w.placement!.placementStep(fx.placement, fx.placementPolicy, a); if (s.done) return s; for (const q of s.items) a.push({ id: q.id, choice: know.includes(q.level) ? q.correct : null }); } return { passed: "never ends" }; };
+    for (const [know, n, asked] of [[[], 0, 5], [["HSK1"], 1, 10], [["HSK1", "HSK2"], 2, 15], [["HSK1", "HSK2", "HSK3"], 3, 15], [["HSK2", "HSK3"], 0, 5], [["HSK1", "HSK3"], 1, 10]] as [string[], number, number][]) { const s = run(know); need("placement", s.passed === n && s.asked === asked, `knows ${know.join("+") || "nothing"}: ${s.passed} levels passed after ${s.asked} questions, ${n} after ${asked} wanted`); }
+    const four = fx.placement.map((q: Mod, i: number) => ({ id: q.id, choice: i % 5 < 4 ? q.correct : null })); need("placement", w.placement!.placementStep(fx.placement, fx.placementPolicy, four).passed === 3, "4 of 5 must pass a level");
+    const { placedCode, placedFrom } = w.placement!, T = w.product!.TEACH; need("placement", [0, 1, 2, 3].every((n) => placedFrom(placedCode(n), fx.placementPolicy) === n) && placedFrom("A1", fx.placementPolicy) === null && placedFrom("PLACED:9", fx.placementPolicy) === null, "a saved placement is not read back");
+    need("placement", T.startAfter(0) === "A1" && [1, 2, 3].every((n) => T.startAfter(n) === null), "a learner above Level 1 is put into lessons that do not exist");
     const three = fx.placement.map((q: Mod, i: number) => ({ id: q.id, choice: i % 5 < 3 ? q.correct : null }));
-    need("placement", w.placement!.placementStep(fx.placement, three).start === "A1", "3 of 5 must not pass a level");
+    need("placement", w.placement!.placementStep(fx.placement, fx.placementPolicy, three).passed === 0, "3 of 5 must not pass a level");
     need("placement", !/correct|provenance/.test(JSON.stringify(fx.placement.map(w.product!.clientPlacement))), "the key reaches the browser");
-    need("placement", /placementStep\(LESSONS\.placement/.test(route) && /clientPlacement/.test(route), "the API does not mark it on the server");
+    need("placement", /placementStep\(LESSONS\.placement, policy, answers\)/.test(route) && /message: policy\.results\[s\.passed\]/.test(route) && /clientPlacement/.test(route), "the API does not mark it on the server");
   });
 
   await part("path", [w.path, w.review, w.mark, fx, route], () => {
@@ -114,6 +118,24 @@ async function check(w: World): Promise<string[]> {
     need("content", /s\.coming/.test(w.files["src/teach/ui/Home.tsx"] ?? "") && /ready=\{LESSONS_IN\}/.test(w.files["src/app/(app)/learn/page.tsx"] ?? ""), "the page does not say lessons are coming when there are none");
   });
 
+  await part("words", [w.words, w.bundle], () => { for (const e of w.words!.checkWords(w.bundle, w.bundle.declared ?? []) as string[]) need("words", false, e); });
+
+  await part("honesty", [w.strings, w.bundle], () => {
+    const claim = /\b(teachers?|native[- ]speakers?|humans?|experts?|linguists?|professionals?|professors?|tutors?)\b[^.]{0,40}\b(checked|verified|reviewed|approved|written|made|proofread)\b|\b(checked|verified|reviewed|approved|written|made|proofread)\b[^.]{0,20}\bby\b[^.]{0,25}\b(teachers?|native|humans?|experts?|linguists?|professionals?|professors?|tutors?)\b|(ustad|ahl-e-zaban|mahir\w*)\b[^.]{0,30}\b(check|verify|tasdeeq)|راجعه?ا? (معلم|مدرس|متحدث|خبير)|دققه?ا? (معلم|مدرس|متحدث|خبير)/iu;
+    for (const [f, t] of Object.entries(w.files)) if (/\.tsx?$/.test(f) && /^src\/(app|components|teach|lib\/teach)\//.test(f)) { const m = claim.exec(t.replace(/^\s*(\/\/|\*|\/\*).*$/gm, "")); need("honesty", !m, `${f} claims a person checked the lessons: "${m?.[0]}"`); }
+    const said = JSON.stringify([w.bundle.lessons, w.bundle.placement, w.bundle.placementPolicy], (k, v) => (k === "provenance" ? undefined : v)), m = claim.exec(said); need("honesty", !m, `the lessons claim a person checked them: "${m?.[0]}"`);
+    need("honesty", w.strings!.STRINGS.en.quality === "AI-written, AI-reviewed", "the quality line is not the agreed one");
+  });
+
+  await part("guest", [w.guest, w.files["src/lib/teach/guest.ts"]], () => {
+    const old = process.env.VERCEL_ENV, on = (v?: string) => { if (v === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = v; return w.guest!.guestsAllowed() || w.guest!.isGuest("preview-guest"); };
+    const open = [undefined, "production", "development", ""].filter(on), pre = on("preview"); on(old);
+    need("guest", !open.length, `the guest exists where VERCEL_ENV is ${open.map(String).join(", ")}`); need("guest", pre, "the guest does not exist on a preview");
+    need("guest", !/prisma\.|getAnthropic/.test(w.files["src/lib/teach/guest.ts"]), "the guest uses the database or the AI");
+    const users = Object.entries(w.files).filter(([f, t]) => /teachUser|requireTeachUser/i.test(t) && f !== "src/lib/teach/guest.ts").map(([f]) => f).filter((f) => !/^src\/app\/(\(app\)\/(learn\/|layout\.tsx)|api\/teach\/)/.test(f)); need("guest", !users.length, `the guest can open ${users.join(", ")}`);
+    for (const fn of ["profileOf", "saveProfile", "wordStates", "lessonStates", "recordResults", "recordExercise"]) need("guest", new RegExp(`function ${fn}\\([\\s\\S]{0,260}?isGuest\\(userId\\)`).test(store ?? ""), `${fn} goes to the database for a guest`);
+  });
+
   const eng = Object.entries(w.files).filter(([f]) => f.startsWith("src/teach/"));
   await part("engine", [eng.length], () => {
     for (const [f, t] of eng) {
@@ -133,12 +155,14 @@ if (!process.argv.includes("--red")) {
 if (found.length) { console.log("TEACHER --red: FAIL, the clean run is not green"); process.exit(1); }
 
 const good = () => { const b = fresh.fixture!.fixture(); return JSON.parse(JSON.stringify(b).replace(/FIXTURE ?/g, "").replace(/fixture-/g, "")); };
-const withClips = (b: Mod) => { const add = (t: Mod) => { t.audio = `c${Object.keys(b.audio).length}`; b.audio[t.audio] = { file: "x.mp3", text: t.text, seconds: 1, earCheck: "PASS" }; }; b.packVersion = "2026-12-23.1"; for (const l of b.lessons) { [...l.words, ...l.grammar.flatMap((g: Mod) => g.examples), ...l.dialogues.flatMap((d: Mod) => d.lines), ...l.exercises.flatMap((e: Mod) => e.hear ?? []), ...l.speaking, l.talk.opening].forEach(add); } return b; };
+const withClips = (b: Mod) => { const add = (t: Mod) => { t.audio = `c${Object.keys(b.audio).length}`; b.audio[t.audio] = { file: "x.mp3", text: t.text, seconds: 1, earCheck: "PASS" }; }; b.packVersion = "2026-12-23.1"; b.declared = ["测试"]; b.lessons = b.lessons.filter((l: Mod) => l.level === "A1"); for (const l of b.lessons) { [...l.words, ...l.grammar.flatMap((g: Mod) => g.examples), ...l.dialogues.flatMap((d: Mod) => d.lines), ...l.exercises.flatMap((e: Mod) => e.hear ?? []), ...l.speaking, l.talk.opening].forEach(add); } return b; };
 const src = (w: World, f: string, a: string | RegExp, b: string) => { const t = w.files[f].replace(a, b); if (t === w.files[f]) throw new Error(`plant did not change ${f}`); w.files[f] = t; };
 const R = "src/app/api/teach/[action]/route.ts";
 const PLANTS: [string, string, (w: World) => void][] = [
-  ["placement starts everybody at A1", "placement", (w) => { w.placement!.placementStep = () => ({ done: true, start: "A1" }); }],
-  ["placement passes a level with 3 of 5", "placement", (w) => { const f = w.placement!.placementStep; w.placement!.placementStep = (b: Mod[], a: Mod[]) => { const s = f(b, a); return s.done && a.length === b.length && s.start === "A1" && a.filter((x) => x.choice !== null).length === 6 ? { ...s, start: "A2" } : s; }; }],
+  ["placement puts everybody at the start", "placement", (w) => { w.placement!.placementStep = () => ({ done: true, passed: 0, asked: 5 }); }],
+  ["placement goes on after a failed level", "placement", (w) => { const f = w.placement!.placementStep; w.placement!.placementStep = (b: Mod[], p: Mod, a: Mod[]) => { const s = f(b, p, a); return !s.done ? s : a.length < b.length ? { done: false, level: "x", items: b.slice(a.length, a.length + 5) } : { ...s, asked: a.length }; }; }],
+  ["a Level 2 learner is sent into lessons that do not exist", "placement", (w) => { w.product!.TEACH = { ...w.product!.TEACH, startAfter: () => "A2" }; }],
+  ["placement passes a level with 3 of 5", "placement", (w) => { const f = w.placement!.placementStep; w.placement!.placementStep = (b: Mod[], p: Mod, a: Mod[]) => f(b, { ...p, passRight: 3 }, a); }],
   ["the placement key is sent to the browser", "placement", (w) => { w.product!.clientPlacement = (i: unknown) => i; }],
   ["lessons in file order instead of path order", "path", (w) => { w.path!.nextStep = (all: Mod[]) => ({ kind: "LESSON", lesson: all[0], focus: [] }); }],
   ["weak words do not change the next lesson", "path", (w) => { w.path!.warmUp = () => []; }],
@@ -159,6 +183,15 @@ const PLANTS: [string, string, (w: World) => void][] = [
   ["a lesson without Arabic", "content", (w) => { const b = withClips(good()); b.lessons[0].title.ar = ""; w.bundle = b; w.clip = () => true; }],
   ["a clip made for another sentence", "content", (w) => { const b = withClips(good()); b.lessons[0].words[0].text += "了"; w.bundle = b; w.clip = () => true; }],
   ["the site imports the test lessons", "content", (w) => { w.files["src/lib/teach/product.ts"] += '\nimport { fixture } from "../../../scripts/teach/fixtures/fixture.ts";'; }],
+  ["a lesson with a word of a higher level", "words", (w) => { const b = withClips(good()); b.lessons[0].speaking[0].text = "我喝啤酒。"; w.bundle = b; w.clip = () => true; }],
+  ["a lesson says a native speaker checked it", "honesty", (w) => { const b = withClips(good()); b.lessons[0].goal.en = "Reviewed by a native speaker."; w.bundle = b; w.clip = () => true; }],
+  ["a page says teachers checked the lessons", "honesty", (w) => { w.files["src/app/page.tsx"] += '\nconst x = "Every lesson is checked by a Chinese teacher";'; }],
+  ["another quality line", "honesty", (w) => { const S = w.strings!.STRINGS; w.strings!.STRINGS = { ...S, en: { ...S.en, quality: "Verified lessons" } }; }],
+  ["the guest exists in production", "guest", (w) => { w.guest!.guestsAllowed = () => true; }],
+  ["the guest can open the practice pages", "guest", (w) => { w.files["src/app/(app)/practice/page.tsx"] += "\nrequireTeachUser();"; }],
+  ["a guest answer is written to the database", "guest", (w) => src(w, "src/lib/teach/store.ts", "if (isGuest(userId)) return guest.exercise", "if (false) return guest.exercise")],
+  ["a verify date that does not exist", "content", (w) => { const b = withClips(good()); b.lessons[0].provenance.verifiedOn = "2026-02-31"; w.bundle = b; w.clip = () => true; }],
+  ["a placement message is missing", "content", (w) => { const b = withClips(good()); b.placementPolicy.results.pop(); w.bundle = b; w.clip = () => true; }],
   ["the engine names one language", "engine", (w) => { w.files[`${E}/talk.ts`] += "\n// Mandarin only"; }],
   ["the engine imports product code", "engine", (w) => { w.files[`${E}/cap.ts`] += '\nimport { prisma } from "@/lib/prisma";'; }],
 ];

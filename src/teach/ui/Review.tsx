@@ -16,7 +16,7 @@ export function Review({ words, ui, tc, home }: { words: Word[]; ui: UiLang; tc:
   return (
     <Said ui={ui} className="space-y-4">
       <h1 className="text-3xl font-semibold text-almi-ink">{s.reviewDue}</h1>
-      <h2 ref={head} tabIndex={-1} className="text-sm font-semibold text-almi-text-muted">{w ? <bdi>{at + 1} / {words.length}</bdi> : words.length ? s.reviewDone : s.nothingDue}</h2>
+      <h2 ref={head} tabIndex={-1} className="text-sm font-semibold text-almi-text-muted">{w ? <bdi dir="ltr">{at + 1} / {words.length}</bdi> : words.length ? s.reviewDone : s.nothingDue}</h2>
       {w ? (
         <div className={CARD}>
           <div className="flex items-start justify-between gap-3"><T t={open ? w : { text: w.text }} tc={tc} ui={ui} big /><Listen t={w} ui={ui} /></div>

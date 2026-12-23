@@ -1,14 +1,15 @@
 // FIXTURE: TEST MATERIAL FOR THE TEACHER'S GATE AND LOCAL SCREEN CHECKS. NOT learner content, never imported by src/, never served.
 // Every sentence is the word 测试 ("test") with a number, and every explanation says FIXTURE, so the gate refuses it in a real bundle.
-import { CEFR, type Cefr, type Explain, type Lesson, type PlacementItem, type Target, type TeachBundle } from "../../../src/teach/engine/types";
+import { type Cefr, type Explain, type Lesson, type PlacementItem, type Target, type TeachBundle } from "../../../src/teach/engine/types";
 
 const N = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"], P = ["yī", "èr", "sān", "sì", "wǔ", "liù", "qī", "bā", "jiǔ", "shí"];
 const ex = (s: string): Explain => ({ en: `FIXTURE ${s}`, "ur-Latn": `FIXTURE namoona ${s}`, ar: `FIXTURE نص تجريبي ${s}` });
 const t = (i: number, extra = ""): Target => ({ text: `测试${N[i % 10]}${extra}`, reading: `cèshì ${P[i % 10]}` });
 const g = (i: number, extra = "") => ({ ...t(i, extra), gloss: ex(`meaning ${i + 1}`) });
+const LEVELS = ["HSK1", "HSK2", "HSK3"];
 const provenance = { author: "fixture-writer", verifiedBy: "fixture-checker", verifiedOn: "2026-12-23" };
 
-const placement = (level: Cefr): PlacementItem[] => [0, 1, 2, 3, 4].map((i) => ({ id: `fx-${level.toLowerCase()}-p${i + 1}`, level, prompt: ex(`${level} question ${i + 1}: choose number ${i + 1}`), show: t(i), options: [t(i), t(i + 1), t(i + 2)].map((_, k) => t(i + ((k - (i % 3) + 3) % 3))), correct: i % 3, provenance }));
+const placement = (level: string): PlacementItem[] => [0, 1, 2, 3, 4].map((i) => ({ id: `fx-${level.toLowerCase()}-p${i + 1}`, level, prompt: ex(`${level} question ${i + 1}: choose number ${i + 1}`), show: t(i), options: [t(i), t(i + 1), t(i + 2)].map((_, k) => t(i + ((k - (i % 3) + 3) % 3))), correct: i % 3, provenance }));
 
 const lesson = (level: Cefr, order: number): Lesson => {
   const id = `fx-${level.toLowerCase()}-${order}`, w = (i: number) => `${id}-w${i}`, gr = `${id}-g1`;
@@ -32,9 +33,10 @@ const lesson = (level: Cefr, order: number): Lesson => {
   };
 };
 
-/** Two levels of placement and lessons: enough to walk every path of the engine. */
+/** Three levels of placement and lessons: enough to walk every path of the engine. */
 export const fixture = (): TeachBundle => ({
-  packVersion: "fixture", importedAt: null, examLevels: {}, audio: {},
-  placement: CEFR.slice(0, 2).flatMap(placement),
+  packVersion: "fixture", importedAt: "2026-12-23", examLevels: {}, audio: {},
+  placementPolicy: { levels: LEVELS, perLevel: 5, passRight: 4, results: [0, 1, 2, 3].map((n) => ex(`${n} levels passed`)), offerReview: ex("offer") },
+  placement: LEVELS.flatMap(placement),
   lessons: [lesson("A1", 1), lesson("A1", 2), lesson("A2", 1), lesson("B1", 1)],
 });

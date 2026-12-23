@@ -20,7 +20,12 @@ AlmiWorld practice for the **HSK 3.0** Chinese proficiency test, as CTI runs it 
 ## The language teacher (`/learn`)
 Placement test, lesson path, explanations in English, Roman Urdu or Arabic, exercises, speaking, AI conversation, review of weak words.
 - **`src/teach` is one engine for every AlmiWorld language app.** It names no language and imports nothing from the product; copy the folder unchanged. A product adds `src/lib/teach/product.ts` (language, voices, text rules), `store.ts`, `ai.ts`, the API route, the `/learn` pages, the four `Teach…` tables and its lesson bundle.
-- **Lessons** come only from the verified pack: `npx tsx scripts/teach/import-lessons.mts` (steps in the file, format in the pack README, part 2). Until then `src/data/teach/bundle.json` is empty and the page says lessons are coming. `scripts/teach/fixtures` is test material and may never be served.
+- **Lessons** come only from the pack: `npx tsx scripts/teach/import-lessons.mts` (steps in the file, format in the pack README, part 2). Units 1 to 3 of Level 1 are in. **More lessons need no code change**: `scripts/teach/unit4.test.mts` proves it in every build with a dummy Unit 4 that is never content.
+- **AI-written, AI-reviewed.** That is what the page says. No teacher and no native speaker has checked the lessons, and a gate refuses any screen or lesson that claims it.
+- **Placement**: HSK 1, 2 and 3, five questions each; 4 of 5 passes a level; it stops at the first level not passed. Every message comes from the pack. No HSK level is ever turned into a CEFR level: there is no official table. The code `A1` in a lesson is only the file's label; the learner reads "Level 1".
+- **Word check** (`scripts/teach/words.ts`): every Chinese text is made only of the official list of its level, declared names and declared grammar forms.
+- **Preview guest** (`src/lib/teach/guest.ts`): a Vercel preview shares the production database and never migrates it, so on a preview the teacher can be tried without an account. Progress stays in a cookie; no database, no AI. The guest does not exist in production (gate).
+- `scripts/teach/fixtures` is test material and may never be served.
 - **Money**: lessons and audio cost nothing per learner. AI conversation is for paid accounts, inside a daily cap per learner (`src/teach/engine/cap.ts`: $0.15 and 20 messages per UTC day), reserved in the database BEFORE each call. If the database does not answer, no call is made. `npx tsx scripts/teach/cost-table.mts` prints the computed costs; `--count` uses the free token-counting endpoint once this app has its key.
 - **Proofs**: `scripts/gates/teach-gate.mts` (every build, with `--red`); `scripts/teach/cap-db-proof.mts` (the cap on a local Postgres).
 

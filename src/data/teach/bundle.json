@@ -1,8 +1,6356 @@
 {
- "packVersion": null,
- "importedAt": null,
+ "packVersion": "2026-12-23.2",
+ "importedAt": "2026-12-23",
  "examLevels": {},
- "placement": [],
- "lessons": [],
- "audio": {}
+ "placementPolicy": {
+  "levels": [
+   "HSK1",
+   "HSK2",
+   "HSK3"
+  ],
+  "perLevel": 5,
+  "passRight": 4,
+  "results": [
+   {
+    "en": "Your placement: Level 1. Let's begin together with Unit 1.",
+    "ur-Latn": "Aap ka level: Level 1. Aayiye, Unit 1 se mil kar shuru karte hain.",
+    "ar": "مستواك: المستوى الأوّل. لنبدأ معًا بالوحدة الأولى."
+   },
+   {
+    "en": "Your placement: Level 2. You already know the Level 1 basics. Well done! Our Level 2 lessons are still being written and are not ready yet. Until they open, we suggest a quick Level 1 review so that nothing is missed. Level 2 will open here as soon as it is ready.",
+    "ur-Latn": "Aap ka level: Level 2. Aap Level 1 ki buniyadi cheezein pehle se jaante hain. Shabash! Hamare Level 2 ke sabaq abhi likhe ja rahe hain aur abhi tayyar nahin hain. Jab tak woh khulein, hamara mashwara hai ke aap Level 1 ka mukhtasar dohrao kar lein taake koi cheez reh na jaye. Level 2 tayyar hote hi yahan khul jaye ga.",
+    "ar": "مستواك: المستوى الثاني. أنت تعرف أساسيات المستوى الأوّل. أحسنت! دروس المستوى الثاني ما زالت قيد الكتابة وليست جاهزة بعد. وإلى أن تُفتح، نقترح عليك مراجعة سريعة للمستوى الأوّل حتى لا يفوتك شيء. وسيُفتَح المستوى الثاني هنا فور جاهزيته."
+   },
+   {
+    "en": "Your placement: Level 3. You already know the Level 1 and Level 2 basics. Excellent! Our lessons for Levels 2 and 3 are still being written and are not ready yet. Until they open, we suggest a quick Level 1 review to keep your foundations strong. New levels will open here as soon as they are ready.",
+    "ur-Latn": "Aap ka level: Level 3. Aap Level 1 aur Level 2 ki buniyadi cheezein pehle se jaante hain. Bahut khoob! Hamare Level 2 aur Level 3 ke sabaq abhi likhe ja rahe hain aur abhi tayyar nahin hain. Jab tak woh khulein, hamara mashwara hai ke aap Level 1 ka mukhtasar dohrao kar lein taake aap ki buniyad mazboot rahe. Naye level tayyar hote hi yahan khul jayen ge.",
+    "ar": "مستواك: المستوى الثالث. أنت تعرف أساسيات المستويين الأوّل والثاني. ممتاز! دروس المستويين الثاني والثالث ما زالت قيد الكتابة وليست جاهزة بعد. وإلى أن تُفتح، نقترح عليك مراجعة سريعة للمستوى الأوّل لتبقى أسسك متينة. وستُفتَح المستويات الجديدة هنا فور جاهزيتها."
+   },
+   {
+    "en": "Your placement: Level 3 (or above). You already know the Level 1 and Level 2 basics. Excellent! Our lessons for Levels 2 and 3 are still being written and are not ready yet. Until they open, we suggest a quick Level 1 review to keep your foundations strong. New levels will open here as soon as they are ready.",
+    "ur-Latn": "Aap ka level: Level 3 (ya us se upar). Aap Level 1 aur Level 2 ki buniyadi cheezein pehle se jaante hain. Bahut khoob! Hamare Level 2 aur Level 3 ke sabaq abhi likhe ja rahe hain aur abhi tayyar nahin hain. Jab tak woh khulein, hamara mashwara hai ke aap Level 1 ka mukhtasar dohrao kar lein taake aap ki buniyad mazboot rahe. Naye level tayyar hote hi yahan khul jayen ge.",
+    "ar": "مستواك: المستوى الثالث (أو أعلى). أنت تعرف أساسيات المستويين الأوّل والثاني. ممتاز! دروس المستويين الثاني والثالث ما زالت قيد الكتابة وليست جاهزة بعد. وإلى أن تُفتح، نقترح عليك مراجعة سريعة للمستوى الأوّل لتبقى أسسك متينة. وستُفتَح المستويات الجديدة هنا فور جاهزيتها."
+   }
+  ],
+  "offerReview": {
+   "en": "Start the Level 1 review",
+   "ur-Latn": "Level 1 ka dohrao shuru karein",
+   "ar": "ابدأ مراجعة المستوى الأوّل"
+  }
+ },
+ "placement": [
+  {
+   "id": "place-hsk1-01",
+   "level": "HSK1",
+   "prompt": {
+    "en": "Choose the sentence that means 'I am a student.'",
+    "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main talib-e-ilm hoon'.",
+    "ar": "اختر الجملة التي تعني «أنا طالب»."
+   },
+   "options": [
+    {
+     "text": "我是学生。",
+     "reading": "Wǒ shì xuéshēng."
+    },
+    {
+     "text": "学生我是吗。",
+     "reading": "Xuéshēng wǒ shì ma."
+    },
+    {
+     "text": "我不学生。",
+     "reading": "Wǒ bù xuéshēng."
+    },
+    {
+     "text": "我学生是。",
+     "reading": "Wǒ xuéshēng shì."
+    }
+   ],
+   "correct": 0,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk1-02",
+   "level": "HSK1",
+   "prompt": {
+    "en": "Choose the phrase that means 'two books'.",
+    "ur-Latn": "Woh fiqra chunein jis ka matlab hai 'do kitabein'.",
+    "ar": "اختر العبارة التي تعني «كتابان»."
+   },
+   "options": [
+    {
+     "text": "二书",
+     "reading": "èr shū"
+    },
+    {
+     "text": "两个本书",
+     "reading": "liǎng ge běn shū"
+    },
+    {
+     "text": "二本书",
+     "reading": "èr běn shū"
+    },
+    {
+     "text": "两本书",
+     "reading": "liǎng běn shū"
+    }
+   ],
+   "correct": 3,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk1-03",
+   "level": "HSK1",
+   "prompt": {
+    "en": "What time is it?",
+    "ur-Latn": "Kitne baje hain?",
+    "ar": "كم الساعة؟"
+   },
+   "show": {
+    "text": "现在三点半。",
+    "reading": "Xiànzài sān diǎn bàn."
+   },
+   "options": [
+    {
+     "say": {
+      "en": "3:15",
+      "ur-Latn": "3:15 (sawa teen)",
+      "ar": "٣:١٥ (الثالثة والربع)"
+     }
+    },
+    {
+     "say": {
+      "en": "3:30",
+      "ur-Latn": "3:30 (saarhe teen)",
+      "ar": "٣:٣٠ (الثالثة والنصف)"
+     }
+    },
+    {
+     "say": {
+      "en": "2:30",
+      "ur-Latn": "2:30 (dhai baje)",
+      "ar": "٢:٣٠ (الثانية والنصف)"
+     }
+    },
+    {
+     "say": {
+      "en": "3:00",
+      "ur-Latn": "3:00 (teen baje)",
+      "ar": "٣:٠٠ (الثالثة تمامًا)"
+     }
+    }
+   ],
+   "correct": 1,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk1-04",
+   "level": "HSK1",
+   "prompt": {
+    "en": "Choose the word that means 'want' for the gap.",
+    "ur-Latn": "Khaali jagah ke liye woh lafz chunein jis ka matlab 'chahna' hai.",
+    "ar": "اختر الكلمة التي تعني «يريد» للفراغ."
+   },
+   "show": {
+    "text": "我＿＿喝茶。",
+    "reading": "Wǒ ＿＿ hē chá."
+   },
+   "options": [
+    {
+     "text": "吗",
+     "reading": "ma"
+    },
+    {
+     "text": "是",
+     "reading": "shì"
+    },
+    {
+     "text": "很",
+     "reading": "hěn"
+    },
+    {
+     "text": "想",
+     "reading": "xiǎng"
+    }
+   ],
+   "correct": 3,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk1-05",
+   "level": "HSK1",
+   "prompt": {
+    "en": "What does this question ask?",
+    "ur-Latn": "Yeh sawal kya poochta hai?",
+    "ar": "عمّ يسأل هذا السؤال؟"
+   },
+   "show": {
+    "text": "他在哪儿？",
+    "reading": "Tā zài nǎr?"
+   },
+   "options": [
+    {
+     "say": {
+      "en": "what he wants",
+      "ur-Latn": "woh kya chahta hai",
+      "ar": "ماذا يريد"
+     }
+    },
+    {
+     "say": {
+      "en": "where he is",
+      "ur-Latn": "woh kahan hai",
+      "ar": "أين هو"
+     }
+    },
+    {
+     "say": {
+      "en": "when he comes",
+      "ur-Latn": "woh kab aata hai",
+      "ar": "متى يأتي"
+     }
+    },
+    {
+     "say": {
+      "en": "who he is",
+      "ur-Latn": "woh kaun hai",
+      "ar": "مَن هو"
+     }
+    }
+   ],
+   "correct": 1,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk2-01",
+   "level": "HSK2",
+   "prompt": {
+    "en": "Choose the sentence that means 'I have been to China.'",
+    "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main Cheen ja chuka hoon'.",
+    "ar": "اختر الجملة التي تعني «لقد زرتُ الصين من قبل»."
+   },
+   "options": [
+    {
+     "text": "我去中国过。",
+     "reading": "Wǒ qù Zhōngguó guo."
+    },
+    {
+     "text": "我去过中国。",
+     "reading": "Wǒ qùguo Zhōngguó."
+    },
+    {
+     "text": "过我去中国。",
+     "reading": "Guò wǒ qù Zhōngguó."
+    },
+    {
+     "text": "我过去中国。",
+     "reading": "Wǒ guòqù Zhōngguó."
+    }
+   ],
+   "correct": 1,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk2-02",
+   "level": "HSK2",
+   "prompt": {
+    "en": "Choose the sentence that means 'He is taller than me.'",
+    "ur-Latn": "Woh jumla chunein jis ka matlab hai 'woh mujh se lamba hai'.",
+    "ar": "اختر الجملة التي تعني «هو أطول منّي»."
+   },
+   "options": [
+    {
+     "text": "他比我高。",
+     "reading": "Tā bǐ wǒ gāo."
+    },
+    {
+     "text": "我比他高。",
+     "reading": "Wǒ bǐ tā gāo."
+    },
+    {
+     "text": "他比高我。",
+     "reading": "Tā bǐ gāo wǒ."
+    },
+    {
+     "text": "他高比我。",
+     "reading": "Tā gāo bǐ wǒ."
+    }
+   ],
+   "correct": 0,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk2-03",
+   "level": "HSK2",
+   "prompt": {
+    "en": "Choose the sentence that means 'I came by plane.' (stressing how I came)",
+    "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main hawai jahaz se aaya'. (zor is par ke kaise aaya)",
+    "ar": "اختر الجملة التي تعني «جئتُ بالطائرة». (مع التركيز على وسيلة المجيء)"
+   },
+   "options": [
+    {
+     "text": "我坐飞机是来的。",
+     "reading": "Wǒ zuò fēijī shì lái de."
+    },
+    {
+     "text": "我是来坐飞机的。",
+     "reading": "Wǒ shì lái zuò fēijī de."
+    },
+    {
+     "text": "我是坐飞机来的。",
+     "reading": "Wǒ shì zuò fēijī lái de."
+    },
+    {
+     "text": "我来是坐飞机的。",
+     "reading": "Wǒ lái shì zuò fēijī de."
+    }
+   ],
+   "correct": 2,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk2-04",
+   "level": "HSK2",
+   "prompt": {
+    "en": "What does this pair of words express?",
+    "ur-Latn": "Alfaaz ka yeh joda kya zahir karta hai?",
+    "ar": "عمَّ يُعبِّر هذا الزوج من الكلمات؟"
+   },
+   "show": {
+    "text": "因为……，所以……",
+    "reading": "yīnwèi……, suǒyǐ……"
+   },
+   "options": [
+    {
+     "say": {
+      "en": "contrast",
+      "ur-Latn": "mukhalifat (taza'ad)",
+      "ar": "التضادّ"
+     }
+    },
+    {
+     "say": {
+      "en": "cause and result",
+      "ur-Latn": "wajah aur nateeja",
+      "ar": "السبب والنتيجة"
+     }
+    },
+    {
+     "say": {
+      "en": "time",
+      "ur-Latn": "waqt",
+      "ar": "الزمن"
+     }
+    },
+    {
+     "say": {
+      "en": "choice",
+      "ur-Latn": "intikhab",
+      "ar": "الاختيار"
+     }
+    }
+   ],
+   "correct": 1,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk2-05",
+   "level": "HSK2",
+   "prompt": {
+    "en": "Choose the word for the gap: 'The door is open.' (a state that continues)",
+    "ur-Latn": "Khaali jagah ke liye lafz chunein: 'darwaza khula hai'. (aisi halat jo jaari hai)",
+    "ar": "اختر الكلمة المناسبة للفراغ: «الباب مفتوح». (حالة مستمرّة)"
+   },
+   "show": {
+    "text": "门开＿＿。",
+    "reading": "Mén kāi ＿＿."
+   },
+   "options": [
+    {
+     "text": "过",
+     "reading": "guo"
+    },
+    {
+     "text": "得",
+     "reading": "de"
+    },
+    {
+     "text": "着",
+     "reading": "zhe"
+    },
+    {
+     "text": "是",
+     "reading": "shì"
+    }
+   ],
+   "correct": 2,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk3-01",
+   "level": "HSK3",
+   "prompt": {
+    "en": "Choose the correct 把 sentence: 'Put the book on the table.'",
+    "ur-Latn": "Sahih 把 wala jumla chunein: 'kitab mez par rakh dein'.",
+    "ar": "اختر جملة 把 الصحيحة: «ضَع الكتاب على الطاولة»."
+   },
+   "options": [
+    {
+     "text": "把书放在桌子上。",
+     "reading": "Bǎ shū fàng zài zhuōzi shang."
+    },
+    {
+     "text": "放把书在桌子上。",
+     "reading": "Fàng bǎ shū zài zhuōzi shang."
+    },
+    {
+     "text": "把放书在桌子上。",
+     "reading": "Bǎ fàng shū zài zhuōzi shang."
+    },
+    {
+     "text": "书把放在桌子上。",
+     "reading": "Shū bǎ fàng zài zhuōzi shang."
+    }
+   ],
+   "correct": 0,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk3-02",
+   "level": "HSK3",
+   "prompt": {
+    "en": "What does this pair of words express?",
+    "ur-Latn": "Alfaaz ka yeh joda kya zahir karta hai?",
+    "ar": "عمَّ يُعبِّر هذا الزوج من الكلمات؟"
+   },
+   "show": {
+    "text": "如果……，就……",
+    "reading": "rúguǒ……, jiù……"
+   },
+   "options": [
+    {
+     "say": {
+      "en": "although ... but",
+      "ur-Latn": "agarche ... lekin",
+      "ar": "مع أنّ ... إلّا أنّ"
+     }
+    },
+    {
+     "say": {
+      "en": "because ... so",
+      "ur-Latn": "kyunke ... is liye",
+      "ar": "لأنّ ... لذلك"
+     }
+    },
+    {
+     "say": {
+      "en": "not only ... but also",
+      "ur-Latn": "na sirf ... balke",
+      "ar": "ليس فقط ... بل أيضًا"
+     }
+    },
+    {
+     "say": {
+      "en": "if ... then (a condition)",
+      "ur-Latn": "agar ... to (shart)",
+      "ar": "إذا ... فـ (شرط)"
+     }
+    }
+   ],
+   "correct": 3,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk3-03",
+   "level": "HSK3",
+   "prompt": {
+    "en": "Choose the sentence that means 'My phone was taken by my younger brother.'",
+    "ur-Latn": "Woh jumla chunein jis ka matlab hai 'mera phone mera chhota bhai le gaya'.",
+    "ar": "اختر جملة المبني للمجهول (بـ 被) التي تعني: «أُخِذ هاتفي؛ أخذه أخي الصغير»."
+   },
+   "options": [
+    {
+     "text": "我的手机被弟弟拿走了。",
+     "reading": "Wǒ de shǒujī bèi dìdi názǒu le."
+    },
+    {
+     "text": "我的手机拿走被弟弟了。",
+     "reading": "Wǒ de shǒujī názǒu bèi dìdi le."
+    },
+    {
+     "text": "弟弟被我的手机拿走了。",
+     "reading": "Dìdi bèi wǒ de shǒujī názǒu le."
+    },
+    {
+     "text": "被弟弟我的手机拿走了。",
+     "reading": "Bèi dìdi wǒ de shǒujī názǒu le."
+    }
+   ],
+   "correct": 0,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk3-04",
+   "level": "HSK3",
+   "prompt": {
+    "en": "Choose the word for the gap (he does both things at the same time).",
+    "ur-Latn": "Khaali jagah ke liye lafz chunein (woh dono kaam aik saath karta hai).",
+    "ar": "اختر الكلمة المناسبة للفراغ (يفعل الأمرين في الوقت نفسه)."
+   },
+   "show": {
+    "text": "他一边吃饭，＿＿看电视。",
+    "reading": "Tā yìbiān chī fàn, ＿＿ kàn diànshì."
+   },
+   "options": [
+    {
+     "text": "一起",
+     "reading": "yìqǐ"
+    },
+    {
+     "text": "也",
+     "reading": "yě"
+    },
+    {
+     "text": "还",
+     "reading": "hái"
+    },
+    {
+     "text": "一边",
+     "reading": "yìbiān"
+    }
+   ],
+   "correct": 3,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "place-hsk3-05",
+   "level": "HSK3",
+   "prompt": {
+    "en": "What does it mean?",
+    "ur-Latn": "Is ka matlab kya hai?",
+    "ar": "ما معنى هذا؟"
+   },
+   "show": {
+    "text": "越来越",
+    "reading": "yuè lái yuè"
+   },
+   "options": [
+    {
+     "say": {
+      "en": "the most",
+      "ur-Latn": "sab se ziyada",
+      "ar": "الأكثر"
+     }
+    },
+    {
+     "say": {
+      "en": "less and less",
+      "ur-Latn": "ghatta hi jata hai (kam hota jata hai)",
+      "ar": "أقلّ فأقلّ"
+     }
+    },
+    {
+     "say": {
+      "en": "more and more",
+      "ur-Latn": "barhta hi jata hai (ziyada hota jata hai)",
+      "ar": "أكثر فأكثر"
+     }
+    },
+    {
+     "say": {
+      "en": "very much",
+      "ur-Latn": "bahut ziyada",
+      "ar": "كثيرًا جدًّا"
+     }
+    }
+   ],
+   "correct": 2,
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "a1-01-hello",
+   "level": "A1",
+   "order": 1,
+   "title": {
+    "en": "Hello! Greetings and polite words",
+    "ur-Latn": "Ni hao! Salaam aur adab ke alfaaz",
+    "ar": "مرحبًا! التحيّة وعبارات المجاملة"
+   },
+   "goal": {
+    "en": "Greet people and say goodbye; say thank you and sorry, and answer them; say who you are with 是; ask a yes/no question with 吗 and answer it.",
+    "ur-Latn": "Logon ko salaam karna aur khuda hafiz kehna; shukriya aur maafi kehna aur un ka jawab dena; 是 ke saath apna taaruf karana; 吗 se haan/nahin wala sawal poochna aur us ka jawab dena.",
+    "ar": "أن تُحيّي الناس وتودّعهم؛ أن تشكر وتعتذر وتردّ على الشكر والاعتذار؛ أن تُعرّف بنفسك باستخدام 是؛ أن تطرح سؤالًا جوابه «نعم» أو «لا» باستخدام 吗 وتجيب عنه."
+   },
+   "words": [
+    {
+     "id": "w-ni",
+     "text": "你",
+     "reading": "nǐ",
+     "gloss": {
+      "en": "you",
+      "ur-Latn": "tum / aap",
+      "ar": "أنتَ / أنتِ"
+     },
+     "audio": "100100942969210e"
+    },
+    {
+     "id": "w-nin",
+     "text": "您",
+     "reading": "nín",
+     "gloss": {
+      "en": "you (polite)",
+      "ur-Latn": "aap (izzat se)",
+      "ar": "حضرتُك (صيغة الاحترام لـ«أنتَ/أنتِ»)"
+     },
+     "audio": "4b8402e9b16a8b2b"
+    },
+    {
+     "id": "w-hao",
+     "text": "好",
+     "reading": "hǎo",
+     "gloss": {
+      "en": "good, well",
+      "ur-Latn": "acha",
+      "ar": "جيّد"
+     },
+     "audio": "572a4f545ba9e67d"
+    },
+    {
+     "id": "w-nihao",
+     "text": "你好",
+     "reading": "nǐ hǎo",
+     "gloss": {
+      "en": "hello",
+      "ur-Latn": "salaam (hello)",
+      "ar": "مرحبًا"
+     },
+     "audio": "4a0512da75dd82ae"
+    },
+    {
+     "id": "w-wo",
+     "text": "我",
+     "reading": "wǒ",
+     "gloss": {
+      "en": "I, me",
+      "ur-Latn": "main, mujhe",
+      "ar": "أنا"
+     },
+     "audio": "845ad8bce7ee408b"
+    },
+    {
+     "id": "w-ta-he",
+     "text": "他",
+     "reading": "tā",
+     "gloss": {
+      "en": "he, him",
+      "ur-Latn": "woh (mard)",
+      "ar": "هو"
+     },
+     "audio": "fb5bc1e2af88bd7b"
+    },
+    {
+     "id": "w-ta-she",
+     "text": "她",
+     "reading": "tā",
+     "gloss": {
+      "en": "she, her",
+      "ur-Latn": "woh (aurat)",
+      "ar": "هي"
+     },
+     "audio": "6b918baa9b4fc9c8"
+    },
+    {
+     "id": "w-women",
+     "text": "我们",
+     "reading": "wǒmen",
+     "gloss": {
+      "en": "we, us",
+      "ur-Latn": "hum",
+      "ar": "نحن"
+     },
+     "audio": "2a0ecdd3a5f3e350"
+    },
+    {
+     "id": "w-nimen",
+     "text": "你们",
+     "reading": "nǐmen",
+     "gloss": {
+      "en": "you (more than one)",
+      "ur-Latn": "aap log, tum sab",
+      "ar": "أنتم"
+     },
+     "audio": "3129245e442b4db8"
+    },
+    {
+     "id": "w-shi",
+     "text": "是",
+     "reading": "shì",
+     "gloss": {
+      "en": "to be (am / is / are)",
+      "ur-Latn": "hona (hai, hain)",
+      "ar": "يكون (فعل الكينونة)"
+     },
+     "audio": "1da664571aa98fc9"
+    },
+    {
+     "id": "w-bu",
+     "text": "不",
+     "reading": "bù",
+     "gloss": {
+      "en": "not, no",
+      "ur-Latn": "nahin",
+      "ar": "لا / ليس"
+     },
+     "audio": "bb8a703b55e827b8"
+    },
+    {
+     "id": "w-ma",
+     "text": "吗",
+     "reading": "ma",
+     "gloss": {
+      "en": "turns a sentence into a yes/no question",
+      "ur-Latn": "kya? (sawal ka lafz)",
+      "ar": "أداة سؤال (هل)"
+     },
+     "audio": "4b7acbd9b4d5ee57"
+    },
+    {
+     "id": "w-hen",
+     "text": "很",
+     "reading": "hěn",
+     "gloss": {
+      "en": "very",
+      "ur-Latn": "bahut",
+      "ar": "جدًّا"
+     },
+     "audio": "61a8463117e7bdd0"
+    },
+    {
+     "id": "w-dou",
+     "text": "都",
+     "reading": "dōu",
+     "gloss": {
+      "en": "both, all",
+      "ur-Latn": "dono, sab",
+      "ar": "كلاهما، جميعًا"
+     },
+     "audio": "ab598bbdee7e51c0"
+    },
+    {
+     "id": "w-xiexie",
+     "text": "谢谢",
+     "reading": "xièxie",
+     "gloss": {
+      "en": "thank you",
+      "ur-Latn": "shukriya",
+      "ar": "شكرًا"
+     },
+     "audio": "0706bd43cf009e4a"
+    },
+    {
+     "id": "w-bukeqi",
+     "text": "不客气",
+     "reading": "bú kèqi",
+     "gloss": {
+      "en": "you're welcome",
+      "ur-Latn": "koi baat nahin (shukriye ke jawab mein)",
+      "ar": "عفوًا"
+     },
+     "audio": "7734dd401bee486a"
+    },
+    {
+     "id": "w-duibuqi",
+     "text": "对不起",
+     "reading": "duìbuqǐ",
+     "gloss": {
+      "en": "sorry",
+      "ur-Latn": "maaf kijiye",
+      "ar": "آسف"
+     },
+     "audio": "d70821d77400c6fc"
+    },
+    {
+     "id": "w-meiguanxi",
+     "text": "没关系",
+     "reading": "méi guānxi",
+     "gloss": {
+      "en": "it doesn't matter, that's all right",
+      "ur-Latn": "koi baat nahin, koi masla nahin (maafi ke jawab mein)",
+      "ar": "لا بأس"
+     },
+     "audio": "d25fc8aeecb9eb3d"
+    },
+    {
+     "id": "w-zaijian",
+     "text": "再见",
+     "reading": "zàijiàn",
+     "gloss": {
+      "en": "goodbye",
+      "ur-Latn": "khuda hafiz",
+      "ar": "مع السلامة"
+     },
+     "audio": "eb93ae674b531796"
+    },
+    {
+     "id": "w-laoshi",
+     "text": "老师",
+     "reading": "lǎoshī",
+     "gloss": {
+      "en": "teacher",
+      "ur-Latn": "ustad",
+      "ar": "مُعلِّم"
+     },
+     "audio": "a9425c0b6f081537"
+    },
+    {
+     "id": "w-xuesheng",
+     "text": "学生",
+     "reading": "xuéshēng",
+     "gloss": {
+      "en": "student",
+      "ur-Latn": "talib-e-ilm",
+      "ar": "طالب"
+     },
+     "audio": "d30ddd46ed4abb0c"
+    }
+   ],
+   "grammar": [
+    {
+     "id": "g-shi",
+     "title": {
+      "en": "A 是 B (A is B)",
+      "ur-Latn": "A 是 B (A, B hai)",
+      "ar": "أ 是 ب (أ هو ب)"
+     },
+     "explain": {
+      "en": "是 joins two nouns: 我是学生 (I am a student). Do not put 是 before a plain adjective: say 我很好, not 我是好.",
+      "ur-Latn": "是 do ismon ko jorta hai: 我是学生 = main talib-e-ilm hoon. Sadi sifat (jaise 'acha') se pehle 是 na lagayen: 我很好 kahein, 我是好 nahin.",
+      "ar": "يربط 是 بين اسمين: 我是学生 = أنا طالب. لا تضع 是 قبل صفة مجرّدة: قل 我很好، لا 我是好."
+     },
+     "examples": [
+      {
+       "text": "我是学生。",
+       "reading": "Wǒ shì xuéshēng.",
+       "gloss": {
+        "en": "I am a student.",
+        "ur-Latn": "Main talib-e-ilm hoon.",
+        "ar": "أنا طالب."
+       },
+       "audio": "e81fce17995069c9"
+      },
+      {
+       "text": "她是老师。",
+       "reading": "Tā shì lǎoshī.",
+       "gloss": {
+        "en": "She is a teacher.",
+        "ur-Latn": "Woh ustani hain.",
+        "ar": "هي معلّمة."
+       },
+       "audio": "c41c8ed7ca0cbf29"
+      }
+     ]
+    },
+    {
+     "id": "g-ma",
+     "title": {
+      "en": "Yes/no questions with 吗",
+      "ur-Latn": "吗 wale haan/nahin sawal",
+      "ar": "أسئلة «نعم/لا» باستخدام 吗"
+     },
+     "explain": {
+      "en": "Put 吗 at the end of a statement to make a yes/no question; the word order does not change. Chinese has no all-purpose 'yes' or 'no': you answer by repeating the verb (or adjective). For a 是 question the answer is 是 (yes) or 不是 (no); for 你好吗？ the answer is 我很好.",
+      "ur-Latn": "Jumle ke aakhir mein 吗 laga dein to haan/nahin wala sawal ban jata hai; alfaaz ki tarteeb nahin badalti. Chinese mein har sawal ke liye aik hi 'haan' ya 'nahin' nahin hota: jawab mein wahi fe'l (ya sifat) dohrayi jati hai. 是 wale sawal ka jawab 是 (haan) ya 不是 (nahin) hai; 你好吗？ ka jawab 我很好 hai.",
+      "ar": "ضع 吗 في آخر الجملة الخبرية لتصبح سؤالًا جوابه «نعم» أو «لا»، دون تغيير ترتيب الكلمات. ليس في الصينية كلمة عامّة بمعنى «نعم» أو «لا»، بل يُجاب بتكرار الفعل (أو الصفة): جواب سؤال 是 هو 是 (نعم) أو 不是 (لا)، وجواب 你好吗؟ هو 我很好."
+     },
+     "examples": [
+      {
+       "text": "你是老师吗？",
+       "reading": "Nǐ shì lǎoshī ma?",
+       "gloss": {
+        "en": "Are you a teacher?",
+        "ur-Latn": "Kya aap ustad hain?",
+        "ar": "هل أنت معلّم؟"
+       },
+       "audio": "d4635dd5f51df251"
+      },
+      {
+       "text": "不是，我是学生。",
+       "reading": "Bú shì, wǒ shì xuéshēng.",
+       "gloss": {
+        "en": "No, I am a student.",
+        "ur-Latn": "Nahin, main talib-e-ilm hoon.",
+        "ar": "لا، أنا طالب."
+       },
+       "audio": "2c7c9633c24955cf"
+      }
+     ]
+    },
+    {
+     "id": "g-bu",
+     "title": {
+      "en": "Saying 'not' with 不",
+      "ur-Latn": "不 se 'nahin' kehna",
+      "ar": "النفي باستخدام 不"
+     },
+     "explain": {
+      "en": "不 goes straight before the verb or adjective. Tone rule: 不 is said bú before a 4th-tone syllable (不是 bú shì, 不客气 bú kèqi) and bù before the other tones; inside 对不起 it is light (duìbuqǐ).",
+      "ur-Latn": "不 fe'l ya sifat se bilkul pehle aata hai. Lehje ka qaida: chauthe tone se pehle 不 ko bú parha jata hai (不是 bú shì, 不客气 bú kèqi), baqi tones se pehle bù; 对不起 mein yeh halka (neutral) hai: duìbuqǐ.",
+      "ar": "توضع 不 مباشرةً قبل الفعل أو الصفة. قاعدة النغمة: تُنطق bú قبل مقطع بالنغمة الرابعة (不是 bú shì، 不客气 bú kèqi)، وbù قبل النغمات الأخرى، وتكون خفيفة (محايدة) داخل 对不起 (duìbuqǐ)."
+     },
+     "examples": [
+      {
+       "text": "我不是老师。",
+       "reading": "Wǒ bú shì lǎoshī.",
+       "gloss": {
+        "en": "I am not a teacher.",
+        "ur-Latn": "Main ustad nahin hoon.",
+        "ar": "لستُ معلّمًا."
+       },
+       "audio": "93e86e6e7c48e013"
+      }
+     ]
+    },
+    {
+     "id": "g-hen-adj",
+     "title": {
+      "en": "很 + adjective",
+      "ur-Latn": "很 + sifat",
+      "ar": "很 + الصفة"
+     },
+     "explain": {
+      "en": "Adjectives work as the verb of the sentence, with no 是. A plain adjective usually takes 很 in front; here 很 is often just a link, not a strong 'very'.",
+      "ur-Latn": "Chinese mein sifat khud jumle ka fe'l ban jati hai, is liye 是 nahin lagta. Sadi sifat se pehle aam tor par 很 aata hai; yahan 很 aksar sirf jorne ka kaam karta hai, 'bahut' ka zor nahin hota.",
+      "ar": "في الصينية تعمل الصفة عمل الفعل في الجملة، فلا نستخدم 是. وتسبق الصفةَ المجرّدة عادةً 很، وهي هنا غالبًا رابطٌ لا يعني «جدًّا» بقوّة."
+     },
+     "examples": [
+      {
+       "text": "我很好。",
+       "reading": "Wǒ hěn hǎo.",
+       "gloss": {
+        "en": "I am (very) well.",
+        "ur-Latn": "Main (bilkul) theek hoon.",
+        "ar": "أنا بخير."
+       },
+       "audio": "657af3df16217a0a"
+      },
+      {
+       "text": "王老师很好。",
+       "reading": "Wáng lǎoshī hěn hǎo.",
+       "gloss": {
+        "en": "Teacher Wang is very good.",
+        "ur-Latn": "Ustad Wang bahut ache hain.",
+        "ar": "المعلّم وانغ جيّد جدًّا."
+       },
+       "audio": "970798ec6256a362"
+      }
+     ]
+    },
+    {
+     "id": "g-dou",
+     "title": {
+      "en": "都 (both / all)",
+      "ur-Latn": "都 (dono / sab)",
+      "ar": "都 (كلاهما / جميعًا)"
+     },
+     "explain": {
+      "en": "都 means 'both' or 'all'. It always goes before the verb, never before the subject: 我们都是学生 (We are both / all students).",
+      "ur-Latn": "都 ka matlab 'dono' ya 'sab' hai. Yeh hamesha faa'il ke baad aur fe'l se pehle aata hai, faa'il se pehle kabhi nahin: 我们都是学生 = hum sab (ya dono) talib-e-ilm hain.",
+      "ar": "تعني 都 «كلاهما» أو «جميعًا»، وتأتي دائمًا قبل الفعل لا قبل الفاعل: 我们都是学生 = نحن جميعًا (أو كلانا) طلاب."
+     },
+     "examples": [
+      {
+       "text": "我们都是学生。",
+       "reading": "Wǒmen dōu shì xuéshēng.",
+       "gloss": {
+        "en": "We are both students.",
+        "ur-Latn": "Hum dono talib-e-ilm hain.",
+        "ar": "كلانا طالب."
+       },
+       "audio": "11011aaf9168ed3a"
+      },
+      {
+       "text": "你们都是学生吗？",
+       "reading": "Nǐmen dōu shì xuéshēng ma?",
+       "gloss": {
+        "en": "Are you all students?",
+        "ur-Latn": "Kya aap sab talib-e-ilm hain?",
+        "ar": "هل أنتم جميعًا طلاب؟"
+       },
+       "audio": "1b83b371989b3f7c"
+      }
+     ]
+    }
+   ],
+   "dialogues": [
+    {
+     "title": {
+      "en": "First day of class",
+      "ur-Latn": "Class ka pehla din",
+      "ar": "اليوم الأول في الصف"
+     },
+     "lines": [
+      {
+       "text": "你们好！我是王老师。",
+       "reading": "Nǐmen hǎo! Wǒ shì Wáng lǎoshī.",
+       "gloss": {
+        "en": "Hello, everyone! I am Teacher Wang.",
+        "ur-Latn": "Aap sab ko salaam! Main ustad Wang hoon.",
+        "ar": "مرحبًا بكم جميعًا! أنا المعلّم وانغ."
+       },
+       "speaker": "王老师",
+       "voice": "M1",
+       "audio": "94c810c952858794"
+      },
+      {
+       "text": "老师好！",
+       "reading": "Lǎoshī hǎo!",
+       "gloss": {
+        "en": "Hello, teacher!",
+        "ur-Latn": "Salaam, ustad ji!",
+        "ar": "مرحبًا يا أستاذ!"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "a2b356dd7514100d"
+      },
+      {
+       "text": "你是学生吗？",
+       "reading": "Nǐ shì xuéshēng ma?",
+       "gloss": {
+        "en": "Are you a student?",
+        "ur-Latn": "Kya aap talib-e-ilm hain?",
+        "ar": "هل أنت طالب؟"
+       },
+       "speaker": "王老师",
+       "voice": "M1",
+       "audio": "c40c4cbafdcfce66"
+      },
+      {
+       "text": "是，我是学生。",
+       "reading": "Shì, wǒ shì xuéshēng.",
+       "gloss": {
+        "en": "Yes, I am a student.",
+        "ur-Latn": "Ji haan, main talib-e-ilm hoon.",
+        "ar": "نعم، أنا طالب."
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "2ebf60fb0248f2e3"
+      },
+      {
+       "text": "老师，她是学生吗？",
+       "reading": "Lǎoshī, tā shì xuéshēng ma?",
+       "gloss": {
+        "en": "Teacher, is she a student?",
+        "ur-Latn": "Ustad ji, kya woh talib-e-ilm hain?",
+        "ar": "يا أستاذ، هل هي طالبة؟"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "fa91b36fababad15"
+      },
+      {
+       "text": "不是，她是老师。",
+       "reading": "Bú shì, tā shì lǎoshī.",
+       "gloss": {
+        "en": "No, she is a teacher.",
+        "ur-Latn": "Nahin, woh ustani hain.",
+        "ar": "لا، هي معلّمة."
+       },
+       "speaker": "王老师",
+       "voice": "M1",
+       "audio": "569a38368ce00793"
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "In the corridor",
+      "ur-Latn": "Rahdari mein",
+      "ar": "في الممرّ"
+     },
+     "lines": [
+      {
+       "text": "对不起！",
+       "reading": "Duìbuqǐ!",
+       "gloss": {
+        "en": "Sorry!",
+        "ur-Latn": "Maaf kijiye!",
+        "ar": "آسف!"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "9c4a24fa3a2140a5"
+      },
+      {
+       "text": "没关系。",
+       "reading": "Méi guānxi.",
+       "gloss": {
+        "en": "That's all right.",
+        "ur-Latn": "Koi baat nahin.",
+        "ar": "لا بأس."
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "25ac70788b3f0259"
+      },
+      {
+       "text": "您好！您是老师吗？",
+       "reading": "Nín hǎo! Nín shì lǎoshī ma?",
+       "gloss": {
+        "en": "Hello! Are you a teacher?",
+        "ur-Latn": "Salaam! Kya aap ustani hain?",
+        "ar": "مرحبًا! هل حضرتُكِ معلّمة؟"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "9e9e21f13b3b9c72"
+      },
+      {
+       "text": "不是，我是学生。",
+       "reading": "Bú shì, wǒ shì xuéshēng.",
+       "gloss": {
+        "en": "No, I am a student.",
+        "ur-Latn": "Nahin, main talib-e-ilm hoon.",
+        "ar": "لا، أنا طالبة."
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "2c7c9633c24955cf"
+      },
+      {
+       "text": "我们都是学生！",
+       "reading": "Wǒmen dōu shì xuéshēng!",
+       "gloss": {
+        "en": "We are both students!",
+        "ur-Latn": "Hum dono talib-e-ilm hain!",
+        "ar": "كلانا طالب إذن!"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "a559beeed962dd44"
+      },
+      {
+       "text": "很好！再见！",
+       "reading": "Hěn hǎo! Zàijiàn!",
+       "gloss": {
+        "en": "Great! Goodbye!",
+        "ur-Latn": "Bahut acha! Khuda hafiz!",
+        "ar": "رائع! مع السلامة!"
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "4a7e92a3402ddbb3"
+      },
+      {
+       "text": "再见！",
+       "reading": "Zàijiàn!",
+       "gloss": {
+        "en": "Goodbye!",
+        "ur-Latn": "Khuda hafiz!",
+        "ar": "مع السلامة!"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "0b849d9ff8b77201"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "title": {
+      "en": "Pronunciation",
+      "ur-Latn": "Talaffuz",
+      "ar": "النطق"
+     },
+     "text": {
+      "en": "Two 3rd tones together: the first is said as a 2nd tone. 你好 is written nǐ hǎo but said ní hǎo. 们 in 我们 / 你们 is a light (neutral) tone.",
+      "ur-Latn": "Jab do teesre tone saath aayen to pehla doosre tone mein bola jata hai: 你好 likha nǐ hǎo jata hai magar bola ní hǎo jata hai. 我们 / 你们 mein 们 halka (neutral) tone hai.",
+      "ar": "إذا تتابع مقطعان بالنغمة الثالثة نُطق الأول بالنغمة الثانية: يُكتب 你好 nǐ hǎo ويُنطق ní hǎo. و们 في 我们 و你们 بنغمة خفيفة (محايدة)."
+     }
+    },
+    {
+     "title": {
+      "en": "Culture",
+      "ur-Latn": "Saqafat",
+      "ar": "ثقافة"
+     },
+     "text": {
+      "en": "你好 is the everyday 'hello'. Use 您 for teachers, elders and customers. Friends often skip greetings and just say the person's name.",
+      "ur-Latn": "你好 rozmarra ka 'salaam' hai. Ustad, buzurgon aur gahakon ke liye 您 istemal karein. Dost aksar salaam chhor kar seedha naam le lete hain.",
+      "ar": "你好 هي التحيّة اليومية المعتادة. استخدم 您 مع المعلّمين وكبار السنّ والزبائن. وكثيرًا ما يكتفي الأصدقاء بمناداة الشخص باسمه بدل التحيّة."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "a1-01-hello-ex01",
+     "tests": [
+      "w-xiexie"
+     ],
+     "prompt": {
+      "en": "What does it mean?",
+      "ur-Latn": "Is ka matlab kya hai?",
+      "ar": "ما معنى هذا؟"
+     },
+     "why": {
+      "en": "谢谢 xièxie = thank you.",
+      "ur-Latn": "谢谢 xièxie = shukriya.",
+      "ar": "谢谢 xièxie = شكرًا."
+     },
+     "show": {
+      "text": "谢谢",
+      "reading": "xièxie"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "hello",
+        "ur-Latn": "salaam",
+        "ar": "مرحبًا"
+       }
+      },
+      {
+       "say": {
+        "en": "goodbye",
+        "ur-Latn": "khuda hafiz",
+        "ar": "مع السلامة"
+       }
+      },
+      {
+       "say": {
+        "en": "sorry",
+        "ur-Latn": "maaf kijiye",
+        "ar": "آسف"
+       }
+      },
+      {
+       "say": {
+        "en": "thank you",
+        "ur-Latn": "shukriya",
+        "ar": "شكرًا"
+       }
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-01-hello-ex02",
+     "tests": [
+      "w-duibuqi"
+     ],
+     "prompt": {
+      "en": "What does it mean?",
+      "ur-Latn": "Is ka matlab kya hai?",
+      "ar": "ما معنى هذا؟"
+     },
+     "why": {
+      "en": "对不起 duìbuqǐ = sorry.",
+      "ur-Latn": "对不起 duìbuqǐ = maaf kijiye.",
+      "ar": "对不起 duìbuqǐ = آسف."
+     },
+     "show": {
+      "text": "对不起",
+      "reading": "duìbuqǐ"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "sorry",
+        "ur-Latn": "maaf kijiye",
+        "ar": "آسف"
+       }
+      },
+      {
+       "say": {
+        "en": "it doesn't matter",
+        "ur-Latn": "koi masla nahin",
+        "ar": "لا بأس"
+       }
+      },
+      {
+       "say": {
+        "en": "you're welcome",
+        "ur-Latn": "shukriye ki zaroorat nahin",
+        "ar": "عفوًا"
+       }
+      },
+      {
+       "say": {
+        "en": "teacher",
+        "ur-Latn": "ustad",
+        "ar": "معلّم"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-01-hello-ex03",
+     "tests": [
+      "w-bukeqi",
+      "w-xiexie"
+     ],
+     "prompt": {
+      "en": "Someone says this to you. What do you answer?",
+      "ur-Latn": "Koi aap se yeh kehta hai. Aap kya jawab dein ge?",
+      "ar": "قال لك أحدهم هذا. بماذا تردّ؟"
+     },
+     "why": {
+      "en": "The answer to 谢谢 (thank you) is 不客气 (you're welcome). 没关系 answers 对不起 (sorry).",
+      "ur-Latn": "谢谢 (shukriya) ka jawab 不客气 (koi baat nahin) hai. 没关系 to 对不起 (maaf kijiye) ka jawab hai.",
+      "ar": "الردّ على 谢谢 (شكرًا) هو 不客气 (عفوًا). أمّا 没关系 فهي ردّ على 对不起 (آسف)."
+     },
+     "show": {
+      "text": "谢谢！",
+      "reading": "Xièxie!"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "不客气",
+       "reading": "bú kèqi"
+      },
+      {
+       "text": "没关系",
+       "reading": "méi guānxi"
+      },
+      {
+       "text": "对不起",
+       "reading": "duìbuqǐ"
+      },
+      {
+       "text": "再见",
+       "reading": "zàijiàn"
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-01-hello-ex04",
+     "tests": [
+      "w-meiguanxi",
+      "w-duibuqi"
+     ],
+     "prompt": {
+      "en": "Someone says this to you. What do you answer?",
+      "ur-Latn": "Koi aap se yeh kehta hai. Aap kya jawab dein ge?",
+      "ar": "قال لك أحدهم هذا. بماذا تردّ؟"
+     },
+     "why": {
+      "en": "The answer to 对不起 (sorry) is 没关系 (that's all right).",
+      "ur-Latn": "对不起 (maaf kijiye) ka jawab 没关系 (koi baat nahin) hai.",
+      "ar": "الردّ على 对不起 (آسف) هو 没关系 (لا بأس)."
+     },
+     "show": {
+      "text": "对不起！",
+      "reading": "Duìbuqǐ!"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "再见",
+       "reading": "zàijiàn"
+      },
+      {
+       "text": "不客气",
+       "reading": "bú kèqi"
+      },
+      {
+       "text": "没关系",
+       "reading": "méi guānxi"
+      },
+      {
+       "text": "谢谢",
+       "reading": "xièxie"
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-01-hello-ex05",
+     "tests": [
+      "w-nin"
+     ],
+     "prompt": {
+      "en": "Which word is the polite 'you' for a teacher or an elder?",
+      "ur-Latn": "Ustad ya buzurg ke liye izzat wala 'aap' kaun sa lafz hai?",
+      "ar": "ما الكلمة التي تعني «أنتَ» بصيغة الاحترام مع المعلّم أو كبير السنّ؟"
+     },
+     "why": {
+      "en": "您 nín is the polite 'you'; 你 nǐ is the everyday 'you'.",
+      "ur-Latn": "您 nín izzat wala 'aap' hai; 你 nǐ aam 'tum/aap' hai.",
+      "ar": "您 nín هي «أنتَ» بصيغة الاحترام، و你 nǐ هي «أنتَ» العادية."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "他",
+       "reading": "tā"
+      },
+      {
+       "text": "您",
+       "reading": "nín"
+      },
+      {
+       "text": "你",
+       "reading": "nǐ"
+      },
+      {
+       "text": "我们",
+       "reading": "wǒmen"
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-01-hello-ex06",
+     "tests": [
+      "g-shi",
+      "w-shi"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'I am a student.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main talib-e-ilm hoon'.",
+      "ar": "اختر الجملة التي تعني «أنا طالب»."
+     },
+     "why": {
+      "en": "A 是 B joins two nouns: 我是学生. 我学生 has no verb, and 吗 makes a question.",
+      "ur-Latn": "A 是 B do ismon ko jorta hai: 我是学生. 我学生 mein fe'l nahin, aur 吗 se sawal ban jata hai.",
+      "ar": "يربط 是 بين اسمين: 我是学生. أمّا 我学生 فلا فعل فيها، و吗 تجعل الجملة سؤالًا."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我学生。",
+       "reading": "Wǒ xuéshēng."
+      },
+      {
+       "text": "我是学生吗。",
+       "reading": "Wǒ shì xuéshēng ma."
+      },
+      {
+       "text": "我是学生。",
+       "reading": "Wǒ shì xuéshēng."
+      },
+      {
+       "text": "学生是我吗。",
+       "reading": "Xuéshēng shì wǒ ma."
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-01-hello-ex07",
+     "tests": [
+      "g-hen-adj",
+      "w-hen"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'I am well.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main theek hoon'.",
+      "ar": "اختر الجملة التي تعني «أنا بخير»."
+     },
+     "why": {
+      "en": "An adjective takes 很, not 是: 我很好.",
+      "ur-Latn": "Sifat ke saath 很 aata hai, 是 nahin: 我很好.",
+      "ar": "الصفة تسبقها 很 لا 是: 我很好."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我很好。",
+       "reading": "Wǒ hěn hǎo."
+      },
+      {
+       "text": "我是好。",
+       "reading": "Wǒ shì hǎo."
+      },
+      {
+       "text": "我好是。",
+       "reading": "Wǒ hǎo shì."
+      },
+      {
+       "text": "很我好。",
+       "reading": "Hěn wǒ hǎo."
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-01-hello-ex08",
+     "tests": [
+      "g-ma",
+      "w-ma"
+     ],
+     "prompt": {
+      "en": "Turn this sentence into a yes/no question.",
+      "ur-Latn": "Is jumle ko haan/nahin wala sawal banayen.",
+      "ar": "حوِّل هذه الجملة إلى سؤال جوابه «نعم» أو «لا»."
+     },
+     "why": {
+      "en": "吗 goes at the very end; the word order does not change.",
+      "ur-Latn": "吗 bilkul aakhir mein aata hai; tarteeb nahin badalti.",
+      "ar": "توضع 吗 في آخر الجملة تمامًا، ولا يتغيّر ترتيب الكلمات."
+     },
+     "show": {
+      "text": "她是老师。",
+      "reading": "Tā shì lǎoshī."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "她是吗老师？",
+       "reading": "Tā shì ma lǎoshī?"
+      },
+      {
+       "text": "她是老师吗？",
+       "reading": "Tā shì lǎoshī ma?"
+      },
+      {
+       "text": "她吗是老师？",
+       "reading": "Tā ma shì lǎoshī?"
+      },
+      {
+       "text": "吗她是老师？",
+       "reading": "Ma tā shì lǎoshī?"
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-01-hello-ex09",
+     "tests": [
+      "g-bu",
+      "w-bu"
+     ],
+     "prompt": {
+      "en": "Make this sentence negative.",
+      "ur-Latn": "Is jumle ko manfi (nahin wala) banayen.",
+      "ar": "اجعل هذه الجملة منفيّة."
+     },
+     "why": {
+      "en": "不 goes straight before the verb 是: 我不是老师.",
+      "ur-Latn": "不 fe'l 是 se bilkul pehle aata hai: 我不是老师.",
+      "ar": "توضع 不 مباشرةً قبل الفعل 是: 我不是老师."
+     },
+     "show": {
+      "text": "我是老师。",
+      "reading": "Wǒ shì lǎoshī."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "不我是老师。",
+       "reading": "Bù wǒ shì lǎoshī."
+      },
+      {
+       "text": "我是不老师。",
+       "reading": "Wǒ shì bù lǎoshī."
+      },
+      {
+       "text": "我不是老师。",
+       "reading": "Wǒ bú shì lǎoshī."
+      },
+      {
+       "text": "我是老师不。",
+       "reading": "Wǒ shì lǎoshī bù."
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-01-hello-ex10",
+     "tests": [
+      "g-bu",
+      "w-bu"
+     ],
+     "prompt": {
+      "en": "How is this actually said (with the tone change)?",
+      "ur-Latn": "Yeh asal mein kaise bola jata hai (tone ki tabdeeli ke saath)?",
+      "ar": "كيف يُنطق هذا فعليًّا (مع تغيّر النغمة)؟"
+     },
+     "why": {
+      "en": "不 becomes bú before a 4th tone: 不是 = bú shì.",
+      "ur-Latn": "Chauthe tone se pehle 不 bú ban jata hai: 不是 = bú shì.",
+      "ar": "تتحوّل 不 إلى bú قبل النغمة الرابعة: 不是 = bú shì."
+     },
+     "show": {
+      "text": "不是",
+      "reading": "bú shì"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "reading": "bù shì"
+      },
+      {
+       "reading": "bǔ shì"
+      },
+      {
+       "reading": "bú shì"
+      },
+      {
+       "reading": "bū shī"
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-01-hello-ex11",
+     "tests": [
+      "w-nihao"
+     ],
+     "prompt": {
+      "en": "How is this actually said?",
+      "ur-Latn": "Yeh asal mein kaise bola jata hai?",
+      "ar": "كيف يُنطق هذا فعليًّا؟"
+     },
+     "why": {
+      "en": "Two 3rd tones together: the first becomes a 2nd tone, so 你好 is said ní hǎo.",
+      "ur-Latn": "Do teesre tone saath hon to pehla doosra tone ban jata hai, is liye 你好 ko ní hǎo bolte hain.",
+      "ar": "إذا تتابعت نغمتان ثالثتان صارت الأولى نغمة ثانية، فيُنطق 你好 ní hǎo."
+     },
+     "show": {
+      "text": "你好",
+      "reading": "nǐ hǎo"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "reading": "ní hǎo"
+      },
+      {
+       "reading": "nǐ hǎo"
+      },
+      {
+       "reading": "nì hào"
+      },
+      {
+       "reading": "nǐ hāo"
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-01-hello-ex12",
+     "tests": [
+      "g-hen-adj"
+     ],
+     "prompt": {
+      "en": "Put the words in order: 'I am well.'",
+      "ur-Latn": "Alfaaz ko tarteeb dein: 'main theek hoon'.",
+      "ar": "رتّب الكلمات: «أنا بخير»."
+     },
+     "why": {
+      "en": "Subject + 很 + adjective: 我很好.",
+      "ur-Latn": "Faa'il + 很 + sifat: 我很好.",
+      "ar": "الفاعل + 很 + الصفة: 我很好."
+     },
+     "type": "ORDER",
+     "pieces": [
+      {
+       "text": "我",
+       "reading": "wǒ"
+      },
+      {
+       "text": "好",
+       "reading": "hǎo"
+      },
+      {
+       "text": "很",
+       "reading": "hěn"
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ]
+    },
+    {
+     "id": "a1-01-hello-ex13",
+     "tests": [
+      "g-bu",
+      "g-shi"
+     ],
+     "prompt": {
+      "en": "Choose the word for the gap.",
+      "ur-Latn": "Khaali jagah ke liye lafz chunein.",
+      "ar": "اختر الكلمة المناسبة للفراغ."
+     },
+     "why": {
+      "en": "The second half says she is a teacher, so the first half needs 'is not': 她不是学生.",
+      "ur-Latn": "Doosra hissa kehta hai ke woh ustani hain, is liye pehle hisse mein 'nahin hai' chahiye: 她不是学生.",
+      "ar": "الجزء الثاني يقول إنها معلّمة، فيحتاج الجزء الأول إلى «ليست»: 她不是学生."
+     },
+     "show": {
+      "text": "她＿＿学生，她是老师。",
+      "reading": "Tā ＿＿ xuéshēng, tā shì lǎoshī."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "是",
+       "reading": "shì"
+      },
+      {
+       "text": "不是",
+       "reading": "bú shì"
+      },
+      {
+       "text": "吗",
+       "reading": "ma"
+      },
+      {
+       "text": "很",
+       "reading": "hěn"
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-01-hello-ex14",
+     "tests": [
+      "g-ma",
+      "g-bu"
+     ],
+     "prompt": {
+      "en": "Listen. Is the second speaker a student?",
+      "ur-Latn": "Sunein. Kya doosra bolne wala talib-e-ilm hai?",
+      "ar": "استمع. هل المتحدّث الثاني طالب؟"
+     },
+     "why": {
+      "en": "不是 = no; 我是老师 = I am a teacher.",
+      "ur-Latn": "不是 = nahin; 我是老师 = main ustad hoon.",
+      "ar": "不是 = لا؛ 我是老师 = أنا معلّم."
+     },
+     "hear": [
+      {
+       "text": "你是学生吗？",
+       "reading": "Nǐ shì xuéshēng ma?",
+       "gloss": {
+        "en": "Are you a student?",
+        "ur-Latn": "Kya aap talib-e-ilm hain?",
+        "ar": "هل أنت طالب؟"
+       },
+       "voice": "F1",
+       "audio": "d9ce82ceeb64f894"
+      },
+      {
+       "text": "不是，我是老师。",
+       "reading": "Bú shì, wǒ shì lǎoshī.",
+       "gloss": {
+        "en": "No, I am a teacher.",
+        "ur-Latn": "Nahin, main ustad hoon.",
+        "ar": "لا، أنا معلّم."
+       },
+       "voice": "M1",
+       "audio": "e350810cee445c67"
+      }
+     ],
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "No",
+        "ur-Latn": "Nahin",
+        "ar": "لا"
+       }
+      },
+      {
+       "say": {
+        "en": "Yes",
+        "ur-Latn": "Ji haan",
+        "ar": "نعم"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-01-hello-ex15",
+     "tests": [
+      "w-nimen"
+     ],
+     "prompt": {
+      "en": "Listen. Who says 你们好?",
+      "ur-Latn": "Sunein. 你们好 kaun kehta hai?",
+      "ar": "استمع. مَن الذي يقول 你们好؟"
+     },
+     "why": {
+      "en": "你们 = you (several people): the teacher greets the whole class.",
+      "ur-Latn": "你们 = aap sab (kai log): ustad poori class ko salaam karte hain.",
+      "ar": "你们 = أنتم (عدّة أشخاص): المعلّم يحيّي الصف كلّه."
+     },
+     "hear": [
+      {
+       "text": "老师好！",
+       "reading": "Lǎoshī hǎo!",
+       "gloss": {
+        "en": "Hello, teacher!",
+        "ur-Latn": "Salaam, ustad ji!",
+        "ar": "مرحبًا يا أستاذ!"
+       },
+       "voice": "M2",
+       "audio": "a2b356dd7514100d"
+      },
+      {
+       "text": "你们好！",
+       "reading": "Nǐmen hǎo!",
+       "gloss": {
+        "en": "Hello, everyone!",
+        "ur-Latn": "Aap sab ko salaam!",
+        "ar": "مرحبًا بكم جميعًا!"
+       },
+       "voice": "M1",
+       "audio": "d307838a3909c110"
+      }
+     ],
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "the students",
+        "ur-Latn": "talib-e-ilm",
+        "ar": "الطلاب"
+       }
+      },
+      {
+       "say": {
+        "en": "the teacher",
+        "ur-Latn": "ustad",
+        "ar": "المعلّم"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-01-hello-ex16",
+     "tests": [
+      "g-hen-adj",
+      "w-laoshi"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'Teacher Wang is very good.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'ustad Wang bahut ache hain'.",
+      "ar": "اختر الجملة التي تعني «المعلّم وانغ جيّد جدًّا»."
+     },
+     "why": {
+      "en": "Adjective predicate: 很 + adjective, with no 是.",
+      "ur-Latn": "Sifat fe'l ka kaam karti hai: 很 + sifat, 是 ke baghair.",
+      "ar": "الصفة خبرٌ: 很 + الصفة، بدون 是."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "王老师是好。",
+       "reading": "Wáng lǎoshī shì hǎo."
+      },
+      {
+       "text": "王老师是很。",
+       "reading": "Wáng lǎoshī shì hěn."
+      },
+      {
+       "text": "王老师好很。",
+       "reading": "Wáng lǎoshī hǎo hěn."
+      },
+      {
+       "text": "王老师很好。",
+       "reading": "Wáng lǎoshī hěn hǎo."
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-01-hello-ex17",
+     "tests": [
+      "g-dou",
+      "w-dou"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'We are both students.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'hum dono talib-e-ilm hain'.",
+      "ar": "اختر الجملة التي تعني «كلانا طالب»."
+     },
+     "why": {
+      "en": "都 goes before the verb 是, after the subject 我们.",
+      "ur-Latn": "都 faa'il 我们 ke baad aur fe'l 是 se pehle aata hai.",
+      "ar": "تأتي 都 بعد الفاعل 我们 وقبل الفعل 是."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "都我们是学生。",
+       "reading": "Dōu wǒmen shì xuéshēng."
+      },
+      {
+       "text": "我们是都学生。",
+       "reading": "Wǒmen shì dōu xuéshēng."
+      },
+      {
+       "text": "我们是学生都。",
+       "reading": "Wǒmen shì xuéshēng dōu."
+      },
+      {
+       "text": "我们都是学生。",
+       "reading": "Wǒmen dōu shì xuéshēng."
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-01-hello-ex18",
+     "tests": [
+      "g-dou",
+      "g-hen-adj"
+     ],
+     "prompt": {
+      "en": "Put the words in order: 'We are all well.'",
+      "ur-Latn": "Alfaaz ko tarteeb dein: 'hum sab theek hain'.",
+      "ar": "رتّب الكلمات: «نحن جميعًا بخير»."
+     },
+     "why": {
+      "en": "Subject + 都 + 很 + adjective: 我们都很好.",
+      "ur-Latn": "Faa'il + 都 + 很 + sifat: 我们都很好.",
+      "ar": "الفاعل + 都 + 很 + الصفة: 我们都很好."
+     },
+     "type": "ORDER",
+     "pieces": [
+      {
+       "text": "很",
+       "reading": "hěn"
+      },
+      {
+       "text": "我们",
+       "reading": "wǒmen"
+      },
+      {
+       "text": "好",
+       "reading": "hǎo"
+      },
+      {
+       "text": "都",
+       "reading": "dōu"
+      }
+     ],
+     "order": [
+      1,
+      3,
+      0,
+      2
+     ]
+    },
+    {
+     "id": "a1-01-hello-ex19",
+     "tests": [
+      "g-ma",
+      "w-ma"
+     ],
+     "prompt": {
+      "en": "Type the missing word that makes this a yes/no question (characters or pinyin).",
+      "ur-Latn": "Woh lafz likhein jo is ko haan/nahin wala sawal bana de (Chinese huroof ya pinyin mein).",
+      "ar": "اكتب الكلمة الناقصة التي تجعل الجملة سؤالًا جوابه «نعم» أو «لا» (بالحروف الصينية أو بالبينيين)."
+     },
+     "why": {
+      "en": "吗 at the end turns 你好 into the question 你好吗？ (How are you?)",
+      "ur-Latn": "Aakhir mein 吗 lagane se 你好 sawal 你好吗？ (aap kaise hain?) ban jata hai.",
+      "ar": "بإضافة 吗 في الآخر يصبح 你好 سؤالًا: 你好吗؟ (كيف حالك؟)"
+     },
+     "show": {
+      "text": "你好＿＿？",
+      "reading": "Nǐ hǎo ＿＿?"
+     },
+     "type": "FILL",
+     "accepted": [
+      "吗",
+      "ma"
+     ]
+    }
+   ],
+   "speaking": [
+    {
+     "text": "老师好！",
+     "reading": "Lǎoshī hǎo!",
+     "gloss": {
+      "en": "Hello, teacher!",
+      "ur-Latn": "Salaam, ustad ji!",
+      "ar": "مرحبًا يا أستاذ!"
+     },
+     "audio": "2436d37bee65de1b"
+    },
+    {
+     "text": "我是学生，我不是老师。",
+     "reading": "Wǒ shì xuéshēng, wǒ bú shì lǎoshī.",
+     "gloss": {
+      "en": "I am a student; I am not a teacher.",
+      "ur-Latn": "Main talib-e-ilm hoon, main ustad nahin hoon.",
+      "ar": "أنا طالب، ولستُ معلّمًا."
+     },
+     "audio": "3bdf687f4f6f699d"
+    },
+    {
+     "text": "你好吗？我很好。",
+     "reading": "Nǐ hǎo ma? Wǒ hěn hǎo.",
+     "gloss": {
+      "en": "How are you? I am well.",
+      "ur-Latn": "Aap kaise hain? Main theek hoon.",
+      "ar": "كيف حالك؟ أنا بخير."
+     },
+     "audio": "f97e3700e44f5835"
+    },
+    {
+     "text": "谢谢！再见！",
+     "reading": "Xièxie! Zàijiàn!",
+     "gloss": {
+      "en": "Thank you! Goodbye!",
+      "ur-Latn": "Shukriya! Khuda hafiz!",
+      "ar": "شكرًا! مع السلامة!"
+     },
+     "audio": "4c2b6cd6c1f20c8e"
+    }
+   ],
+   "talk": {
+    "scene": {
+     "en": "Your first Chinese class. Greet your teacher, say who you are, answer simple yes/no questions, and say thank you and goodbye.",
+     "ur-Latn": "Aap ki pehli Chinese class. Apne ustad ko salaam karein, apna taaruf karayen, saade haan/nahin wale sawalon ke jawab dein, aur shukriya aur khuda hafiz kahein.",
+     "ar": "حصّتك الأولى في اللغة الصينية. حيِّ معلّمك، وعرّف بنفسك، وأجب عن أسئلة بسيطة جوابها «نعم» أو «لا»، ثم اشكره وودّعه."
+    },
+    "role": "Teacher Wang, a friendly Chinese teacher meeting a new student on the first day of class. Speaks slowly and uses only the words and grammar of Unit 1.",
+    "opening": {
+     "text": "你好！我是王老师。你是学生吗？",
+     "reading": "Nǐ hǎo! Wǒ shì Wáng lǎoshī. Nǐ shì xuéshēng ma?",
+     "gloss": {
+      "en": "Hello! I am Teacher Wang. Are you a student?",
+      "ur-Latn": "Salaam! Main ustad Wang hoon. Kya aap talib-e-ilm hain?",
+      "ar": "مرحبًا! أنا المعلّم وانغ. هل أنت طالب؟"
+     },
+     "audio": "f9ed8948798557f7"
+    },
+    "aims": [
+     "Greet the teacher politely (老师好 or 您好)",
+     "Answer a 吗 question with 是 or 不是",
+     "Say who you are with 是 (我是学生)",
+     "Say 谢谢 and 再见 at the end"
+    ]
+   },
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "a1-02-names-family",
+   "level": "A1",
+   "order": 2,
+   "title": {
+    "en": "What is your name? Introducing yourself and your family",
+    "ur-Latn": "Aap ka naam kya hai? Apna aur apne ghar walon ka taaruf",
+    "ar": "ما اسمك؟ التعريف بنفسك وبعائلتك"
+   },
+   "goal": {
+    "en": "Ask and give names; say which country you are from; say 'me too' with 也 and ask back with 呢; talk about your family and how many people it has.",
+    "ur-Latn": "Naam poochna aur batana; batana ke aap kis mulk se hain; 也 se 'main bhi' kehna aur 呢 se wahi sawal wapas poochna; apne ghar walon aur un ki tadaad ke baare mein baat karna.",
+    "ar": "أن تسأل عن الاسم وتذكر اسمك؛ أن تقول من أيّ بلد أنت؛ أن تقول «وأنا أيضًا» بـ 也 وتعيد السؤال بـ 呢؛ أن تتحدّث عن عائلتك وعدد أفرادها."
+   },
+   "words": [
+    {
+     "id": "w-jiao",
+     "text": "叫",
+     "reading": "jiào",
+     "gloss": {
+      "en": "to be called",
+      "ur-Latn": "naam hona, kehlana",
+      "ar": "يُسمّى"
+     },
+     "audio": "0cbcf3daca3e9e43"
+    },
+    {
+     "id": "w-shenme",
+     "text": "什么",
+     "reading": "shénme",
+     "gloss": {
+      "en": "what",
+      "ur-Latn": "kya",
+      "ar": "ماذا / ما"
+     },
+     "audio": "29965ceb529832ab"
+    },
+    {
+     "id": "w-mingzi",
+     "text": "名字",
+     "reading": "míngzi",
+     "gloss": {
+      "en": "name",
+      "ur-Latn": "naam",
+      "ar": "اسم"
+     },
+     "audio": "4023ef060d8a0fc3"
+    },
+    {
+     "id": "w-renshi",
+     "text": "认识",
+     "reading": "rènshi",
+     "gloss": {
+      "en": "to know (a person), to get to know",
+      "ur-Latn": "jaanna, pehchan hona",
+      "ar": "يعرف (شخصًا)"
+     },
+     "audio": "e2741bd6e4cc2849"
+    },
+    {
+     "id": "w-gaoxing",
+     "text": "高兴",
+     "reading": "gāoxìng",
+     "gloss": {
+      "en": "glad, happy",
+      "ur-Latn": "khush",
+      "ar": "سعيد"
+     },
+     "audio": "5b5ed879e2c978be"
+    },
+    {
+     "id": "w-ye",
+     "text": "也",
+     "reading": "yě",
+     "gloss": {
+      "en": "also, too",
+      "ur-Latn": "bhi",
+      "ar": "أيضًا"
+     },
+     "audio": "52c3e34cde57a627"
+    },
+    {
+     "id": "w-ne",
+     "text": "呢",
+     "reading": "ne",
+     "gloss": {
+      "en": "and ...? (asks the same question back)",
+      "ur-Latn": "aur ... ? (wahi sawal wapas)",
+      "ar": "أداة استفهام تعيد السؤال نفسه: «و...؟» (你呢؟ = وأنت؟)"
+     },
+     "audio": "d28be998a77a76af"
+    },
+    {
+     "id": "w-na-which",
+     "text": "哪",
+     "reading": "nǎ",
+     "gloss": {
+      "en": "which",
+      "ur-Latn": "kaun sa",
+      "ar": "أيّ"
+     },
+     "audio": "b4e17c491fa9c62b"
+    },
+    {
+     "id": "w-guo",
+     "text": "国",
+     "reading": "guó",
+     "gloss": {
+      "en": "country",
+      "ur-Latn": "mulk",
+      "ar": "بلد، دولة"
+     },
+     "audio": "2d294254dc5bf272"
+    },
+    {
+     "id": "w-ren",
+     "text": "人",
+     "reading": "rén",
+     "gloss": {
+      "en": "person, people",
+      "ur-Latn": "insaan, log",
+      "ar": "شخص، ناس"
+     },
+     "audio": "12b8099b5d943e3e"
+    },
+    {
+     "id": "w-zhongguo",
+     "text": "中国",
+     "reading": "Zhōngguó",
+     "gloss": {
+      "en": "China",
+      "ur-Latn": "Cheen",
+      "ar": "الصين"
+     },
+     "audio": "6a5262eb7720195e"
+    },
+    {
+     "id": "w-de",
+     "text": "的",
+     "reading": "de",
+     "gloss": {
+      "en": "'s (shows whose)",
+      "ur-Latn": "ka, ki, ke",
+      "ar": "أداة الملكية"
+     },
+     "audio": "f755a5e0303f178e"
+    },
+    {
+     "id": "w-pengyou",
+     "text": "朋友",
+     "reading": "péngyou",
+     "gloss": {
+      "en": "friend",
+      "ur-Latn": "dost",
+      "ar": "صديق"
+     },
+     "audio": "5bcaa66db12d2e04"
+    },
+    {
+     "id": "w-tongxue",
+     "text": "同学",
+     "reading": "tóngxué",
+     "gloss": {
+      "en": "classmate",
+      "ur-Latn": "hum-jamaat",
+      "ar": "زميل دراسة"
+     },
+     "audio": "9d24362f8103047e"
+    },
+    {
+     "id": "w-shei",
+     "text": "谁",
+     "reading": "shéi",
+     "gloss": {
+      "en": "who",
+      "ur-Latn": "kaun",
+      "ar": "مَن"
+     },
+     "audio": "01d45e9dd8842165"
+    },
+    {
+     "id": "w-you",
+     "text": "有",
+     "reading": "yǒu",
+     "gloss": {
+      "en": "to have; there is",
+      "ur-Latn": "paas hona; hai",
+      "ar": "يملك؛ يوجد"
+     },
+     "audio": "b6ae5ea56e183c04"
+    },
+    {
+     "id": "w-jia",
+     "text": "家",
+     "reading": "jiā",
+     "gloss": {
+      "en": "home, family",
+      "ur-Latn": "ghar, ghar wale",
+      "ar": "بيت، عائلة"
+     },
+     "audio": "f9c449c3cf07fea4"
+    },
+    {
+     "id": "w-he",
+     "text": "和",
+     "reading": "hé",
+     "gloss": {
+      "en": "and (joins nouns)",
+      "ur-Latn": "aur (ismon ko jorta hai)",
+      "ar": "و (تربط بين الأسماء)"
+     },
+     "audio": "a1040419b35f6619"
+    },
+    {
+     "id": "w-baba",
+     "text": "爸爸",
+     "reading": "bàba",
+     "gloss": {
+      "en": "dad",
+      "ur-Latn": "abbu",
+      "ar": "أب، بابا"
+     },
+     "audio": "6586c4d2d8fd6a0a"
+    },
+    {
+     "id": "w-mama",
+     "text": "妈妈",
+     "reading": "māma",
+     "gloss": {
+      "en": "mum",
+      "ur-Latn": "ammi",
+      "ar": "أمّ، ماما"
+     },
+     "audio": "ca8ce041c4702df4"
+    },
+    {
+     "id": "w-ji",
+     "text": "几",
+     "reading": "jǐ",
+     "gloss": {
+      "en": "how many (small numbers)",
+      "ur-Latn": "kitne (chhoti tadaad)",
+      "ar": "كم (للأعداد الصغيرة)"
+     },
+     "audio": "db3e904ef68d0a97"
+    },
+    {
+     "id": "w-kou",
+     "text": "口",
+     "reading": "kǒu",
+     "gloss": {
+      "en": "for people in a family",
+      "ur-Latn": "(ghar ke afrad ginne ka lafz)",
+      "ar": "كلمة عدّ (مُصنِّف) لأفراد العائلة"
+     },
+     "audio": "bda96d036b198935"
+    },
+    {
+     "id": "w-ge",
+     "text": "个",
+     "reading": "gè",
+     "gloss": {
+      "en": "the general measure word",
+      "ur-Latn": "(aam ginti ka lafz)",
+      "ar": "كلمة العدّ (المُصنِّف) العامّة"
+     },
+     "audio": "6cedd735152eb858"
+    }
+   ],
+   "grammar": [
+    {
+     "id": "g-qword",
+     "title": {
+      "en": "叫 + name; question words stay in place",
+      "ur-Latn": "叫 + naam; sawal ka lafz apni jagah rehta hai",
+      "ar": "叫 + الاسم؛ أداة الاستفهام تبقى في مكانها"
+     },
+     "explain": {
+      "en": "Ask with 你叫什么名字？ and answer 我叫…. In Chinese the question word sits exactly where the answer will go; the word order does not change. Do not add 吗 to a question that already has 什么, 谁, 哪 or 几.",
+      "ur-Latn": "Naam poochne ke liye 你叫什么名字？ kahein aur jawab 我叫… se dein. Chinese mein sawal ka lafz bilkul wahin rehta hai jahan jawab aaye ga; alfaaz ki tarteeb nahin badalti. Jis sawal mein pehle se 什么, 谁, 哪 ya 几 ho, us mein 吗 na lagayen.",
+      "ar": "اسأل بـ 你叫什么名字؟ وأجب بـ 我叫…. في الصينية تبقى أداة الاستفهام في المكان نفسه الذي يأتي فيه الجواب، ولا يتغيّر ترتيب الكلمات. لا تُضِف 吗 إلى سؤال فيه 什么 أو 谁 أو 哪 أو 几."
+     },
+     "examples": [
+      {
+       "text": "你叫什么名字？",
+       "reading": "Nǐ jiào shénme míngzi?",
+       "gloss": {
+        "en": "What's your name?",
+        "ur-Latn": "Aap ka naam kya hai?",
+        "ar": "ما اسمك؟"
+       },
+       "audio": "25142735cf42e1ca"
+      },
+      {
+       "text": "他是谁？",
+       "reading": "Tā shì shéi?",
+       "gloss": {
+        "en": "Who is he?",
+        "ur-Latn": "Yeh kaun hain?",
+        "ar": "مَن هو؟"
+       },
+       "audio": "4cbad0543cea8ca5"
+      }
+     ]
+    },
+    {
+     "id": "g-country-ren",
+     "title": {
+      "en": "Country + 人 = nationality",
+      "ur-Latn": "Mulk + 人 = qaumiyat",
+      "ar": "البلد + 人 = الجنسيّة"
+     },
+     "explain": {
+      "en": "Add 人 after a country: 中国人 (a Chinese person), 巴基斯坦人 (a Pakistani). Ask with 你是哪国人？",
+      "ur-Latn": "Mulk ke naam ke baad 人 lagayen: 中国人 = Chini, 巴基斯坦人 = Pakistani. Mulk poochne ke liye: 你是哪国人？",
+      "ar": "أضِف 人 بعد اسم البلد للدلالة على الجنسيّة: 中国人 = صيني، 巴基斯坦人 = باكستاني. وللسؤال عنها: 你是哪国人؟"
+     },
+     "examples": [
+      {
+       "text": "我是中国人。",
+       "reading": "Wǒ shì Zhōngguó rén.",
+       "gloss": {
+        "en": "I am Chinese.",
+        "ur-Latn": "Main Chini hoon.",
+        "ar": "أنا صيني."
+       },
+       "audio": "acda654c962ea21c"
+      },
+      {
+       "text": "你是哪国人？",
+       "reading": "Nǐ shì nǎ guó rén?",
+       "gloss": {
+        "en": "Which country are you from?",
+        "ur-Latn": "Aap kis mulk se hain?",
+        "ar": "من أيّ بلد أنت؟"
+       },
+       "audio": "03a083ad1e1f29b7"
+      }
+     ]
+    },
+    {
+     "id": "g-ye-ne",
+     "title": {
+      "en": "也 (also) and 呢 (and you?)",
+      "ur-Latn": "也 (bhi) aur 呢 (aur aap?)",
+      "ar": "也 (أيضًا) و呢 (وأنت؟)"
+     },
+     "explain": {
+      "en": "也 always goes before the verb or adjective, never at the start: 我也是学生. 呢 after a noun asks the same question back: 我是学生，你呢？",
+      "ur-Latn": "也 hamesha fe'l ya sifat se pehle aata hai, jumle ke shuru mein kabhi nahin: 我也是学生 = main bhi talib-e-ilm hoon. Ism ke baad 呢 wahi sawal wapas poochta hai: 我是学生，你呢？ = main talib-e-ilm hoon, aur aap?",
+      "ar": "تأتي 也 دائمًا قبل الفعل أو الصفة، ولا تأتي أبدًا في أوّل الجملة: 我也是学生 = أنا طالب أيضًا. و呢 بعد الاسم تعيد السؤال نفسه: 我是学生，你呢؟ = أنا طالب، وأنت؟"
+     },
+     "examples": [
+      {
+       "text": "我也很高兴。",
+       "reading": "Wǒ yě hěn gāoxìng.",
+       "gloss": {
+        "en": "I'm glad too.",
+        "ur-Latn": "Mujhe bhi khushi hai.",
+        "ar": "وأنا سعيد أيضًا."
+       },
+       "audio": "ae08cd7d31f9162c"
+      },
+      {
+       "text": "你呢？",
+       "reading": "Nǐ ne?",
+       "gloss": {
+        "en": "And you?",
+        "ur-Latn": "Aur aap?",
+        "ar": "وأنت؟"
+       },
+       "audio": "a125603f3d9854f4"
+      }
+     ]
+    },
+    {
+     "id": "g-de",
+     "title": {
+      "en": "的 for 'whose'",
+      "ur-Latn": "的 se 'kis ka'",
+      "ar": "的 للملكيّة"
+     },
+     "explain": {
+      "en": "Noun/pronoun + 的 + thing: 我的朋友 (my friend). With close family and your home, 的 is normally dropped: 我妈妈, 我家.",
+      "ur-Latn": "Ism ya zameer + 的 + cheez = kis ki cheez: 我的朋友 = mera dost. Qareebi ghar walon aur apne ghar ke saath 的 aam tor par hata diya jata hai: 我妈妈, 我家.",
+      "ar": "اسم أو ضمير + 的 + الشيء = الملكيّة: 我的朋友 = صديقي. ومع أفراد العائلة المقرّبين والبيت تُحذف 的 عادةً: 我妈妈، 我家."
+     },
+     "examples": [
+      {
+       "text": "她是我的同学。",
+       "reading": "Tā shì wǒ de tóngxué.",
+       "gloss": {
+        "en": "She is my classmate.",
+        "ur-Latn": "Woh meri hum-jamaat hain.",
+        "ar": "هي زميلتي في الدراسة."
+       },
+       "audio": "8d4edf65bf58960a"
+      },
+      {
+       "text": "他是我爸爸。",
+       "reading": "Tā shì wǒ bàba.",
+       "gloss": {
+        "en": "He is my dad.",
+        "ur-Latn": "Yeh mere abbu hain.",
+        "ar": "هذا أبي."
+       },
+       "audio": "0972e56f3640a073"
+      }
+     ]
+    },
+    {
+     "id": "g-measure",
+     "title": {
+      "en": "有 + number + measure word",
+      "ur-Latn": "有 + ginti + measure word",
+      "ar": "有 + العدد + كلمة العدّ"
+     },
+     "explain": {
+      "en": "Chinese needs a measure word between a number and a noun: 一个朋友, 三口人. 个 is the general one; 口 counts people in a family. 几 asks 'how many' when the answer is small.",
+      "ur-Latn": "Chinese mein ginti aur ism ke darmiyan aik 'ginti ka lafz' (measure word) lazmi hai: 一个朋友, 三口人. 个 aam ginti ka lafz hai; 口 ghar ke afrad ginne ke liye hai. Jab jawab chhota number ho to 'kitne' ke liye 几 poocha jata hai.",
+      "ar": "في الصينية لا بدّ من كلمة عدّ (مُصنِّف) بين العدد والاسم: 一个朋友، 三口人. 个 هي كلمة العدّ العامّة، و口 لعدّ أفراد العائلة. ويُسأل بـ 几 «كم؟» إذا كان الجواب عددًا صغيرًا."
+     },
+     "examples": [
+      {
+       "text": "我家有三口人。",
+       "reading": "Wǒ jiā yǒu sān kǒu rén.",
+       "gloss": {
+        "en": "There are three people in my family.",
+        "ur-Latn": "Hamare ghar mein teen afrad hain.",
+        "ar": "عائلتي ثلاثة أشخاص."
+       },
+       "audio": "959fc8fa02b65ca6"
+      },
+      {
+       "text": "我有一个中国朋友。",
+       "reading": "Wǒ yǒu yí ge Zhōngguó péngyou.",
+       "gloss": {
+        "en": "I have a Chinese friend.",
+        "ur-Latn": "Mera aik Chini dost hai.",
+        "ar": "لي صديق صيني."
+       },
+       "audio": "126585438603eb0a"
+      }
+     ]
+    }
+   ],
+   "dialogues": [
+    {
+     "title": {
+      "en": "Meeting a new classmate",
+      "ur-Latn": "Nayi hum-jamaat se mulaqat",
+      "ar": "لقاء زميلة جديدة"
+     },
+     "lines": [
+      {
+       "text": "你好！我叫阿里。你叫什么名字？",
+       "reading": "Nǐ hǎo! Wǒ jiào Ālǐ. Nǐ jiào shénme míngzi?",
+       "gloss": {
+        "en": "Hi! My name is Ali. What's your name?",
+        "ur-Latn": "Salaam! Mera naam Ali hai. Aap ka naam kya hai?",
+        "ar": "مرحبًا! اسمي علي. ما اسمكِ؟"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "bfeae043a233940f"
+      },
+      {
+       "text": "你好！我叫玛丽。",
+       "reading": "Nǐ hǎo! Wǒ jiào Mǎlì.",
+       "gloss": {
+        "en": "Hi! I'm Mary.",
+        "ur-Latn": "Salaam! Mera naam Mary hai.",
+        "ar": "مرحبًا! اسمي ماري."
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "cbbdd88e2ee5720a"
+      },
+      {
+       "text": "认识你很高兴。",
+       "reading": "Rènshi nǐ hěn gāoxìng.",
+       "gloss": {
+        "en": "Nice to meet you.",
+        "ur-Latn": "Aap se mil kar khushi hui.",
+        "ar": "سعدتُ بمعرفتكِ."
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "170d2c5591b87ebf"
+      },
+      {
+       "text": "我也很高兴。你是哪国人？",
+       "reading": "Wǒ yě hěn gāoxìng. Nǐ shì nǎ guó rén?",
+       "gloss": {
+        "en": "Nice to meet you too. Which country are you from?",
+        "ur-Latn": "Mujhe bhi khushi hui. Aap kis mulk se hain?",
+        "ar": "وأنا أيضًا سعيدة بمعرفتك. من أيّ بلد أنت؟"
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "7b959d080dc0f169"
+      },
+      {
+       "text": "我是巴基斯坦人。你呢？",
+       "reading": "Wǒ shì Bājīsītǎn rén. Nǐ ne?",
+       "gloss": {
+        "en": "I'm Pakistani. And you?",
+        "ur-Latn": "Main Pakistani hoon. Aur aap?",
+        "ar": "أنا باكستاني. وأنتِ؟"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "55f0bffe2fe93c13"
+      },
+      {
+       "text": "我是英国人。",
+       "reading": "Wǒ shì Yīngguó rén.",
+       "gloss": {
+        "en": "I'm British.",
+        "ur-Latn": "Main Bartanvi hoon.",
+        "ar": "أنا بريطانية."
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "4d1380b02db575b6"
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "A family photo",
+      "ur-Latn": "Ghar walon ki tasveer",
+      "ar": "صورة العائلة"
+     },
+     "lines": [
+      {
+       "text": "他是谁？",
+       "reading": "Tā shì shéi?",
+       "gloss": {
+        "en": "Who is he?",
+        "ur-Latn": "Yeh kaun hain?",
+        "ar": "مَن هذا؟"
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "4cbad0543cea8ca5"
+      },
+      {
+       "text": "他是我爸爸。她是我妈妈。",
+       "reading": "Tā shì wǒ bàba. Tā shì wǒ māma.",
+       "gloss": {
+        "en": "He is my dad. She is my mum.",
+        "ur-Latn": "Yeh mere abbu hain. Yeh meri ammi hain.",
+        "ar": "هذا أبي، وهذه أمّي."
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "b58116583b477138"
+      },
+      {
+       "text": "你家有几口人？",
+       "reading": "Nǐ jiā yǒu jǐ kǒu rén?",
+       "gloss": {
+        "en": "How many people are there in your family?",
+        "ur-Latn": "Aap ke ghar mein kitne afrad hain?",
+        "ar": "كم شخصًا في عائلتك؟"
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "bd3fbebf454397d3"
+      },
+      {
+       "text": "我家有三口人：爸爸、妈妈和我。",
+       "reading": "Wǒ jiā yǒu sān kǒu rén: bàba, māma hé wǒ.",
+       "gloss": {
+        "en": "There are three of us: my dad, my mum and me.",
+        "ur-Latn": "Hamare ghar mein teen afrad hain: abbu, ammi aur main.",
+        "ar": "عائلتنا ثلاثة أشخاص: أبي وأمّي وأنا."
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "7dfd72484b73971a"
+      },
+      {
+       "text": "你爸爸是老师吗？",
+       "reading": "Nǐ bàba shì lǎoshī ma?",
+       "gloss": {
+        "en": "Is your dad a teacher?",
+        "ur-Latn": "Kya aap ke abbu ustad hain?",
+        "ar": "هل أبوك معلّم؟"
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "f826c48a484c1d8d"
+      },
+      {
+       "text": "是。我妈妈也是老师。",
+       "reading": "Shì. Wǒ māma yě shì lǎoshī.",
+       "gloss": {
+        "en": "Yes. My mum is a teacher too.",
+        "ur-Latn": "Ji haan. Meri ammi bhi ustani hain.",
+        "ar": "نعم. وأمّي معلّمة أيضًا."
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "1fc1e56a585bf9da"
+      },
+      {
+       "text": "她是你的朋友吗？",
+       "reading": "Tā shì nǐ de péngyou ma?",
+       "gloss": {
+        "en": "Is she your friend?",
+        "ur-Latn": "Kya woh aap ki dost hain?",
+        "ar": "هل هي صديقتك؟"
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "ced5eed45f532af5"
+      },
+      {
+       "text": "不是，她是我的同学。",
+       "reading": "Bú shì, tā shì wǒ de tóngxué.",
+       "gloss": {
+        "en": "No, she's my classmate.",
+        "ur-Latn": "Nahin, woh meri hum-jamaat hain.",
+        "ar": "لا، هي زميلتي في الدراسة."
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "26d4fee5eb666ac0"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "title": {
+      "en": "Pronunciation",
+      "ur-Latn": "Talaffuz",
+      "ar": "النطق"
+     },
+     "text": {
+      "en": "他 and 她 sound exactly the same (tā); only the character differs. 一 is said yí before a 4th tone: 一个 yí ge.",
+      "ur-Latn": "他 aur 她 ki awaz bilkul aik jaisi hai (tā); sirf likhawat mukhtalif hai. 一 chauthe tone se pehle yí bola jata hai: 一个 yí ge.",
+      "ar": "يُنطق 他 و她 بالطريقة نفسها تمامًا (tā)، والفرق في الكتابة فقط. ويُنطق 一 yí قبل النغمة الرابعة: 一个 yí ge."
+     }
+    },
+    {
+     "title": {
+      "en": "Culture",
+      "ur-Latn": "Saqafat",
+      "ar": "ثقافة"
+     },
+     "text": {
+      "en": "Chinese names put the family name first: in 王明, 王 (Wang) is the family name. In introductions people often add 认识你很高兴.",
+      "ur-Latn": "Chinese naamon mein khandani naam pehle aata hai: 王明 mein 王 (Wang) khandani naam hai. Taaruf ke waqt log aksar 认识你很高兴 bhi kehte hain.",
+      "ar": "في الأسماء الصينية يأتي اسم العائلة أوّلًا: في 王明 اسم العائلة هو 王 (وانغ). وعند التعارف يقول الناس غالبًا 认识你很高兴."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "a1-02-names-family-ex01",
+     "tests": [
+      "w-mingzi"
+     ],
+     "prompt": {
+      "en": "What does it mean?",
+      "ur-Latn": "Is ka matlab kya hai?",
+      "ar": "ما معنى هذا؟"
+     },
+     "why": {
+      "en": "名字 míngzi = name.",
+      "ur-Latn": "名字 míngzi = naam.",
+      "ar": "名字 míngzi = اسم."
+     },
+     "show": {
+      "text": "名字",
+      "reading": "míngzi"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "classmate",
+        "ur-Latn": "hum-jamaat",
+        "ar": "زميل دراسة"
+       }
+      },
+      {
+       "say": {
+        "en": "friend",
+        "ur-Latn": "dost",
+        "ar": "صديق"
+       }
+      },
+      {
+       "say": {
+        "en": "family",
+        "ur-Latn": "ghar wale",
+        "ar": "عائلة"
+       }
+      },
+      {
+       "say": {
+        "en": "name",
+        "ur-Latn": "naam",
+        "ar": "اسم"
+       }
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-02-names-family-ex02",
+     "tests": [
+      "w-shei"
+     ],
+     "prompt": {
+      "en": "What does it mean?",
+      "ur-Latn": "Is ka matlab kya hai?",
+      "ar": "ما معنى هذا؟"
+     },
+     "why": {
+      "en": "谁 shéi = who.",
+      "ur-Latn": "谁 shéi = kaun.",
+      "ar": "谁 shéi = مَن."
+     },
+     "show": {
+      "text": "谁",
+      "reading": "shéi"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "what",
+        "ur-Latn": "kya",
+        "ar": "ماذا"
+       }
+      },
+      {
+       "say": {
+        "en": "who",
+        "ur-Latn": "kaun",
+        "ar": "مَن"
+       }
+      },
+      {
+       "say": {
+        "en": "which",
+        "ur-Latn": "kaun sa",
+        "ar": "أيّ"
+       }
+      },
+      {
+       "say": {
+        "en": "how many",
+        "ur-Latn": "kitne",
+        "ar": "كم"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-02-names-family-ex03",
+     "tests": [
+      "g-qword",
+      "w-shenme",
+      "w-mingzi"
+     ],
+     "prompt": {
+      "en": "Choose the correct way to ask 'What's your name?'",
+      "ur-Latn": "'Aap ka naam kya hai?' poochne ka sahih tareeqa chunein.",
+      "ar": "اختر الطريقة الصحيحة للسؤال: «ما اسمك؟»"
+     },
+     "why": {
+      "en": "什么 stays where the answer goes, and a 什么 question takes no 吗.",
+      "ur-Latn": "什么 wahin rehta hai jahan jawab aata hai, aur 什么 wale sawal mein 吗 nahin lagta.",
+      "ar": "تبقى 什么 في مكان الجواب، ولا تُضاف 吗 إلى سؤال فيه 什么."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "什么你叫名字？",
+       "reading": "Shénme nǐ jiào míngzi?"
+      },
+      {
+       "text": "你名字叫吗？",
+       "reading": "Nǐ míngzi jiào ma?"
+      },
+      {
+       "text": "你叫什么名字吗？",
+       "reading": "Nǐ jiào shénme míngzi ma?"
+      },
+      {
+       "text": "你叫什么名字？",
+       "reading": "Nǐ jiào shénme míngzi?"
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-02-names-family-ex04",
+     "tests": [
+      "g-ye-ne",
+      "w-ye"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'I am a student too.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main bhi talib-e-ilm hoon'.",
+      "ar": "اختر الجملة التي تعني «أنا طالب أيضًا»."
+     },
+     "why": {
+      "en": "也 goes before the verb 是.",
+      "ur-Latn": "也 fe'l 是 se pehle aata hai.",
+      "ar": "تأتي 也 قبل الفعل 是."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我也是学生。",
+       "reading": "Wǒ yě shì xuéshēng."
+      },
+      {
+       "text": "也我是学生。",
+       "reading": "Yě wǒ shì xuéshēng."
+      },
+      {
+       "text": "我是也学生。",
+       "reading": "Wǒ shì yě xuéshēng."
+      },
+      {
+       "text": "我是学生也。",
+       "reading": "Wǒ shì xuéshēng yě."
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-02-names-family-ex05",
+     "tests": [
+      "g-de",
+      "w-de",
+      "w-tongxue"
+     ],
+     "prompt": {
+      "en": "Choose the phrase that means 'my classmate'.",
+      "ur-Latn": "Woh fiqra chunein jis ka matlab hai 'meri hum-jamaat / mera hum-jamaat'.",
+      "ar": "اختر العبارة التي تعني «زميلي في الدراسة»."
+     },
+     "why": {
+      "en": "Owner + 的 + thing: 我的同学. (With close family, 的 is usually dropped: 我妈妈.)",
+      "ur-Latn": "Malik + 的 + cheez: 我的同学. (Qareebi ghar walon ke saath 的 aksar nahin lagta: 我妈妈.)",
+      "ar": "المالك + 的 + الشيء: 我的同学. (ومع أفراد العائلة المقرّبين تُحذف 的 عادةً: 我妈妈.)"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我的同学",
+       "reading": "wǒ de tóngxué"
+      },
+      {
+       "text": "同学的我",
+       "reading": "tóngxué de wǒ"
+      },
+      {
+       "text": "的我同学",
+       "reading": "de wǒ tóngxué"
+      },
+      {
+       "text": "我同学的",
+       "reading": "wǒ tóngxué de"
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-02-names-family-ex06",
+     "tests": [
+      "g-measure",
+      "w-kou",
+      "w-you"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'There are four people in my family.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'hamare ghar mein chaar afrad hain'.",
+      "ar": "اختر الجملة التي تعني «عائلتي أربعة أشخاص»."
+     },
+     "why": {
+      "en": "Number + measure word 口 + 人: 四口人. Only one measure word is used.",
+      "ur-Latn": "Ginti + measure word 口 + 人: 四口人. Sirf aik measure word aata hai.",
+      "ar": "العدد + كلمة العدّ 口 + 人: 四口人. وتُستخدم كلمة عدّ واحدة فقط."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我家有四个口人。",
+       "reading": "Wǒ jiā yǒu sì ge kǒu rén."
+      },
+      {
+       "text": "我家有口四人。",
+       "reading": "Wǒ jiā yǒu kǒu sì rén."
+      },
+      {
+       "text": "我家有四口人。",
+       "reading": "Wǒ jiā yǒu sì kǒu rén."
+      },
+      {
+       "text": "四口人我家。",
+       "reading": "Sì kǒu rén wǒ jiā."
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-02-names-family-ex07",
+     "tests": [
+      "g-measure",
+      "w-ge"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'I have a Chinese friend.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'mera aik Chini dost hai'.",
+      "ar": "اختر الجملة التي تعني «لي صديق صيني»."
+     },
+     "why": {
+      "en": "一 + 个 + noun: 一个中国朋友. 个 is the general measure word, and 有 means 'to have'.",
+      "ur-Latn": "一 + 个 + ism: 一个中国朋友. 个 aam measure word hai, aur 有 ka matlab 'paas hona' hai.",
+      "ar": "一 + 个 + الاسم: 一个中国朋友. 个 هي كلمة العدّ العامّة، و有 تعني «يملك»."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我有一中国朋友。",
+       "reading": "Wǒ yǒu yī Zhōngguó péngyou."
+      },
+      {
+       "text": "我有一个中国朋友。",
+       "reading": "Wǒ yǒu yí ge Zhōngguó péngyou."
+      },
+      {
+       "text": "我是一个中国朋友。",
+       "reading": "Wǒ shì yí ge Zhōngguó péngyou."
+      },
+      {
+       "text": "我一个有中国朋友。",
+       "reading": "Wǒ yí ge yǒu Zhōngguó péngyou."
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-02-names-family-ex08",
+     "tests": [
+      "g-country-ren",
+      "w-na-which",
+      "w-guo"
+     ],
+     "prompt": {
+      "en": "Someone asks you this. Which is the best answer?",
+      "ur-Latn": "Koi aap se yeh poochta hai. Sab se acha jawab kaun sa hai?",
+      "ar": "سألك أحدهم هذا. ما أفضل جواب؟"
+     },
+     "why": {
+      "en": "哪国人 asks your nationality: 我是巴基斯坦人.",
+      "ur-Latn": "哪国人 qaumiyat poochta hai: 我是巴基斯坦人.",
+      "ar": "哪国人 سؤال عن الجنسيّة: 我是巴基斯坦人."
+     },
+     "show": {
+      "text": "你是哪国人？",
+      "reading": "Nǐ shì nǎ guó rén?"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我叫阿里。",
+       "reading": "Wǒ jiào Ālǐ."
+      },
+      {
+       "text": "我是巴基斯坦人。",
+       "reading": "Wǒ shì Bājīsītǎn rén."
+      },
+      {
+       "text": "我很高兴。",
+       "reading": "Wǒ hěn gāoxìng."
+      },
+      {
+       "text": "我家有三口人。",
+       "reading": "Wǒ jiā yǒu sān kǒu rén."
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-02-names-family-ex09",
+     "tests": [
+      "g-ye-ne",
+      "w-ne"
+     ],
+     "prompt": {
+      "en": "What does it mean?",
+      "ur-Latn": "Is ka matlab kya hai?",
+      "ar": "ما معنى هذا؟"
+     },
+     "why": {
+      "en": "呢 asks the same question back: 'And you?'",
+      "ur-Latn": "呢 wahi sawal wapas poochta hai: 'aur aap?'",
+      "ar": "呢 تعيد السؤال نفسه: «وأنت؟»"
+     },
+     "show": {
+      "text": "我是学生，你呢？",
+      "reading": "Wǒ shì xuéshēng, nǐ ne?"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "I am a student. And you?",
+        "ur-Latn": "Main talib-e-ilm hoon. Aur aap?",
+        "ar": "أنا طالب. وأنت؟"
+       }
+      },
+      {
+       "say": {
+        "en": "I am a student, and so are you.",
+        "ur-Latn": "Main talib-e-ilm hoon, aur aap bhi hain.",
+        "ar": "أنا طالب، وأنت كذلك."
+       }
+      },
+      {
+       "say": {
+        "en": "I am not a student.",
+        "ur-Latn": "Main talib-e-ilm nahin hoon.",
+        "ar": "لستُ طالبًا."
+       }
+      },
+      {
+       "say": {
+        "en": "I am a student. Who are you?",
+        "ur-Latn": "Main talib-e-ilm hoon. Aap kaun hain?",
+        "ar": "أنا طالب. مَن أنت؟"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-02-names-family-ex10",
+     "tests": [
+      "w-gaoxing",
+      "w-renshi"
+     ],
+     "prompt": {
+      "en": "Choose the word for the gap.",
+      "ur-Latn": "Khaali jagah ke liye lafz chunein.",
+      "ar": "اختر الكلمة المناسبة للفراغ."
+     },
+     "why": {
+      "en": "认识你很高兴 = nice to meet you.",
+      "ur-Latn": "认识你很高兴 = aap se mil kar khushi hui.",
+      "ar": "认识你很高兴 = سعدتُ بمعرفتك."
+     },
+     "show": {
+      "text": "认识你很＿＿。",
+      "reading": "Rènshi nǐ hěn ＿＿."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "高兴",
+       "reading": "gāoxìng"
+      },
+      {
+       "text": "名字",
+       "reading": "míngzi"
+      },
+      {
+       "text": "朋友",
+       "reading": "péngyou"
+      },
+      {
+       "text": "什么",
+       "reading": "shénme"
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-02-names-family-ex11",
+     "tests": [
+      "g-de",
+      "w-de"
+     ],
+     "prompt": {
+      "en": "Choose the word for the gap.",
+      "ur-Latn": "Khaali jagah ke liye lafz chunein.",
+      "ar": "اختر الكلمة المناسبة للفراغ."
+     },
+     "why": {
+      "en": "我的同学 = my classmate; 的 shows whose.",
+      "ur-Latn": "我的同学 = meri hum-jamaat; 的 batata hai kis ka.",
+      "ar": "我的同学 = زميلتي؛ و的 تدلّ على الملكيّة."
+     },
+     "show": {
+      "text": "她是我＿＿同学。",
+      "reading": "Tā shì wǒ ＿＿ tóngxué."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "吗",
+       "reading": "ma"
+      },
+      {
+       "text": "也",
+       "reading": "yě"
+      },
+      {
+       "text": "呢",
+       "reading": "ne"
+      },
+      {
+       "text": "的",
+       "reading": "de"
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-02-names-family-ex12",
+     "tests": [
+      "g-qword",
+      "w-jiao"
+     ],
+     "prompt": {
+      "en": "Put the words in order: 'What is his name?'",
+      "ur-Latn": "Alfaaz ko tarteeb dein: 'un ka naam kya hai?'",
+      "ar": "رتّب الكلمات: «ما اسمه؟»"
+     },
+     "why": {
+      "en": "什么 stays where the answer goes: 他叫阿里 → 他叫什么名字？",
+      "ur-Latn": "什么 wahin rehta hai jahan jawab aata hai: 他叫阿里 → 他叫什么名字？",
+      "ar": "تبقى 什么 في مكان الجواب: من 他叫阿里 يصبح السؤال 他叫什么名字؟"
+     },
+     "type": "ORDER",
+     "pieces": [
+      {
+       "text": "叫",
+       "reading": "jiào"
+      },
+      {
+       "text": "什么名字",
+       "reading": "shénme míngzi"
+      },
+      {
+       "text": "他",
+       "reading": "tā"
+      }
+     ],
+     "order": [
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "id": "a1-02-names-family-ex13",
+     "tests": [
+      "g-measure",
+      "g-qword",
+      "w-ji"
+     ],
+     "prompt": {
+      "en": "Put the words in order: 'How many people are there in your family?'",
+      "ur-Latn": "Alfaaz ko tarteeb dein: 'aap ke ghar mein kitne afrad hain?'",
+      "ar": "رتّب الكلمات: «كم شخصًا في عائلتك؟»"
+     },
+     "why": {
+      "en": "你家 + 有 + 几 + 口 + 人: the question word 几 stands where the number will go.",
+      "ur-Latn": "你家 + 有 + 几 + 口 + 人: sawal ka lafz 几 wahan hai jahan number aaye ga.",
+      "ar": "你家 + 有 + 几 + 口 + 人: أداة الاستفهام 几 في مكان العدد."
+     },
+     "type": "ORDER",
+     "pieces": [
+      {
+       "text": "你",
+       "reading": "nǐ"
+      },
+      {
+       "text": "人",
+       "reading": "rén"
+      },
+      {
+       "text": "家",
+       "reading": "jiā"
+      },
+      {
+       "text": "几",
+       "reading": "jǐ"
+      },
+      {
+       "text": "有",
+       "reading": "yǒu"
+      },
+      {
+       "text": "口",
+       "reading": "kǒu"
+      }
+     ],
+     "order": [
+      0,
+      2,
+      4,
+      3,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "a1-02-names-family-ex14",
+     "tests": [
+      "g-measure",
+      "w-ji"
+     ],
+     "prompt": {
+      "en": "Listen. How many people are in the family?",
+      "ur-Latn": "Sunein. Ghar mein kitne afrad hain?",
+      "ar": "استمع. كم عدد أفراد العائلة؟"
+     },
+     "why": {
+      "en": "五 = five: 五口人 = five people.",
+      "ur-Latn": "五 = paanch: 五口人 = paanch afrad.",
+      "ar": "五 = خمسة: 五口人 = خمسة أشخاص."
+     },
+     "hear": [
+      {
+       "text": "你家有几口人？",
+       "reading": "Nǐ jiā yǒu jǐ kǒu rén?",
+       "gloss": {
+        "en": "How many people are there in your family?",
+        "ur-Latn": "Aap ke ghar mein kitne afrad hain?",
+        "ar": "كم شخصًا في عائلتك؟"
+       },
+       "voice": "F1",
+       "audio": "bd3fbebf454397d3"
+      },
+      {
+       "text": "我家有五口人。",
+       "reading": "Wǒ jiā yǒu wǔ kǒu rén.",
+       "gloss": {
+        "en": "There are five people in my family.",
+        "ur-Latn": "Hamare ghar mein paanch afrad hain.",
+        "ar": "عائلتي خمسة أشخاص."
+       },
+       "voice": "M2",
+       "audio": "6c56b5824c2b3fc2"
+      }
+     ],
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "four",
+        "ur-Latn": "chaar",
+        "ar": "أربعة"
+       }
+      },
+      {
+       "say": {
+        "en": "three",
+        "ur-Latn": "teen",
+        "ar": "ثلاثة"
+       }
+      },
+      {
+       "say": {
+        "en": "five",
+        "ur-Latn": "paanch",
+        "ar": "خمسة"
+       }
+      },
+      {
+       "say": {
+        "en": "six",
+        "ur-Latn": "chhe",
+        "ar": "ستّة"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-02-names-family-ex15",
+     "tests": [
+      "g-de",
+      "w-tongxue",
+      "w-pengyou"
+     ],
+     "prompt": {
+      "en": "Listen. Who is she?",
+      "ur-Latn": "Sunein. Woh kaun hain?",
+      "ar": "استمع. مَن هي؟"
+     },
+     "why": {
+      "en": "Not a friend (不是): 她是我的同学 = she is my classmate.",
+      "ur-Latn": "Dost nahin (不是): 她是我的同学 = woh meri hum-jamaat hain.",
+      "ar": "ليست صديقة (不是): 她是我的同学 = هي زميلتي في الدراسة."
+     },
+     "hear": [
+      {
+       "text": "她是你的朋友吗？",
+       "reading": "Tā shì nǐ de péngyou ma?",
+       "gloss": {
+        "en": "Is she your friend?",
+        "ur-Latn": "Kya woh aap ki dost hain?",
+        "ar": "هل هي صديقتك؟"
+       },
+       "voice": "F1",
+       "audio": "ced5eed45f532af5"
+      },
+      {
+       "text": "不是，她是我的同学。",
+       "reading": "Bú shì, tā shì wǒ de tóngxué.",
+       "gloss": {
+        "en": "No, she's my classmate.",
+        "ur-Latn": "Nahin, woh meri hum-jamaat hain.",
+        "ar": "لا، هي زميلتي في الدراسة."
+       },
+       "voice": "M2",
+       "audio": "26d4fee5eb666ac0"
+      }
+     ],
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "the speaker's friend",
+        "ur-Latn": "bolne wale ki dost",
+        "ar": "صديقة المتحدّث"
+       }
+      },
+      {
+       "say": {
+        "en": "the speaker's mum",
+        "ur-Latn": "bolne wale ki ammi",
+        "ar": "أمّ المتحدّث"
+       }
+      },
+      {
+       "say": {
+        "en": "the speaker's classmate",
+        "ur-Latn": "bolne wale ki hum-jamaat",
+        "ar": "زميلة المتحدّث في الدراسة"
+       }
+      },
+      {
+       "say": {
+        "en": "the speaker's teacher",
+        "ur-Latn": "bolne wale ki ustani",
+        "ar": "معلّمة المتحدّث"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-02-names-family-ex16",
+     "tests": [
+      "g-country-ren",
+      "w-zhongguo",
+      "w-ren"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'I am Chinese.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main Chini hoon'.",
+      "ar": "اختر الجملة التي تعني «أنا صيني»."
+     },
+     "why": {
+      "en": "Country + 人 = a person from that country: 中国人.",
+      "ur-Latn": "Mulk + 人 = us mulk ka shakhs: 中国人.",
+      "ar": "البلد + 人 = شخص من ذلك البلد: 中国人."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我是中国。",
+       "reading": "Wǒ shì Zhōngguó."
+      },
+      {
+       "text": "我是中国人。",
+       "reading": "Wǒ shì Zhōngguó rén."
+      },
+      {
+       "text": "我中国人是。",
+       "reading": "Wǒ Zhōngguó rén shì."
+      },
+      {
+       "text": "我是人中国。",
+       "reading": "Wǒ shì rén Zhōngguó."
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-02-names-family-ex17",
+     "tests": [
+      "g-ye-ne",
+      "w-ne"
+     ],
+     "prompt": {
+      "en": "Type the word that asks the same question back (characters or pinyin).",
+      "ur-Latn": "Woh lafz likhein jo wahi sawal wapas poochta hai (Chinese huroof ya pinyin mein).",
+      "ar": "اكتب الكلمة التي تعيد السؤال نفسه (بالحروف الصينية أو بالبينيين)."
+     },
+     "why": {
+      "en": "你呢？ = and you? 呢 asks the same question back.",
+      "ur-Latn": "你呢？ = aur aap? 呢 wahi sawal wapas poochta hai.",
+      "ar": "你呢؟ = وأنت؟ و呢 تعيد السؤال نفسه."
+     },
+     "show": {
+      "text": "我是巴基斯坦人，你＿＿？",
+      "reading": "Wǒ shì Bājīsītǎn rén, nǐ ＿＿?"
+     },
+     "type": "FILL",
+     "accepted": [
+      "呢",
+      "ne"
+     ]
+    },
+    {
+     "id": "a1-02-names-family-ex18",
+     "tests": [
+      "g-qword",
+      "w-shei"
+     ],
+     "prompt": {
+      "en": "Which question is correct?",
+      "ur-Latn": "Kaun sa sawal sahih hai?",
+      "ar": "أيّ سؤال صحيح؟"
+     },
+     "why": {
+      "en": "谁 stays where the answer goes (他是我爸爸 → 他是谁？) and takes no 吗.",
+      "ur-Latn": "谁 wahin rehta hai jahan jawab aata hai (他是我爸爸 → 他是谁？) aur us ke saath 吗 nahin lagta.",
+      "ar": "تبقى 谁 في مكان الجواب (من 他是我爸爸 يصبح السؤال 他是谁؟) ولا تُضاف إليها 吗."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "他是谁吗？",
+       "reading": "Tā shì shéi ma?"
+      },
+      {
+       "text": "谁他是？",
+       "reading": "Shéi tā shì?"
+      },
+      {
+       "text": "他谁是？",
+       "reading": "Tā shéi shì?"
+      },
+      {
+       "text": "他是谁？",
+       "reading": "Tā shì shéi?"
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-02-names-family-ex19",
+     "tests": [
+      "g-country-ren",
+      "w-guo"
+     ],
+     "prompt": {
+      "en": "What does it mean?",
+      "ur-Latn": "Is ka matlab kya hai?",
+      "ar": "ما معنى هذا؟"
+     },
+     "why": {
+      "en": "哪国人 = a person from which country, i.e. 'what nationality?'",
+      "ur-Latn": "哪国人 = kis mulk ka shakhs, yani 'kaun si qaumiyat?'",
+      "ar": "哪国人 = شخص من أيّ بلد، أي: «ما جنسيّتك؟»"
+     },
+     "show": {
+      "text": "你是哪国人？",
+      "reading": "Nǐ shì nǎ guó rén?"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "Who are you?",
+        "ur-Latn": "Aap kaun hain?",
+        "ar": "مَن أنت؟"
+       }
+      },
+      {
+       "say": {
+        "en": "Where is your home?",
+        "ur-Latn": "Aap ka ghar kahan hai?",
+        "ar": "أين بيتك؟"
+       }
+      },
+      {
+       "say": {
+        "en": "Which country are you from?",
+        "ur-Latn": "Aap kis mulk se hain?",
+        "ar": "من أيّ بلد أنت؟"
+       }
+      },
+      {
+       "say": {
+        "en": "How many people are in your family?",
+        "ur-Latn": "Aap ke ghar mein kitne afrad hain?",
+        "ar": "كم شخصًا في عائلتك؟"
+       }
+      }
+     ],
+     "correct": 2
+    }
+   ],
+   "speaking": [
+    {
+     "text": "你叫什么名字？",
+     "reading": "Nǐ jiào shénme míngzi?",
+     "gloss": {
+      "en": "What's your name?",
+      "ur-Latn": "Aap ka naam kya hai?",
+      "ar": "ما اسمك؟"
+     },
+     "audio": "25142735cf42e1ca"
+    },
+    {
+     "text": "认识你很高兴。",
+     "reading": "Rènshi nǐ hěn gāoxìng.",
+     "gloss": {
+      "en": "Nice to meet you.",
+      "ur-Latn": "Aap se mil kar khushi hui.",
+      "ar": "سعدتُ بمعرفتك."
+     },
+     "audio": "e8ca6beeb4346e88"
+    },
+    {
+     "text": "我是巴基斯坦人，你呢？",
+     "reading": "Wǒ shì Bājīsītǎn rén, nǐ ne?",
+     "gloss": {
+      "en": "I'm Pakistani. And you?",
+      "ur-Latn": "Main Pakistani hoon. Aur aap?",
+      "ar": "أنا باكستاني. وأنت؟"
+     },
+     "audio": "8089ca3c9f190d0a"
+    },
+    {
+     "text": "我家有三口人：爸爸、妈妈和我。",
+     "reading": "Wǒ jiā yǒu sān kǒu rén: bàba, māma hé wǒ.",
+     "gloss": {
+      "en": "There are three of us: my dad, my mum and me.",
+      "ur-Latn": "Hamare ghar mein teen afrad hain: abbu, ammi aur main.",
+      "ar": "عائلتنا ثلاثة أشخاص: أبي وأمّي وأنا."
+     },
+     "audio": "b6376d20a694b415"
+    }
+   ],
+   "talk": {
+    "scene": {
+     "en": "A new classmate at a language school. Exchange names, say where you are from, and talk about your family.",
+     "ur-Latn": "Language school mein aik nayi hum-jamaat. Aik doosre ka naam poochein, batayen ke aap kis mulk se hain, aur apne ghar walon ke baare mein baat karein.",
+     "ar": "زميلة جديدة في مدرسة اللغات. تبادَلْ معها الأسماء، وقل من أيّ بلد أنت، وتحدّث عن عائلتك."
+    },
+    "role": "Mary (玛丽), a friendly British classmate meeting the learner for the first time. Speaks slowly and uses only the words and grammar of Units 1-2.",
+    "opening": {
+     "text": "你好！我叫玛丽。你叫什么名字？",
+     "reading": "Nǐ hǎo! Wǒ jiào Mǎlì. Nǐ jiào shénme míngzi?",
+     "gloss": {
+      "en": "Hi! I'm Mary. What's your name?",
+      "ur-Latn": "Salaam! Mera naam Mary hai. Aap ka naam kya hai?",
+      "ar": "مرحبًا! اسمي ماري. ما اسمك؟"
+     },
+     "audio": "7fbb0187adfcc318"
+    },
+    "aims": [
+     "Say your name with 我叫…",
+     "Say your nationality with country + 人 and ask back with 你呢？",
+     "Use 也 correctly (我也很高兴)",
+     "Say how many people are in your family with 口"
+    ]
+   },
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  },
+  {
+   "id": "a1-03-numbers-dates-time",
+   "level": "A1",
+   "order": 3,
+   "title": {
+    "en": "Numbers, age, dates and time",
+    "ur-Latn": "Ginti, umar, tareekh aur waqt",
+    "ar": "الأعداد والعمر والتاريخ والوقت"
+   },
+   "goal": {
+    "en": "Count from 0 to 9,999 with 百 and 千; ask and say someone's age; say today's date and day of the week; ask and tell the time.",
+    "ur-Latn": "百 aur 千 ke saath 0 se 9,999 tak ginti karna; kisi ki umar poochna aur batana; aaj ki tareekh aur hafte ka din batana; waqt poochna aur batana.",
+    "ar": "أن تعدّ من 0 إلى 9999 باستخدام 百 و千؛ أن تسأل عن العمر وتذكره؛ أن تقول تاريخ اليوم ويوم الأسبوع؛ أن تسأل عن الوقت وتذكره."
+   },
+   "words": [
+    {
+     "id": "w-ling",
+     "text": "零",
+     "reading": "líng",
+     "gloss": {
+      "en": "zero",
+      "ur-Latn": "sifar",
+      "ar": "صفر"
+     },
+     "audio": "e18abbb17f5a16a6"
+    },
+    {
+     "id": "w-yi",
+     "text": "一",
+     "reading": "yī",
+     "gloss": {
+      "en": "one",
+      "ur-Latn": "aik",
+      "ar": "واحد"
+     },
+     "audio": "6e1a0af6f55bd34a"
+    },
+    {
+     "id": "w-er",
+     "text": "二",
+     "reading": "èr",
+     "gloss": {
+      "en": "two",
+      "ur-Latn": "do",
+      "ar": "اثنان"
+     },
+     "audio": "9f27be13d59adeda"
+    },
+    {
+     "id": "w-san",
+     "text": "三",
+     "reading": "sān",
+     "gloss": {
+      "en": "three",
+      "ur-Latn": "teen",
+      "ar": "ثلاثة"
+     },
+     "audio": "095bb066a093328a"
+    },
+    {
+     "id": "w-si",
+     "text": "四",
+     "reading": "sì",
+     "gloss": {
+      "en": "four",
+      "ur-Latn": "chaar",
+      "ar": "أربعة"
+     },
+     "audio": "c8d3033d6ac98c4f"
+    },
+    {
+     "id": "w-wu",
+     "text": "五",
+     "reading": "wǔ",
+     "gloss": {
+      "en": "five",
+      "ur-Latn": "paanch",
+      "ar": "خمسة"
+     },
+     "audio": "eb791786235f6939"
+    },
+    {
+     "id": "w-liu",
+     "text": "六",
+     "reading": "liù",
+     "gloss": {
+      "en": "six",
+      "ur-Latn": "chhe",
+      "ar": "ستّة"
+     },
+     "audio": "d4dd1307dc79617b"
+    },
+    {
+     "id": "w-qi",
+     "text": "七",
+     "reading": "qī",
+     "gloss": {
+      "en": "seven",
+      "ur-Latn": "saat",
+      "ar": "سبعة"
+     },
+     "audio": "f7ee30f42534c0ca"
+    },
+    {
+     "id": "w-ba",
+     "text": "八",
+     "reading": "bā",
+     "gloss": {
+      "en": "eight",
+      "ur-Latn": "aath",
+      "ar": "ثمانية"
+     },
+     "audio": "27fe3dfbc382ffc8"
+    },
+    {
+     "id": "w-jiu",
+     "text": "九",
+     "reading": "jiǔ",
+     "gloss": {
+      "en": "nine",
+      "ur-Latn": "nau",
+      "ar": "تسعة"
+     },
+     "audio": "39c1a5fe97628594"
+    },
+    {
+     "id": "w-shi-ten",
+     "text": "十",
+     "reading": "shí",
+     "gloss": {
+      "en": "ten",
+      "ur-Latn": "das",
+      "ar": "عشرة"
+     },
+     "audio": "d02be0708a143322"
+    },
+    {
+     "id": "w-bai",
+     "text": "百",
+     "reading": "bǎi",
+     "gloss": {
+      "en": "hundred",
+      "ur-Latn": "sau",
+      "ar": "مئة"
+     },
+     "audio": "7aa26b7c58bb5dbf"
+    },
+    {
+     "id": "w-qian",
+     "text": "千",
+     "reading": "qiān",
+     "gloss": {
+      "en": "thousand",
+      "ur-Latn": "hazaar",
+      "ar": "ألف"
+     },
+     "audio": "b7f0e3796cfac4ea"
+    },
+    {
+     "id": "w-liang",
+     "text": "两",
+     "reading": "liǎng",
+     "gloss": {
+      "en": "two (before a measure word)",
+      "ur-Latn": "do (ginti ke lafz se pehle)",
+      "ar": "اثنان (قبل كلمة العدّ)"
+     },
+     "audio": "12a4be5abcc61b4f"
+    },
+    {
+     "id": "w-sui",
+     "text": "岁",
+     "reading": "suì",
+     "gloss": {
+      "en": "years old",
+      "ur-Latn": "saal (umar)",
+      "ar": "سنة من العمر"
+     },
+     "audio": "635dab0b6b3e63fb"
+    },
+    {
+     "id": "w-duo",
+     "text": "多",
+     "reading": "duō",
+     "gloss": {
+      "en": "how (much / old)",
+      "ur-Latn": "kitna",
+      "ar": "كم (مقدار)"
+     },
+     "audio": "e0c6e9c02997dfe6"
+    },
+    {
+     "id": "w-da",
+     "text": "大",
+     "reading": "dà",
+     "gloss": {
+      "en": "big; old (age)",
+      "ur-Latn": "bara; umar mein bara",
+      "ar": "كبير؛ كبير في السنّ"
+     },
+     "audio": "0b7e9c449698ce97"
+    },
+    {
+     "id": "w-nian",
+     "text": "年",
+     "reading": "nián",
+     "gloss": {
+      "en": "year",
+      "ur-Latn": "saal",
+      "ar": "سنة"
+     },
+     "audio": "9aee5c4507306ff5"
+    },
+    {
+     "id": "w-yue",
+     "text": "月",
+     "reading": "yuè",
+     "gloss": {
+      "en": "month",
+      "ur-Latn": "mahina",
+      "ar": "شهر"
+     },
+     "audio": "94d5ac382252d38e"
+    },
+    {
+     "id": "w-hao-date",
+     "text": "号",
+     "reading": "hào",
+     "gloss": {
+      "en": "day of the month (spoken)",
+      "ur-Latn": "tareekh",
+      "ar": "اليوم من الشهر"
+     },
+     "audio": "c0f4a4bdabbc5dcb"
+    },
+    {
+     "id": "w-xingqi",
+     "text": "星期",
+     "reading": "xīngqī",
+     "gloss": {
+      "en": "week",
+      "ur-Latn": "hafta",
+      "ar": "أسبوع"
+     },
+     "audio": "25981f04b505a24a"
+    },
+    {
+     "id": "w-jintian",
+     "text": "今天",
+     "reading": "jīntiān",
+     "gloss": {
+      "en": "today",
+      "ur-Latn": "aaj",
+      "ar": "اليوم"
+     },
+     "audio": "8cdf4b6f88716db4"
+    },
+    {
+     "id": "w-mingtian",
+     "text": "明天",
+     "reading": "míngtiān",
+     "gloss": {
+      "en": "tomorrow",
+      "ur-Latn": "kal (aane wala)",
+      "ar": "غدًا"
+     },
+     "audio": "98cfd3b2848c9dbd"
+    },
+    {
+     "id": "w-zuotian",
+     "text": "昨天",
+     "reading": "zuótiān",
+     "gloss": {
+      "en": "yesterday",
+      "ur-Latn": "kal (guzra hua)",
+      "ar": "أمس"
+     },
+     "audio": "f6599a5d202380a0"
+    },
+    {
+     "id": "w-xianzai",
+     "text": "现在",
+     "reading": "xiànzài",
+     "gloss": {
+      "en": "now",
+      "ur-Latn": "ab, abhi",
+      "ar": "الآن"
+     },
+     "audio": "c4d8d970765a52c3"
+    },
+    {
+     "id": "w-dian",
+     "text": "点",
+     "reading": "diǎn",
+     "gloss": {
+      "en": "o'clock",
+      "ur-Latn": "baje",
+      "ar": "الساعة"
+     },
+     "audio": "f719beee709af2a4"
+    },
+    {
+     "id": "w-fen",
+     "text": "分",
+     "reading": "fēn",
+     "gloss": {
+      "en": "minute",
+      "ur-Latn": "minute",
+      "ar": "دقيقة"
+     },
+     "audio": "da7f0ddf87d19606"
+    },
+    {
+     "id": "w-ban",
+     "text": "半",
+     "reading": "bàn",
+     "gloss": {
+      "en": "half",
+      "ur-Latn": "aadha (saarhe)",
+      "ar": "نصف"
+     },
+     "audio": "9595b18ff259153a"
+    }
+   ],
+   "grammar": [
+    {
+     "id": "g-num",
+     "title": {
+      "en": "Numbers 11 to 99",
+      "ur-Latn": "11 se 99 tak ke number",
+      "ar": "الأعداد من 11 إلى 99"
+     },
+     "explain": {
+      "en": "Build them like '10+1' and '2×10': 十一 (11), 二十 (20), 二十五 (25), 九十九 (99).",
+      "ur-Latn": "11 se 99 tak ke number '10+1' aur '2×10' ki tarah bante hain: 十一 = 11, 二十 = 20, 二十五 = 25, 九十九 = 99.",
+      "ar": "تُبنى الأعداد من 11 إلى 99 على نمط «10+1» و«2×10»: 十一 = 11، 二十 = 20، 二十五 = 25، 九十九 = 99."
+     },
+     "examples": [
+      {
+       "text": "二十二",
+       "reading": "èrshí'èr",
+       "gloss": {
+        "en": "22",
+        "ur-Latn": "22 (baees)",
+        "ar": "22 (اثنان وعشرون)"
+       },
+       "audio": "b245f057064784cc"
+      },
+      {
+       "text": "九十九",
+       "reading": "jiǔshíjiǔ",
+       "gloss": {
+        "en": "99",
+        "ur-Latn": "99 (ninnanve)",
+        "ar": "99 (تسعة وتسعون)"
+       },
+       "audio": "3b250cb633940fd0"
+      }
+     ]
+    },
+    {
+     "id": "g-bai-qian",
+     "title": {
+      "en": "Hundreds and thousands: 百 and 千",
+      "ur-Latn": "Sau aur hazaar: 百 aur 千",
+      "ar": "المئات والآلاف: 百 و千"
+     },
+     "explain": {
+      "en": "百 is 'hundred' and 千 is 'thousand'. Say the digit before each: 一百 (100), 三百五十 (350), 一千 (1,000), 九千九百九十九 (9,999). 'A hundred' is 一百, never 百 alone. A zero inside a number is said once as 零: 一百零五 (105). 200 is usually 两百 and 2,000 is 两千. 一 changes tone here: 一百 yìbǎi, 一千 yìqiān.",
+      "ur-Latn": "百 = sau aur 千 = hazaar. Har aik se pehle hindsa bolein: 一百 (100), 三百五十 (350), 一千 (1,000), 九千九百九十九 (9,999). Akela 百 nahin, hamesha 一百 kaha jata hai. Number ke beech sifar aaye to aik baar 零 bolte hain: 一百零五 (105). 200 aam tor par 两百 aur 2,000 两千 hai. Yahan 一 ka tone badalta hai: 一百 yìbǎi, 一千 yìqiān.",
+      "ar": "百 = مئة، و千 = ألف. يُذكر الرقم قبل كلٍّ منهما: 一百 (100)، 三百五十 (350)، 一千 (1000)، 九千九百九十九 (9999). لا يُقال 百 وحدها، بل 一百. وإذا وقع صفر داخل العدد يُقال 零 مرّة واحدة: 一百零五 (105). و200 تُقال عادةً 两百، و2000 تُقال 两千. وتتغيّر نغمة 一 هنا: 一百 yìbǎi، 一千 yìqiān."
+     },
+     "examples": [
+      {
+       "text": "一百零五",
+       "reading": "yìbǎi líng wǔ",
+       "gloss": {
+        "en": "105",
+        "ur-Latn": "105 (aik sau paanch)",
+        "ar": "105 (مئة وخمسة)"
+       },
+       "audio": "959a6507c37a0d56"
+      },
+      {
+       "text": "我们有一百个学生。",
+       "reading": "Wǒmen yǒu yìbǎi ge xuéshēng.",
+       "gloss": {
+        "en": "We have a hundred students.",
+        "ur-Latn": "Hamare yahan sau talib-e-ilm hain.",
+        "ar": "لدينا مئة طالب."
+       },
+       "audio": "bee93ace13a5cbbb"
+      },
+      {
+       "text": "两千",
+       "reading": "liǎngqiān",
+       "gloss": {
+        "en": "2,000",
+        "ur-Latn": "2,000 (do hazaar)",
+        "ar": "2000 (ألفان)"
+       },
+       "audio": "424d1f7ea0006e1e"
+      }
+     ]
+    },
+    {
+     "id": "g-er-liang",
+     "title": {
+      "en": "二 or 两?",
+      "ur-Latn": "二 ya 两?",
+      "ar": "二 أم 两؟"
+     },
+     "explain": {
+      "en": "Use 两 before a measure word (两个人, 两口人). Use 二 when counting, in dates and inside bigger numbers (二号, 十二, 二十).",
+      "ur-Latn": "Ginti ke lafz (measure word) se pehle 两 aata hai: 两个人, 两口人. Ginti karte waqt, tareekhon mein aur bare numberon ke andar 二 aata hai: 二号, 十二, 二十.",
+      "ar": "两 قبل كلمة العدّ (两个人، 两口人)، و二 في العدّ والتواريخ وداخل الأعداد الأكبر (二号، 十二، 二十)."
+     },
+     "examples": [
+      {
+       "text": "我有两个朋友。",
+       "reading": "Wǒ yǒu liǎng ge péngyou.",
+       "gloss": {
+        "en": "I have two friends.",
+        "ur-Latn": "Mere do dost hain.",
+        "ar": "لي صديقان."
+       },
+       "audio": "2b13ad9ccf009027"
+      },
+      {
+       "text": "今天二号。",
+       "reading": "Jīntiān èr hào.",
+       "gloss": {
+        "en": "Today is the 2nd.",
+        "ur-Latn": "Aaj do tareekh hai.",
+        "ar": "اليوم هو الثاني من الشهر."
+       },
+       "audio": "273258e14dbb1bf4"
+      }
+     ]
+    },
+    {
+     "id": "g-age",
+     "title": {
+      "en": "Asking age",
+      "ur-Latn": "Umar poochna",
+      "ar": "السؤال عن العمر"
+     },
+     "explain": {
+      "en": "To a young child: 你几岁？ To a young adult or someone of your age: 你多大？ The answer normally has no 是: 我二十二岁 (是 appears only for emphasis and in the negative: 我不是二十岁). To an elderly person Chinese speakers use a more polite form, taught at a later level.",
+      "ur-Latn": "Chhote bachche se 你几岁？ poochein; naujawan ya hum-umar se 你多大？. Jawab mein aam tor par 是 nahin aata: 我二十二岁 (是 sirf zor dene ke liye aur nafi mein aata hai: 我不是二十岁). Buzurgon ke liye aik ziyada adab wala tareeqa hai jo agle level mein sikhaya jaye ga.",
+      "ar": "اسأل الطفل الصغير: 你几岁؟ واسأل الشابّ أو مَن هو في سنّك: 你多大؟ ولا يأتي 是 عادةً في الجواب: 我二十二岁 (يأتي 是 للتوكيد وفي النفي فقط: 我不是二十岁). ومع كبار السنّ يستخدم الصينيون صيغة أكثر تهذيبًا ستُدرَّس في مستوى لاحق."
+     },
+     "examples": [
+      {
+       "text": "你多大？",
+       "reading": "Nǐ duō dà?",
+       "gloss": {
+        "en": "How old are you?",
+        "ur-Latn": "Aap ki umar kya hai?",
+        "ar": "كم عمرك؟"
+       },
+       "audio": "332006243060e126"
+      },
+      {
+       "text": "我二十二岁。",
+       "reading": "Wǒ èrshí'èr suì.",
+       "gloss": {
+        "en": "I'm twenty-two.",
+        "ur-Latn": "Main baees saal ka hoon.",
+        "ar": "عمري اثنان وعشرون عامًا."
+       },
+       "audio": "86537671a73263cc"
+      }
+     ]
+    },
+    {
+     "id": "g-date",
+     "title": {
+      "en": "Dates go from big to small",
+      "ur-Latn": "Tareekh bare se chhote ki taraf",
+      "ar": "التاريخ من الأكبر إلى الأصغر"
+     },
+     "explain": {
+      "en": "Year, then month, then day, then weekday: 二〇二六年十二月二十三号，星期三. Years are read digit by digit (èr líng èr liù nián). Weekdays are 星期一 to 星期六; Sunday is 星期天 or 星期日. In speech the day of the month is 号; 日 is the written form.",
+      "ur-Latn": "Pehle saal, phir mahina, phir tareekh, phir hafte ka din: 二〇二六年十二月二十三号，星期三. Saal ko aik aik hindsa parha jata hai (èr líng èr liù nián). Hafte ke din 星期一 se 星期六 tak hain; Itwaar 星期天 ya 星期日 hai. Bol chaal mein mahine ki tareekh 号 hai; 日 likhne mein aata hai.",
+      "ar": "السنة ثم الشهر ثم اليوم ثم يوم الأسبوع: 二〇二六年十二月二十三号，星期三. وتُقرأ السنة رقمًا رقمًا (èr líng èr liù nián). وأيّام الأسبوع من 星期一 إلى 星期六، والأحد هو 星期天 أو 星期日. وفي الكلام يُقال 号 لليوم من الشهر، أمّا 日 فللكتابة."
+     },
+     "examples": [
+      {
+       "text": "今天星期三。",
+       "reading": "Jīntiān xīngqīsān.",
+       "gloss": {
+        "en": "Today is Wednesday.",
+        "ur-Latn": "Aaj Budh hai.",
+        "ar": "اليوم الأربعاء."
+       },
+       "audio": "40e3c36a5fa18f6d"
+      },
+      {
+       "text": "二〇二六年十二月二十三号",
+       "reading": "èr líng èr liù nián shí'èr yuè èrshísān hào",
+       "gloss": {
+        "en": "23 December 2026",
+        "ur-Latn": "23 December 2026",
+        "ar": "23 ديسمبر 2026"
+       },
+       "audio": "64adec192bbc1a0b"
+      }
+     ]
+    },
+    {
+     "id": "g-time",
+     "title": {
+      "en": "Telling the time",
+      "ur-Latn": "Waqt batana",
+      "ar": "قول الوقت"
+     },
+     "explain": {
+      "en": "几点？ asks the hour. 三点 (3:00), 三点十分 (3:10), 三点半 (3:30). 现在 (now) comes before the time.",
+      "ur-Latn": "几点？ se ghante poochte hain. 三点 = 3 baje, 三点十分 = 3 baj kar 10 minute, 三点半 = saarhe teen. 现在 (ab) waqt se pehle aata hai.",
+      "ar": "يُسأل عن الساعة بـ 几点؟: 三点 = الثالثة، 三点十分 = الثالثة وعشر دقائق، 三点半 = الثالثة والنصف. وتأتي 现在 (الآن) قبل الوقت."
+     },
+     "examples": [
+      {
+       "text": "现在三点十分。",
+       "reading": "Xiànzài sān diǎn shí fēn.",
+       "gloss": {
+        "en": "It's ten past three.",
+        "ur-Latn": "Abhi 3 baj kar 10 minute hue hain.",
+        "ar": "الساعة الآن الثالثة وعشر دقائق."
+       },
+       "audio": "23ca96a008cafdd3"
+      },
+      {
+       "text": "现在几点？",
+       "reading": "Xiànzài jǐ diǎn?",
+       "gloss": {
+        "en": "What time is it now?",
+        "ur-Latn": "Abhi kitne baje hain?",
+        "ar": "كم الساعة الآن؟"
+       },
+       "audio": "47edcb3141d51434"
+      }
+     ]
+    }
+   ],
+   "dialogues": [
+    {
+     "title": {
+      "en": "How old are you?",
+      "ur-Latn": "Aap ki umar kya hai?",
+      "ar": "كم عمرك؟"
+     },
+     "lines": [
+      {
+       "text": "阿里，你多大？",
+       "reading": "Ālǐ, nǐ duō dà?",
+       "gloss": {
+        "en": "Ali, how old are you?",
+        "ur-Latn": "Ali, aap ki umar kya hai?",
+        "ar": "يا علي، كم عمرك؟"
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "cbfb92bafce09dff"
+      },
+      {
+       "text": "我二十二岁。你呢？",
+       "reading": "Wǒ èrshí'èr suì. Nǐ ne?",
+       "gloss": {
+        "en": "I'm twenty-two. And you?",
+        "ur-Latn": "Main baees saal ka hoon. Aur aap?",
+        "ar": "عمري اثنان وعشرون عامًا. وأنتِ؟"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "845825a635e8a23b"
+      },
+      {
+       "text": "我也二十二岁！",
+       "reading": "Wǒ yě èrshí'èr suì!",
+       "gloss": {
+        "en": "I'm twenty-two too!",
+        "ur-Latn": "Main bhi baees saal ki hoon!",
+        "ar": "وأنا أيضًا عمري اثنان وعشرون عامًا!"
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "d0ca68047fb0ba0a"
+      },
+      {
+       "text": "小明，你几岁？",
+       "reading": "Xiǎomíng, nǐ jǐ suì?",
+       "gloss": {
+        "en": "Xiaoming, how old are you? (to a child)",
+        "ur-Latn": "Xiaoming, tum kitne saal ke ho? (bachche se)",
+        "ar": "يا شياو مينغ، كم عمرك؟ (لطفل)"
+       },
+       "speaker": "王老师",
+       "voice": "M1",
+       "audio": "a31c4e4e49336a23"
+      },
+      {
+       "text": "我八岁。",
+       "reading": "Wǒ bā suì.",
+       "gloss": {
+        "en": "I'm eight.",
+        "ur-Latn": "Main aath saal ka hoon.",
+        "ar": "عمري ثماني سنوات."
+       },
+       "speaker": "小明",
+       "voice": "M3",
+       "audio": "8c52fff1dc396757"
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "What's the date? What time is it?",
+      "ur-Latn": "Aaj kya tareekh hai? Kitne baje hain?",
+      "ar": "ما تاريخ اليوم؟ كم الساعة؟"
+     },
+     "lines": [
+      {
+       "text": "今天几号？",
+       "reading": "Jīntiān jǐ hào?",
+       "gloss": {
+        "en": "What's the date today?",
+        "ur-Latn": "Aaj kya tareekh hai?",
+        "ar": "ما تاريخ اليوم؟"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "7f78c037559072a4"
+      },
+      {
+       "text": "今天十二月二十三号。",
+       "reading": "Jīntiān shí'èr yuè èrshísān hào.",
+       "gloss": {
+        "en": "Today is 23 December.",
+        "ur-Latn": "Aaj teis December hai.",
+        "ar": "اليوم الثالث والعشرون من ديسمبر."
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "6b94c489a3b3830f"
+      },
+      {
+       "text": "今天星期几？",
+       "reading": "Jīntiān xīngqī jǐ?",
+       "gloss": {
+        "en": "What day is it today?",
+        "ur-Latn": "Aaj kaun sa din hai?",
+        "ar": "أيّ يوم هو اليوم؟"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "d61eaefbcdc76ad1"
+      },
+      {
+       "text": "今天星期三，明天星期四。",
+       "reading": "Jīntiān xīngqīsān, míngtiān xīngqīsì.",
+       "gloss": {
+        "en": "Today is Wednesday; tomorrow is Thursday.",
+        "ur-Latn": "Aaj Budh hai, kal Jumeraat hai.",
+        "ar": "اليوم الأربعاء، وغدًا الخميس."
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "2ef026bca205b0d5"
+      },
+      {
+       "text": "现在几点？",
+       "reading": "Xiànzài jǐ diǎn?",
+       "gloss": {
+        "en": "What time is it now?",
+        "ur-Latn": "Abhi kitne baje hain?",
+        "ar": "كم الساعة الآن؟"
+       },
+       "speaker": "阿里",
+       "voice": "M2",
+       "audio": "b7fcfc3ccda426c5"
+      },
+      {
+       "text": "现在三点半。",
+       "reading": "Xiànzài sān diǎn bàn.",
+       "gloss": {
+        "en": "It's half past three.",
+        "ur-Latn": "Abhi saarhe teen baje hain.",
+        "ar": "الساعة الآن الثالثة والنصف."
+       },
+       "speaker": "玛丽",
+       "voice": "F1",
+       "audio": "1d40bef4de68691c"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "title": {
+      "en": "Pronunciation",
+      "ur-Latn": "Talaffuz",
+      "ar": "النطق"
+     },
+     "text": {
+      "en": "一 keeps the tone yī when counting and in dates (十一 shíyī), but changes before 百 and 千 (一百 yìbǎi, 一千 yìqiān). 十 shí and 四 sì are easy to confuse: practise 十四 shísì and 四十 sìshí.",
+      "ur-Latn": "Ginti aur tareekhon mein 一 apna tone yī rakhta hai (十一 shíyī), magar 百 aur 千 se pehle badal jata hai (一百 yìbǎi, 一千 yìqiān). 十 shí aur 四 sì mein aasani se ghalti hoti hai: 十四 shísì aur 四十 sìshí ki mashq karein.",
+      "ar": "تحتفظ 一 بنغمتها yī في العدّ والتواريخ (十一 shíyī)، لكنها تتغيّر قبل 百 و千 (一百 yìbǎi، 一千 yìqiān). ويسهل الخلط بين 十 shí و四 sì: تدرّب على 十四 shísì و四十 sìshí."
+     }
+    },
+    {
+     "title": {
+      "en": "Culture",
+      "ur-Latn": "Saqafat",
+      "ar": "ثقافة"
+     },
+     "text": {
+      "en": "In China the week starts on Monday (星期一). The number 4 (四 sì) sounds like the word for 'death' (sǐ), so some buildings avoid it; 8 (八) is a lucky number.",
+      "ur-Latn": "Cheen mein hafta Peer (星期一) se shuru hota hai. Number 4 (四 sì) ki awaz 'maut' ke lafz (sǐ) jaisi hai, is liye kuch imaraton mein 4 nahin rakha jata; 8 (八) khush-qismat number samjha jata hai.",
+      "ar": "في الصين يبدأ الأسبوع يوم الاثنين (星期一). والعدد 4 (四 sì) يشبه في نطقه كلمة «الموت» (sǐ)، لذلك تتجنّبه بعض المباني، أمّا 8 (八) فرقم يجلب الحظّ."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "a1-03-numbers-dates-time-ex01",
+     "tests": [
+      "g-num"
+     ],
+     "prompt": {
+      "en": "How do you write 35 in Chinese?",
+      "ur-Latn": "35 ko Chinese mein kaise likhte hain?",
+      "ar": "كيف تكتب 35 بالصينية؟"
+     },
+     "why": {
+      "en": "三十 (30) + 五 (5) = 三十五 (35).",
+      "ur-Latn": "三十 (30, tees) + 五 (5, paanch) = 三十五 (35, paintees).",
+      "ar": "三十 (30، ثلاثون) + 五 (5، خمسة) = 三十五 (35، خمسة وثلاثون)."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "三十五十",
+       "reading": "sānshíwǔshí"
+      },
+      {
+       "text": "三五",
+       "reading": "sānwǔ"
+      },
+      {
+       "text": "三十五",
+       "reading": "sānshíwǔ"
+      },
+      {
+       "text": "五十三",
+       "reading": "wǔshísān"
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex02",
+     "tests": [
+      "g-num"
+     ],
+     "prompt": {
+      "en": "What number is this?",
+      "ur-Latn": "Yeh kaun sa number hai?",
+      "ar": "ما هذا العدد؟"
+     },
+     "why": {
+      "en": "九十 (90) + 九 (9) = 99.",
+      "ur-Latn": "九十 (90, nawwe) + 九 (9, nau) = 99 (ninnanve).",
+      "ar": "九十 (90، تسعون) + 九 (9، تسعة) = 99 (تسعة وتسعون)."
+     },
+     "show": {
+      "text": "九十九",
+      "reading": "jiǔshíjiǔ"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "90",
+        "ur-Latn": "90 (nawwe)",
+        "ar": "٩٠ (تسعون)"
+       }
+      },
+      {
+       "say": {
+        "en": "909",
+        "ur-Latn": "909 (nau sau nau)",
+        "ar": "٩٠٩ (تسعمئة وتسعة)"
+       }
+      },
+      {
+       "say": {
+        "en": "19",
+        "ur-Latn": "19 (unnees)",
+        "ar": "١٩ (تسعة عشر)"
+       }
+      },
+      {
+       "say": {
+        "en": "99",
+        "ur-Latn": "99 (ninnanve)",
+        "ar": "٩٩ (تسعة وتسعون)"
+       }
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex03",
+     "tests": [
+      "g-er-liang",
+      "w-liang",
+      "w-ge"
+     ],
+     "prompt": {
+      "en": "Choose the phrase that means 'two friends'.",
+      "ur-Latn": "Woh fiqra chunein jis ka matlab hai 'do dost'.",
+      "ar": "اختر العبارة التي تعني «صديقان»."
+     },
+     "why": {
+      "en": "Before a measure word use 两: 两个朋友.",
+      "ur-Latn": "Measure word se pehle 两 aata hai: 两个朋友.",
+      "ar": "قبل كلمة العدّ نستخدم 两: 两个朋友."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "二个朋友",
+       "reading": "èr ge péngyou"
+      },
+      {
+       "text": "两个朋友",
+       "reading": "liǎng ge péngyou"
+      },
+      {
+       "text": "两朋友",
+       "reading": "liǎng péngyou"
+      },
+      {
+       "text": "二朋友",
+       "reading": "èr péngyou"
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex04",
+     "tests": [
+      "g-er-liang",
+      "w-hao-date"
+     ],
+     "prompt": {
+      "en": "Choose the phrase that means 'the 2nd (day of the month)'.",
+      "ur-Latn": "Woh fiqra chunein jis ka matlab hai 'mahine ki do tareekh'.",
+      "ar": "اختر العبارة التي تعني «اليوم الثاني من الشهر»."
+     },
+     "why": {
+      "en": "Dates use 二: 二号.",
+      "ur-Latn": "Tareekhon mein 二 aata hai: 二号.",
+      "ar": "في التواريخ نستخدم 二: 二号."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "两号",
+       "reading": "liǎng hào"
+      },
+      {
+       "text": "二号",
+       "reading": "èr hào"
+      },
+      {
+       "text": "第两号",
+       "reading": "dì liǎng hào"
+      },
+      {
+       "text": "二个号",
+       "reading": "èr ge hào"
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex05",
+     "tests": [
+      "g-age",
+      "w-sui"
+     ],
+     "prompt": {
+      "en": "You ask an eight-year-old child their age. Which question is usual?",
+      "ur-Latn": "Aap aath saal ke bachche se us ki umar poochte hain. Aam tor par kaun sa sawal poocha jata hai?",
+      "ar": "تسأل طفلًا عمره ثماني سنوات عن عمره. أيّ سؤال هو المعتاد؟"
+     },
+     "why": {
+      "en": "几岁 is used for children; 几号 asks the date, 几点 the time and 几月 the month.",
+      "ur-Latn": "Bachchon ke liye 几岁 istemal hota hai; 几号 tareekh, 几点 waqt aur 几月 mahina poochta hai.",
+      "ar": "يُستخدم 几岁 مع الأطفال؛ أمّا 几号 فللتاريخ، و几点 للوقت، و几月 للشهر."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "你几岁？",
+       "reading": "Nǐ jǐ suì?"
+      },
+      {
+       "text": "你几月？",
+       "reading": "Nǐ jǐ yuè?"
+      },
+      {
+       "text": "你几号？",
+       "reading": "Nǐ jǐ hào?"
+      },
+      {
+       "text": "你几点？",
+       "reading": "Nǐ jǐ diǎn?"
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex06",
+     "tests": [
+      "g-age",
+      "w-sui"
+     ],
+     "prompt": {
+      "en": "Choose the sentence that means 'I am twenty years old.'",
+      "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main bees saal ka hoon'.",
+      "ar": "اختر الجملة التي تعني «عمري عشرون عامًا»."
+     },
+     "why": {
+      "en": "Number + 岁, with no 是 and no 个: 我二十岁.",
+      "ur-Latn": "Number + 岁, 是 aur 个 ke baghair: 我二十岁.",
+      "ar": "العدد + 岁، بدون 是 وبدون 个: 我二十岁."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "我二十年。",
+       "reading": "Wǒ èrshí nián."
+      },
+      {
+       "text": "我二十个岁。",
+       "reading": "Wǒ èrshí ge suì."
+      },
+      {
+       "text": "我二十岁。",
+       "reading": "Wǒ èrshí suì."
+      },
+      {
+       "text": "我岁二十。",
+       "reading": "Wǒ suì èrshí."
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex07",
+     "tests": [
+      "g-date",
+      "w-yue",
+      "w-hao-date"
+     ],
+     "prompt": {
+      "en": "Choose the correct way to say '23 December'.",
+      "ur-Latn": "'23 December' kehne ka sahih tareeqa chunein.",
+      "ar": "اختر الطريقة الصحيحة لقول «23 ديسمبر»."
+     },
+     "why": {
+      "en": "Big to small: month (十二月) then day (二十三号).",
+      "ur-Latn": "Bare se chhota: pehle mahina (十二月), phir tareekh (二十三号).",
+      "ar": "من الأكبر إلى الأصغر: الشهر (十二月) ثم اليوم (二十三号)."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "十二月二十三号",
+       "reading": "shí'èr yuè èrshísān hào"
+      },
+      {
+       "text": "十二号二十三月",
+       "reading": "shí'èr hào èrshísān yuè"
+      },
+      {
+       "text": "二十三号十二月",
+       "reading": "èrshísān hào shí'èr yuè"
+      },
+      {
+       "text": "号二十三月十二",
+       "reading": "hào èrshísān yuè shí'èr"
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex08",
+     "tests": [
+      "g-date",
+      "w-xingqi"
+     ],
+     "prompt": {
+      "en": "What does it mean?",
+      "ur-Latn": "Is ka matlab kya hai?",
+      "ar": "ما معنى هذا؟"
+     },
+     "why": {
+      "en": "星期天 (or 星期日) = Sunday.",
+      "ur-Latn": "星期天 (ya 星期日) = Itwaar.",
+      "ar": "星期天 (أو 星期日) = الأحد."
+     },
+     "show": {
+      "text": "星期天",
+      "reading": "xīngqītiān"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "Saturday",
+        "ur-Latn": "Hafta (Saturday)",
+        "ar": "السبت"
+       }
+      },
+      {
+       "say": {
+        "en": "Sunday",
+        "ur-Latn": "Itwaar",
+        "ar": "الأحد"
+       }
+      },
+      {
+       "say": {
+        "en": "weekend",
+        "ur-Latn": "weekend (chhutti ke din)",
+        "ar": "عطلة نهاية الأسبوع"
+       }
+      },
+      {
+       "say": {
+        "en": "Monday",
+        "ur-Latn": "Peer",
+        "ar": "الاثنين"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex09",
+     "tests": [
+      "w-mingtian"
+     ],
+     "prompt": {
+      "en": "What does it mean?",
+      "ur-Latn": "Is ka matlab kya hai?",
+      "ar": "ما معنى هذا؟"
+     },
+     "why": {
+      "en": "明天 míngtiān = tomorrow; 昨天 = yesterday; 今天 = today.",
+      "ur-Latn": "明天 míngtiān = kal (aane wala); 昨天 = kal (guzra hua); 今天 = aaj.",
+      "ar": "明天 míngtiān = غدًا؛ 昨天 = أمس؛ 今天 = اليوم."
+     },
+     "show": {
+      "text": "明天",
+      "reading": "míngtiān"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "today",
+        "ur-Latn": "aaj",
+        "ar": "اليوم"
+       }
+      },
+      {
+       "say": {
+        "en": "tomorrow",
+        "ur-Latn": "kal (aane wala)",
+        "ar": "غدًا"
+       }
+      },
+      {
+       "say": {
+        "en": "now",
+        "ur-Latn": "abhi",
+        "ar": "الآن"
+       }
+      },
+      {
+       "say": {
+        "en": "yesterday",
+        "ur-Latn": "kal (guzra hua)",
+        "ar": "أمس"
+       }
+      }
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex10",
+     "tests": [
+      "g-time",
+      "w-ban",
+      "w-dian"
+     ],
+     "prompt": {
+      "en": "How do you say 4:30?",
+      "ur-Latn": "4:30 kaise kehte hain?",
+      "ar": "كيف تقول 4:30؟"
+     },
+     "why": {
+      "en": "Hour + 点 + 半 = half past: 四点半.",
+      "ur-Latn": "Ghanta + 点 + 半 = saarhe: 四点半.",
+      "ar": "الساعة + 点 + 半 = والنصف: 四点半."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "半四点",
+       "reading": "bàn sì diǎn"
+      },
+      {
+       "text": "四半点",
+       "reading": "sì bàn diǎn"
+      },
+      {
+       "text": "四点半",
+       "reading": "sì diǎn bàn"
+      },
+      {
+       "text": "四点三十半",
+       "reading": "sì diǎn sānshí bàn"
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex11",
+     "tests": [
+      "g-time",
+      "w-fen"
+     ],
+     "prompt": {
+      "en": "What time is it?",
+      "ur-Latn": "Kitne baje hain?",
+      "ar": "كم الساعة؟"
+     },
+     "why": {
+      "en": "七点 (7 o'clock) + 十分 (10 minutes) = 7:10.",
+      "ur-Latn": "七点 (7 baje) + 十分 (10 minute) = 7:10.",
+      "ar": "七点 (السابعة) + 十分 (عشر دقائق) = 7:10."
+     },
+     "show": {
+      "text": "七点十分",
+      "reading": "qī diǎn shí fēn"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "7:10",
+        "ur-Latn": "7:10 (saat baj kar das minute)",
+        "ar": "٧:١٠ (السابعة وعشر دقائق)"
+       }
+      },
+      {
+       "say": {
+        "en": "10:07",
+        "ur-Latn": "10:07 (das baj kar saat minute)",
+        "ar": "١٠:٠٧ (العاشرة وسبع دقائق)"
+       }
+      },
+      {
+       "say": {
+        "en": "7:30",
+        "ur-Latn": "7:30 (saarhe saat)",
+        "ar": "٧:٣٠ (السابعة والنصف)"
+       }
+      },
+      {
+       "say": {
+        "en": "7:00",
+        "ur-Latn": "7:00 (saat baje)",
+        "ar": "٧:٠٠ (السابعة تمامًا)"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex12",
+     "tests": [
+      "g-date",
+      "w-ji"
+     ],
+     "prompt": {
+      "en": "Choose the word for the gap.",
+      "ur-Latn": "Khaali jagah ke liye lafz chunein.",
+      "ar": "اختر الكلمة المناسبة للفراغ."
+     },
+     "why": {
+      "en": "星期几 = which day of the week; the number of the day goes where 几 is.",
+      "ur-Latn": "星期几 = hafte ka kaun sa din; din ka number wahin aata hai jahan 几 hai.",
+      "ar": "星期几 = أيّ يوم من الأسبوع؛ ويأتي رقم اليوم مكان 几."
+     },
+     "show": {
+      "text": "今天星期＿＿？",
+      "reading": "Jīntiān xīngqī ＿＿?"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "什么",
+       "reading": "shénme"
+      },
+      {
+       "text": "哪",
+       "reading": "nǎ"
+      },
+      {
+       "text": "多",
+       "reading": "duō"
+      },
+      {
+       "text": "几",
+       "reading": "jǐ"
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex13",
+     "tests": [
+      "g-time",
+      "w-xianzai"
+     ],
+     "prompt": {
+      "en": "Put the words in order: 'What time is it now?'",
+      "ur-Latn": "Alfaaz ko tarteeb dein: 'abhi kitne baje hain?'",
+      "ar": "رتّب الكلمات: «كم الساعة الآن؟»"
+     },
+     "why": {
+      "en": "现在 comes first, then the question 几点.",
+      "ur-Latn": "Pehle 现在, phir sawal 几点.",
+      "ar": "تأتي 现在 أوّلًا، ثم السؤال 几点."
+     },
+     "type": "ORDER",
+     "pieces": [
+      {
+       "text": "现在",
+       "reading": "xiànzài"
+      },
+      {
+       "text": "点",
+       "reading": "diǎn"
+      },
+      {
+       "text": "几",
+       "reading": "jǐ"
+      }
+     ],
+     "order": [
+      0,
+      2,
+      1
+     ]
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex14",
+     "tests": [
+      "g-date",
+      "w-yue"
+     ],
+     "prompt": {
+      "en": "Listen. What is the date?",
+      "ur-Latn": "Sunein. Kya tareekh hai?",
+      "ar": "استمع. ما التاريخ؟"
+     },
+     "why": {
+      "en": "五月 = May (the 5th month), 一号 = the 1st.",
+      "ur-Latn": "五月 = May (paanchwan mahina), 一号 = pehli tareekh.",
+      "ar": "五月 = مايو (الشهر الخامس)، 一号 = اليوم الأوّل."
+     },
+     "hear": [
+      {
+       "text": "今天几号？",
+       "reading": "Jīntiān jǐ hào?",
+       "gloss": {
+        "en": "What's the date today?",
+        "ur-Latn": "Aaj kya tareekh hai?",
+        "ar": "ما تاريخ اليوم؟"
+       },
+       "voice": "M2",
+       "audio": "7f78c037559072a4"
+      },
+      {
+       "text": "今天五月一号。",
+       "reading": "Jīntiān wǔ yuè yī hào.",
+       "gloss": {
+        "en": "Today is 1 May.",
+        "ur-Latn": "Aaj aik May hai.",
+        "ar": "اليوم الأوّل من مايو."
+       },
+       "voice": "F1",
+       "audio": "d04dd0fe8561cd76"
+      }
+     ],
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "15 May",
+        "ur-Latn": "15 May",
+        "ar": "الخامس عشر من مايو"
+       }
+      },
+      {
+       "say": {
+        "en": "1 January",
+        "ur-Latn": "1 January",
+        "ar": "الأوّل من يناير"
+       }
+      },
+      {
+       "say": {
+        "en": "1 May",
+        "ur-Latn": "1 May",
+        "ar": "الأوّل من مايو"
+       }
+      },
+      {
+       "say": {
+        "en": "5 January",
+        "ur-Latn": "5 January",
+        "ar": "الخامس من يناير"
+       }
+      }
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex15",
+     "tests": [
+      "g-time",
+      "w-ban"
+     ],
+     "prompt": {
+      "en": "Listen. What time is it?",
+      "ur-Latn": "Sunein. Kitne baje hain?",
+      "ar": "استمع. كم الساعة؟"
+     },
+     "why": {
+      "en": "九点半 = half past nine (9:30).",
+      "ur-Latn": "九点半 = saarhe nau (9:30).",
+      "ar": "九点半 = التاسعة والنصف (9:30)."
+     },
+     "hear": [
+      {
+       "text": "现在几点？",
+       "reading": "Xiànzài jǐ diǎn?",
+       "gloss": {
+        "en": "What time is it now?",
+        "ur-Latn": "Abhi kitne baje hain?",
+        "ar": "كم الساعة الآن؟"
+       },
+       "voice": "M2",
+       "audio": "b7fcfc3ccda426c5"
+      },
+      {
+       "text": "现在九点半。",
+       "reading": "Xiànzài jiǔ diǎn bàn.",
+       "gloss": {
+        "en": "It's half past nine.",
+        "ur-Latn": "Abhi saarhe nau baje hain.",
+        "ar": "الساعة الآن التاسعة والنصف."
+       },
+       "voice": "F1",
+       "audio": "92075cec3bc49c52"
+      }
+     ],
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "10:30",
+        "ur-Latn": "10:30 (saarhe das)",
+        "ar": "١٠:٣٠ (العاشرة والنصف)"
+       }
+      },
+      {
+       "say": {
+        "en": "9:00",
+        "ur-Latn": "9:00 (nau baje)",
+        "ar": "٩:٠٠ (التاسعة تمامًا)"
+       }
+      },
+      {
+       "say": {
+        "en": "9:15",
+        "ur-Latn": "9:15 (sawa nau)",
+        "ar": "٩:١٥ (التاسعة والربع)"
+       }
+      },
+      {
+       "say": {
+        "en": "9:30",
+        "ur-Latn": "9:30 (saarhe nau)",
+        "ar": "٩:٣٠ (التاسعة والنصف)"
+       }
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex16",
+     "tests": [
+      "g-bai-qian",
+      "w-bai"
+     ],
+     "prompt": {
+      "en": "What number is this?",
+      "ur-Latn": "Yeh kaun sa number hai?",
+      "ar": "ما هذا العدد؟"
+     },
+     "why": {
+      "en": "三百 (300) + 五十 (50) = 350.",
+      "ur-Latn": "三百 (300, teen sau) + 五十 (50, pachaas) = 350 (teen sau pachaas).",
+      "ar": "三百 (300، ثلاثمئة) + 五十 (50، خمسون) = 350 (ثلاثمئة وخمسون)."
+     },
+     "show": {
+      "text": "三百五十",
+      "reading": "sānbǎi wǔshí"
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "say": {
+        "en": "350",
+        "ur-Latn": "350 (teen sau pachaas)",
+        "ar": "٣٥٠ (ثلاثمئة وخمسون)"
+       }
+      },
+      {
+       "say": {
+        "en": "3,050",
+        "ur-Latn": "3,050 (teen hazaar pachaas)",
+        "ar": "٣٠٥٠ (ثلاثة آلاف وخمسون)"
+       }
+      },
+      {
+       "say": {
+        "en": "305",
+        "ur-Latn": "305 (teen sau paanch)",
+        "ar": "٣٠٥ (ثلاثمئة وخمسة)"
+       }
+      },
+      {
+       "say": {
+        "en": "530",
+        "ur-Latn": "530 (paanch sau tees)",
+        "ar": "٥٣٠ (خمسمئة وثلاثون)"
+       }
+      }
+     ],
+     "correct": 0
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex17",
+     "tests": [
+      "g-bai-qian",
+      "w-qian"
+     ],
+     "prompt": {
+      "en": "How do you say 1,000 in Chinese?",
+      "ur-Latn": "1,000 ko Chinese mein kaise kehte hain?",
+      "ar": "كيف تقول 1000 بالصينية؟"
+     },
+     "why": {
+      "en": "千 = thousand, and it needs the digit in front: 一千. 一百 is 100.",
+      "ur-Latn": "千 = hazaar, aur us se pehle hindsa zaroori hai: 一千. 一百 = 100.",
+      "ar": "千 = ألف، ولا بدّ من الرقم قبلها: 一千. أمّا 一百 فهي 100."
+     },
+     "type": "CHOICE",
+     "options": [
+      {
+       "text": "一百",
+       "reading": "yìbǎi"
+      },
+      {
+       "text": "十百",
+       "reading": "shíbǎi"
+      },
+      {
+       "text": "千一",
+       "reading": "qiānyī"
+      },
+      {
+       "text": "一千",
+       "reading": "yìqiān"
+      }
+     ],
+     "correct": 3
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex18",
+     "tests": [
+      "g-bai-qian",
+      "w-bai",
+      "w-ling"
+     ],
+     "prompt": {
+      "en": "Type 105 in Chinese (characters or pinyin).",
+      "ur-Latn": "105 ko Chinese mein likhein (Chinese huroof ya pinyin mein).",
+      "ar": "اكتب 105 بالصينية (بالحروف الصينية أو بالبينيين)."
+     },
+     "why": {
+      "en": "一百 (100) + 零 (the zero inside) + 五 (5) = 一百零五. Without 零, 一百五 would mean 150.",
+      "ur-Latn": "一百 (100) + 零 (beech ka sifar) + 五 (5) = 一百零五. 零 ke baghair 一百五 ka matlab 150 ho jata hai.",
+      "ar": "一百 (100) + 零 (الصفر في الوسط) + 五 (5) = 一百零五. وبدون 零 تعني 一百五 العدد 150."
+     },
+     "type": "FILL",
+     "accepted": [
+      "一百零五",
+      "yìbǎi líng wǔ",
+      "yībǎi líng wǔ",
+      "yibai ling wu"
+     ]
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex19",
+     "tests": [
+      "g-er-liang",
+      "w-liang"
+     ],
+     "prompt": {
+      "en": "Type the word for 'two' that fits the gap (characters or pinyin).",
+      "ur-Latn": "Khaali jagah ke liye 'do' ka sahih lafz likhein (Chinese huroof ya pinyin mein).",
+      "ar": "اكتب كلمة «اثنان» المناسبة للفراغ (بالحروف الصينية أو بالبينيين)."
+     },
+     "why": {
+      "en": "Before the measure word 个 use 两: 我有两个朋友.",
+      "ur-Latn": "Measure word 个 se pehle 两 aata hai: 我有两个朋友.",
+      "ar": "قبل كلمة العدّ 个 نستخدم 两: 我有两个朋友."
+     },
+     "show": {
+      "text": "我有＿＿个朋友。",
+      "reading": "Wǒ yǒu ＿＿ ge péngyou."
+     },
+     "type": "FILL",
+     "accepted": [
+      "两",
+      "liǎng",
+      "liang"
+     ]
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex20",
+     "tests": [
+      "g-age",
+      "w-ji"
+     ],
+     "prompt": {
+      "en": "You are asking a small child. Type the missing question word (characters or pinyin).",
+      "ur-Latn": "Aap chhote bachche se pooch rahe hain. Sawal ka ghaib lafz likhein (Chinese huroof ya pinyin mein).",
+      "ar": "أنت تسأل طفلًا صغيرًا. اكتب أداة الاستفهام الناقصة (بالحروف الصينية أو بالبينيين)."
+     },
+     "why": {
+      "en": "To a child: 你几岁？",
+      "ur-Latn": "Bachche se: 你几岁？",
+      "ar": "للطفل: 你几岁؟"
+     },
+     "show": {
+      "text": "小明，你＿＿岁？",
+      "reading": "Xiǎomíng, nǐ ＿＿ suì?"
+     },
+     "type": "FILL",
+     "accepted": [
+      "几",
+      "jǐ",
+      "ji"
+     ]
+    },
+    {
+     "id": "a1-03-numbers-dates-time-ex21",
+     "tests": [
+      "g-date",
+      "w-jintian"
+     ],
+     "prompt": {
+      "en": "Put the words in order: 'What's the date today?'",
+      "ur-Latn": "Alfaaz ko tarteeb dein: 'aaj kya tareekh hai?'",
+      "ar": "رتّب الكلمات: «ما تاريخ اليوم؟»"
+     },
+     "why": {
+      "en": "Time word first, then 几号: 今天几号？",
+      "ur-Latn": "Pehle waqt ka lafz, phir 几号: 今天几号？",
+      "ar": "كلمة الزمن أوّلًا ثم 几号: 今天几号؟"
+     },
+     "type": "ORDER",
+     "pieces": [
+      {
+       "text": "几",
+       "reading": "jǐ"
+      },
+      {
+       "text": "今天",
+       "reading": "jīntiān"
+      },
+      {
+       "text": "号",
+       "reading": "hào"
+      }
+     ],
+     "order": [
+      1,
+      0,
+      2
+     ]
+    }
+   ],
+   "speaking": [
+    {
+     "text": "我二十二岁。",
+     "reading": "Wǒ èrshí'èr suì.",
+     "gloss": {
+      "en": "I'm twenty-two.",
+      "ur-Latn": "Main baees saal ka hoon.",
+      "ar": "عمري اثنان وعشرون عامًا."
+     },
+     "audio": "86537671a73263cc"
+    },
+    {
+     "text": "今天十二月二十三号，星期三。",
+     "reading": "Jīntiān shí'èr yuè èrshísān hào, xīngqīsān.",
+     "gloss": {
+      "en": "Today is Wednesday, 23 December.",
+      "ur-Latn": "Aaj Budh, 23 December hai.",
+      "ar": "اليوم الأربعاء، الثالث والعشرون من ديسمبر."
+     },
+     "audio": "87c38f582ec484c9"
+    },
+    {
+     "text": "现在三点半。",
+     "reading": "Xiànzài sān diǎn bàn.",
+     "gloss": {
+      "en": "It's half past three.",
+      "ur-Latn": "Abhi saarhe teen baje hain.",
+      "ar": "الساعة الآن الثالثة والنصف."
+     },
+     "audio": "1d40bef4de68691c"
+    },
+    {
+     "text": "我们有一百个学生。",
+     "reading": "Wǒmen yǒu yìbǎi ge xuéshēng.",
+     "gloss": {
+      "en": "We have a hundred students.",
+      "ur-Latn": "Hamare yahan sau talib-e-ilm hain.",
+      "ar": "لدينا مئة طالب."
+     },
+     "audio": "bee93ace13a5cbbb"
+    }
+   ],
+   "talk": {
+    "scene": {
+     "en": "At the school office. Teacher Wang fills in a short form with you: your age, today's date, the day of the week and the time.",
+     "ur-Latn": "School ke daftar mein. Ustad Wang aap ke saath aik chhota form bharte hain: aap ki umar, aaj ki tareekh, hafte ka din aur waqt.",
+     "ar": "في مكتب المدرسة. يملأ المعلّم وانغ معك استمارة قصيرة: عمرك، وتاريخ اليوم، ويوم الأسبوع، والوقت."
+    },
+    "role": "Teacher Wang at the school office, filling in a simple form with the learner. Asks age, date, weekday and time, and uses only the words and grammar of Units 1-3.",
+    "opening": {
+     "text": "你好！你多大？",
+     "reading": "Nǐ hǎo! Nǐ duō dà?",
+     "gloss": {
+      "en": "Hello! How old are you?",
+      "ur-Latn": "Salaam! Aap ki umar kya hai?",
+      "ar": "مرحبًا! كم عمرك؟"
+     },
+     "audio": "5307ba83e4a8a799"
+    },
+    "aims": [
+     "Say your age with number + 岁 (no 是)",
+     "Say today's date from big to small (month, then day)",
+     "Say the day of the week with 星期",
+     "Tell the time with 点, 分 and 半"
+    ]
+   },
+   "provenance": {
+    "author": "Claude (coordinator agent)",
+    "verifiedBy": "Claude (independent review agent, draft 2) + Claude (second reader agent, additions), 23 Dec 2026",
+    "verifiedOn": "2026-12-23"
+   }
+  }
+ ],
+ "declared": [
+  "〇",
+  "小明",
+  "巴基斯坦",
+  "王",
+  "王明",
+  "玛丽",
+  "英国",
+  "阿里"
+ ],
+ "audio": {
+  "100100942969210e": {
+   "file": "100100942969210e.mp3",
+   "text": "你",
+   "seconds": 0.41,
+   "earCheck": "PASS"
+  },
+  "4b8402e9b16a8b2b": {
+   "file": "4b8402e9b16a8b2b.mp3",
+   "text": "您",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "572a4f545ba9e67d": {
+   "file": "572a4f545ba9e67d.mp3",
+   "text": "好",
+   "seconds": 0.42,
+   "earCheck": "PASS"
+  },
+  "4a0512da75dd82ae": {
+   "file": "4a0512da75dd82ae.mp3",
+   "text": "你好",
+   "seconds": 0.45,
+   "earCheck": "PASS"
+  },
+  "845ad8bce7ee408b": {
+   "file": "845ad8bce7ee408b.mp3",
+   "text": "我",
+   "seconds": 0.39,
+   "earCheck": "PASS"
+  },
+  "fb5bc1e2af88bd7b": {
+   "file": "fb5bc1e2af88bd7b.mp3",
+   "text": "他",
+   "seconds": 0.4,
+   "earCheck": "PASS"
+  },
+  "6b918baa9b4fc9c8": {
+   "file": "6b918baa9b4fc9c8.mp3",
+   "text": "她",
+   "seconds": 0.4,
+   "earCheck": "PASS"
+  },
+  "2a0ecdd3a5f3e350": {
+   "file": "2a0ecdd3a5f3e350.mp3",
+   "text": "我们",
+   "seconds": 0.39,
+   "earCheck": "PASS"
+  },
+  "3129245e442b4db8": {
+   "file": "3129245e442b4db8.mp3",
+   "text": "你们",
+   "seconds": 0.43,
+   "earCheck": "PASS"
+  },
+  "1da664571aa98fc9": {
+   "file": "1da664571aa98fc9.mp3",
+   "text": "是",
+   "seconds": 0.52,
+   "earCheck": "PASS"
+  },
+  "bb8a703b55e827b8": {
+   "file": "bb8a703b55e827b8.mp3",
+   "text": "不",
+   "seconds": 0.39,
+   "earCheck": "PASS"
+  },
+  "4b7acbd9b4d5ee57": {
+   "file": "4b7acbd9b4d5ee57.mp3",
+   "text": "吗",
+   "seconds": 0.42,
+   "earCheck": "PASS"
+  },
+  "61a8463117e7bdd0": {
+   "file": "61a8463117e7bdd0.mp3",
+   "text": "很",
+   "seconds": 0.47,
+   "earCheck": "PASS"
+  },
+  "ab598bbdee7e51c0": {
+   "file": "ab598bbdee7e51c0.mp3",
+   "text": "都",
+   "seconds": 0.4,
+   "earCheck": "PASS"
+  },
+  "0706bd43cf009e4a": {
+   "file": "0706bd43cf009e4a.mp3",
+   "text": "谢谢",
+   "seconds": 0.5,
+   "earCheck": "PASS"
+  },
+  "7734dd401bee486a": {
+   "file": "7734dd401bee486a.mp3",
+   "text": "不客气",
+   "seconds": 0.64,
+   "earCheck": "PASS"
+  },
+  "d70821d77400c6fc": {
+   "file": "d70821d77400c6fc.mp3",
+   "text": "对不起",
+   "seconds": 0.59,
+   "earCheck": "PASS"
+  },
+  "d25fc8aeecb9eb3d": {
+   "file": "d25fc8aeecb9eb3d.mp3",
+   "text": "没关系",
+   "seconds": 0.69,
+   "earCheck": "PASS"
+  },
+  "eb93ae674b531796": {
+   "file": "eb93ae674b531796.mp3",
+   "text": "再见",
+   "seconds": 0.47,
+   "earCheck": "PASS"
+  },
+  "a9425c0b6f081537": {
+   "file": "a9425c0b6f081537.mp3",
+   "text": "老师",
+   "seconds": 0.52,
+   "earCheck": "PASS"
+  },
+  "d30ddd46ed4abb0c": {
+   "file": "d30ddd46ed4abb0c.mp3",
+   "text": "学生",
+   "seconds": 0.53,
+   "earCheck": "PASS"
+  },
+  "e81fce17995069c9": {
+   "file": "e81fce17995069c9.mp3",
+   "text": "我是学生。",
+   "seconds": 0.81,
+   "earCheck": "PASS"
+  },
+  "c41c8ed7ca0cbf29": {
+   "file": "c41c8ed7ca0cbf29.mp3",
+   "text": "她是老师。",
+   "seconds": 0.8,
+   "earCheck": "PASS"
+  },
+  "d4635dd5f51df251": {
+   "file": "d4635dd5f51df251.mp3",
+   "text": "你是老师吗？",
+   "seconds": 0.89,
+   "earCheck": "PASS"
+  },
+  "2c7c9633c24955cf": {
+   "file": "2c7c9633c24955cf.mp3",
+   "text": "不是，我是学生。",
+   "seconds": 1.45,
+   "earCheck": "PASS"
+  },
+  "93e86e6e7c48e013": {
+   "file": "93e86e6e7c48e013.mp3",
+   "text": "我不是老师。",
+   "seconds": 0.97,
+   "earCheck": "PASS"
+  },
+  "657af3df16217a0a": {
+   "file": "657af3df16217a0a.mp3",
+   "text": "我很好。",
+   "seconds": 0.63,
+   "earCheck": "PASS"
+  },
+  "970798ec6256a362": {
+   "file": "970798ec6256a362.mp3",
+   "text": "王老师很好。",
+   "seconds": 1.02,
+   "earCheck": "PASS"
+  },
+  "11011aaf9168ed3a": {
+   "file": "11011aaf9168ed3a.mp3",
+   "text": "我们都是学生。",
+   "seconds": 1.05,
+   "earCheck": "PASS"
+  },
+  "1b83b371989b3f7c": {
+   "file": "1b83b371989b3f7c.mp3",
+   "text": "你们都是学生吗？",
+   "seconds": 1.19,
+   "earCheck": "PASS"
+  },
+  "94c810c952858794": {
+   "file": "94c810c952858794.mp3",
+   "text": "你们好！我是王老师。",
+   "seconds": 1.88,
+   "earCheck": "PASS"
+  },
+  "a2b356dd7514100d": {
+   "file": "a2b356dd7514100d.mp3",
+   "text": "老师好！",
+   "seconds": 0.58,
+   "earCheck": "PASS"
+  },
+  "c40c4cbafdcfce66": {
+   "file": "c40c4cbafdcfce66.mp3",
+   "text": "你是学生吗？",
+   "seconds": 0.73,
+   "earCheck": "PASS"
+  },
+  "2ebf60fb0248f2e3": {
+   "file": "2ebf60fb0248f2e3.mp3",
+   "text": "是，我是学生。",
+   "seconds": 1.34,
+   "earCheck": "PASS"
+  },
+  "fa91b36fababad15": {
+   "file": "fa91b36fababad15.mp3",
+   "text": "老师，她是学生吗？",
+   "seconds": 1.64,
+   "earCheck": "PASS"
+  },
+  "569a38368ce00793": {
+   "file": "569a38368ce00793.mp3",
+   "text": "不是，她是老师。",
+   "seconds": 1.14,
+   "earCheck": "PASS"
+  },
+  "9c4a24fa3a2140a5": {
+   "file": "9c4a24fa3a2140a5.mp3",
+   "text": "对不起！",
+   "seconds": 0.52,
+   "earCheck": "PASS"
+  },
+  "25ac70788b3f0259": {
+   "file": "25ac70788b3f0259.mp3",
+   "text": "没关系。",
+   "seconds": 0.69,
+   "earCheck": "PASS"
+  },
+  "9e9e21f13b3b9c72": {
+   "file": "9e9e21f13b3b9c72.mp3",
+   "text": "您好！您是老师吗？",
+   "seconds": 2.01,
+   "earCheck": "PASS"
+  },
+  "a559beeed962dd44": {
+   "file": "a559beeed962dd44.mp3",
+   "text": "我们都是学生！",
+   "seconds": 0.82,
+   "earCheck": "PASS"
+  },
+  "4a7e92a3402ddbb3": {
+   "file": "4a7e92a3402ddbb3.mp3",
+   "text": "很好！再见！",
+   "seconds": 1.57,
+   "earCheck": "PASS"
+  },
+  "0b849d9ff8b77201": {
+   "file": "0b849d9ff8b77201.mp3",
+   "text": "再见！",
+   "seconds": 0.4,
+   "earCheck": "PASS"
+  },
+  "d9ce82ceeb64f894": {
+   "file": "d9ce82ceeb64f894.mp3",
+   "text": "你是学生吗？",
+   "seconds": 0.92,
+   "earCheck": "PASS"
+  },
+  "e350810cee445c67": {
+   "file": "e350810cee445c67.mp3",
+   "text": "不是，我是老师。",
+   "seconds": 1.01,
+   "earCheck": "PASS"
+  },
+  "d307838a3909c110": {
+   "file": "d307838a3909c110.mp3",
+   "text": "你们好！",
+   "seconds": 0.41,
+   "earCheck": "PASS"
+  },
+  "2436d37bee65de1b": {
+   "file": "2436d37bee65de1b.mp3",
+   "text": "老师好！",
+   "seconds": 0.65,
+   "earCheck": "PASS"
+  },
+  "3bdf687f4f6f699d": {
+   "file": "3bdf687f4f6f699d.mp3",
+   "text": "我是学生，我不是老师。",
+   "seconds": 1.91,
+   "earCheck": "PASS"
+  },
+  "f97e3700e44f5835": {
+   "file": "f97e3700e44f5835.mp3",
+   "text": "你好吗？我很好。",
+   "seconds": 1.85,
+   "earCheck": "PASS"
+  },
+  "4c2b6cd6c1f20c8e": {
+   "file": "4c2b6cd6c1f20c8e.mp3",
+   "text": "谢谢！再见！",
+   "seconds": 1.61,
+   "earCheck": "PASS"
+  },
+  "f9ed8948798557f7": {
+   "file": "f9ed8948798557f7.mp3",
+   "text": "你好！我是王老师。你是学生吗？",
+   "seconds": 3.62,
+   "earCheck": "PASS"
+  },
+  "0cbcf3daca3e9e43": {
+   "file": "0cbcf3daca3e9e43.mp3",
+   "text": "叫",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "29965ceb529832ab": {
+   "file": "29965ceb529832ab.mp3",
+   "text": "什么",
+   "seconds": 0.43,
+   "earCheck": "PASS"
+  },
+  "4023ef060d8a0fc3": {
+   "file": "4023ef060d8a0fc3.mp3",
+   "text": "名字",
+   "seconds": 0.48,
+   "earCheck": "PASS"
+  },
+  "e2741bd6e4cc2849": {
+   "file": "e2741bd6e4cc2849.mp3",
+   "text": "认识",
+   "seconds": 0.51,
+   "earCheck": "PASS"
+  },
+  "5b5ed879e2c978be": {
+   "file": "5b5ed879e2c978be.mp3",
+   "text": "高兴",
+   "seconds": 0.5,
+   "earCheck": "PASS"
+  },
+  "52c3e34cde57a627": {
+   "file": "52c3e34cde57a627.mp3",
+   "text": "也",
+   "seconds": 0.52,
+   "earCheck": "PASS"
+  },
+  "d28be998a77a76af": {
+   "file": "d28be998a77a76af.mp3",
+   "text": "呢",
+   "seconds": 0.42,
+   "earCheck": "PASS"
+  },
+  "b4e17c491fa9c62b": {
+   "file": "b4e17c491fa9c62b.mp3",
+   "text": "哪",
+   "seconds": 0.6,
+   "earCheck": "PASS"
+  },
+  "2d294254dc5bf272": {
+   "file": "2d294254dc5bf272.mp3",
+   "text": "国",
+   "seconds": 0.46,
+   "earCheck": "PASS"
+  },
+  "12b8099b5d943e3e": {
+   "file": "12b8099b5d943e3e.mp3",
+   "text": "人",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "6a5262eb7720195e": {
+   "file": "6a5262eb7720195e.mp3",
+   "text": "中国",
+   "seconds": 0.5,
+   "earCheck": "PASS"
+  },
+  "f755a5e0303f178e": {
+   "file": "f755a5e0303f178e.mp3",
+   "text": "的",
+   "seconds": 0.33,
+   "earCheck": "PASS"
+  },
+  "5bcaa66db12d2e04": {
+   "file": "5bcaa66db12d2e04.mp3",
+   "text": "朋友",
+   "seconds": 0.46,
+   "earCheck": "PASS"
+  },
+  "9d24362f8103047e": {
+   "file": "9d24362f8103047e.mp3",
+   "text": "同学",
+   "seconds": 0.54,
+   "earCheck": "PASS"
+  },
+  "01d45e9dd8842165": {
+   "file": "01d45e9dd8842165.mp3",
+   "text": "谁",
+   "seconds": 0.52,
+   "earCheck": "PASS"
+  },
+  "b6ae5ea56e183c04": {
+   "file": "b6ae5ea56e183c04.mp3",
+   "text": "有",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "f9c449c3cf07fea4": {
+   "file": "f9c449c3cf07fea4.mp3",
+   "text": "家",
+   "seconds": 0.46,
+   "earCheck": "PASS"
+  },
+  "a1040419b35f6619": {
+   "file": "a1040419b35f6619.mp3",
+   "text": "和",
+   "seconds": 0.49,
+   "earCheck": "PASS"
+  },
+  "6586c4d2d8fd6a0a": {
+   "file": "6586c4d2d8fd6a0a.mp3",
+   "text": "爸爸",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "ca8ce041c4702df4": {
+   "file": "ca8ce041c4702df4.mp3",
+   "text": "妈妈",
+   "seconds": 0.45,
+   "earCheck": "PASS"
+  },
+  "db3e904ef68d0a97": {
+   "file": "db3e904ef68d0a97.mp3",
+   "text": "几",
+   "seconds": 0.48,
+   "earCheck": "PASS"
+  },
+  "bda96d036b198935": {
+   "file": "bda96d036b198935.mp3",
+   "text": "口",
+   "seconds": 0.45,
+   "earCheck": "PASS"
+  },
+  "6cedd735152eb858": {
+   "file": "6cedd735152eb858.mp3",
+   "text": "个",
+   "seconds": 0.45,
+   "earCheck": "PASS"
+  },
+  "25142735cf42e1ca": {
+   "file": "25142735cf42e1ca.mp3",
+   "text": "你叫什么名字？",
+   "seconds": 1.05,
+   "earCheck": "PASS"
+  },
+  "4cbad0543cea8ca5": {
+   "file": "4cbad0543cea8ca5.mp3",
+   "text": "他是谁？",
+   "seconds": 0.64,
+   "earCheck": "PASS"
+  },
+  "acda654c962ea21c": {
+   "file": "acda654c962ea21c.mp3",
+   "text": "我是中国人。",
+   "seconds": 1,
+   "earCheck": "PASS"
+  },
+  "03a083ad1e1f29b7": {
+   "file": "03a083ad1e1f29b7.mp3",
+   "text": "你是哪国人？",
+   "seconds": 0.99,
+   "earCheck": "PASS"
+  },
+  "ae08cd7d31f9162c": {
+   "file": "ae08cd7d31f9162c.mp3",
+   "text": "我也很高兴。",
+   "seconds": 0.89,
+   "earCheck": "PASS"
+  },
+  "a125603f3d9854f4": {
+   "file": "a125603f3d9854f4.mp3",
+   "text": "你呢？",
+   "seconds": 0.43,
+   "earCheck": "PASS"
+  },
+  "8d4edf65bf58960a": {
+   "file": "8d4edf65bf58960a.mp3",
+   "text": "她是我的同学。",
+   "seconds": 1.14,
+   "earCheck": "PASS"
+  },
+  "0972e56f3640a073": {
+   "file": "0972e56f3640a073.mp3",
+   "text": "他是我爸爸。",
+   "seconds": 0.9,
+   "earCheck": "PASS"
+  },
+  "959fc8fa02b65ca6": {
+   "file": "959fc8fa02b65ca6.mp3",
+   "text": "我家有三口人。",
+   "seconds": 1.15,
+   "earCheck": "PASS"
+  },
+  "126585438603eb0a": {
+   "file": "126585438603eb0a.mp3",
+   "text": "我有一个中国朋友。",
+   "seconds": 1.3,
+   "earCheck": "PASS"
+  },
+  "bfeae043a233940f": {
+   "file": "bfeae043a233940f.mp3",
+   "text": "你好！我叫阿里。你叫什么名字？",
+   "seconds": 3.33,
+   "earCheck": "PASS"
+  },
+  "cbbdd88e2ee5720a": {
+   "file": "cbbdd88e2ee5720a.mp3",
+   "text": "你好！我叫玛丽。",
+   "seconds": 1.87,
+   "earCheck": "PASS"
+  },
+  "170d2c5591b87ebf": {
+   "file": "170d2c5591b87ebf.mp3",
+   "text": "认识你很高兴。",
+   "seconds": 0.84,
+   "earCheck": "PASS"
+  },
+  "7b959d080dc0f169": {
+   "file": "7b959d080dc0f169.mp3",
+   "text": "我也很高兴。你是哪国人？",
+   "seconds": 2.51,
+   "earCheck": "PASS"
+  },
+  "55f0bffe2fe93c13": {
+   "file": "55f0bffe2fe93c13.mp3",
+   "text": "我是巴基斯坦人。你呢？",
+   "seconds": 2.45,
+   "earCheck": "PASS"
+  },
+  "4d1380b02db575b6": {
+   "file": "4d1380b02db575b6.mp3",
+   "text": "我是英国人。",
+   "seconds": 0.93,
+   "earCheck": "PASS"
+  },
+  "b58116583b477138": {
+   "file": "b58116583b477138.mp3",
+   "text": "他是我爸爸。她是我妈妈。",
+   "seconds": 2.22,
+   "earCheck": "PASS"
+  },
+  "bd3fbebf454397d3": {
+   "file": "bd3fbebf454397d3.mp3",
+   "text": "你家有几口人？",
+   "seconds": 1.16,
+   "earCheck": "PASS"
+  },
+  "7dfd72484b73971a": {
+   "file": "7dfd72484b73971a.mp3",
+   "text": "我家有三口人：爸爸、妈妈和我。",
+   "seconds": 2.95,
+   "earCheck": "PASS"
+  },
+  "f826c48a484c1d8d": {
+   "file": "f826c48a484c1d8d.mp3",
+   "text": "你爸爸是老师吗？",
+   "seconds": 1.22,
+   "earCheck": "PASS"
+  },
+  "1fc1e56a585bf9da": {
+   "file": "1fc1e56a585bf9da.mp3",
+   "text": "是。我妈妈也是老师。",
+   "seconds": 2.07,
+   "earCheck": "PASS"
+  },
+  "ced5eed45f532af5": {
+   "file": "ced5eed45f532af5.mp3",
+   "text": "她是你的朋友吗？",
+   "seconds": 1.15,
+   "earCheck": "PASS"
+  },
+  "26d4fee5eb666ac0": {
+   "file": "26d4fee5eb666ac0.mp3",
+   "text": "不是，她是我的同学。",
+   "seconds": 1.5,
+   "earCheck": "PASS"
+  },
+  "6c56b5824c2b3fc2": {
+   "file": "6c56b5824c2b3fc2.mp3",
+   "text": "我家有五口人。",
+   "seconds": 0.98,
+   "earCheck": "PASS"
+  },
+  "e8ca6beeb4346e88": {
+   "file": "e8ca6beeb4346e88.mp3",
+   "text": "认识你很高兴。",
+   "seconds": 1.15,
+   "earCheck": "PASS"
+  },
+  "8089ca3c9f190d0a": {
+   "file": "8089ca3c9f190d0a.mp3",
+   "text": "我是巴基斯坦人，你呢？",
+   "seconds": 1.93,
+   "earCheck": "PASS"
+  },
+  "b6376d20a694b415": {
+   "file": "b6376d20a694b415.mp3",
+   "text": "我家有三口人：爸爸、妈妈和我。",
+   "seconds": 2.85,
+   "earCheck": "PASS"
+  },
+  "7fbb0187adfcc318": {
+   "file": "7fbb0187adfcc318.mp3",
+   "text": "你好！我叫玛丽。你叫什么名字？",
+   "seconds": 3.57,
+   "earCheck": "PASS"
+  },
+  "e18abbb17f5a16a6": {
+   "file": "e18abbb17f5a16a6.mp3",
+   "text": "零",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "6e1a0af6f55bd34a": {
+   "file": "6e1a0af6f55bd34a.mp3",
+   "text": "一",
+   "seconds": 0.4,
+   "earCheck": "PASS"
+  },
+  "9f27be13d59adeda": {
+   "file": "9f27be13d59adeda.mp3",
+   "text": "二",
+   "seconds": 0.27,
+   "earCheck": "PASS"
+  },
+  "095bb066a093328a": {
+   "file": "095bb066a093328a.mp3",
+   "text": "三",
+   "seconds": 0.53,
+   "earCheck": "PASS"
+  },
+  "c8d3033d6ac98c4f": {
+   "file": "c8d3033d6ac98c4f.mp3",
+   "text": "四",
+   "seconds": 0.54,
+   "earCheck": "PASS"
+  },
+  "eb791786235f6939": {
+   "file": "eb791786235f6939.mp3",
+   "text": "五",
+   "seconds": 0.34,
+   "earCheck": "PASS"
+  },
+  "d4dd1307dc79617b": {
+   "file": "d4dd1307dc79617b.mp3",
+   "text": "六",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "f7ee30f42534c0ca": {
+   "file": "f7ee30f42534c0ca.mp3",
+   "text": "七",
+   "seconds": 0.52,
+   "earCheck": "PASS"
+  },
+  "27fe3dfbc382ffc8": {
+   "file": "27fe3dfbc382ffc8.mp3",
+   "text": "八",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "39c1a5fe97628594": {
+   "file": "39c1a5fe97628594.mp3",
+   "text": "九",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "d02be0708a143322": {
+   "file": "d02be0708a143322.mp3",
+   "text": "十",
+   "seconds": 0.57,
+   "earCheck": "PASS"
+  },
+  "7aa26b7c58bb5dbf": {
+   "file": "7aa26b7c58bb5dbf.mp3",
+   "text": "百",
+   "seconds": 0.46,
+   "earCheck": "PASS"
+  },
+  "b7f0e3796cfac4ea": {
+   "file": "b7f0e3796cfac4ea.mp3",
+   "text": "千",
+   "seconds": 0.49,
+   "earCheck": "PASS"
+  },
+  "12a4be5abcc61b4f": {
+   "file": "12a4be5abcc61b4f.mp3",
+   "text": "两",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "635dab0b6b3e63fb": {
+   "file": "635dab0b6b3e63fb.mp3",
+   "text": "岁",
+   "seconds": 0.56,
+   "earCheck": "PASS"
+  },
+  "e0c6e9c02997dfe6": {
+   "file": "e0c6e9c02997dfe6.mp3",
+   "text": "多",
+   "seconds": 0.37,
+   "earCheck": "PASS"
+  },
+  "0b7e9c449698ce97": {
+   "file": "0b7e9c449698ce97.mp3",
+   "text": "大",
+   "seconds": 0.44,
+   "earCheck": "PASS"
+  },
+  "9aee5c4507306ff5": {
+   "file": "9aee5c4507306ff5.mp3",
+   "text": "年",
+   "seconds": 0.45,
+   "earCheck": "PASS"
+  },
+  "94d5ac382252d38e": {
+   "file": "94d5ac382252d38e.mp3",
+   "text": "月",
+   "seconds": 0.29,
+   "earCheck": "PASS"
+  },
+  "c0f4a4bdabbc5dcb": {
+   "file": "c0f4a4bdabbc5dcb.mp3",
+   "text": "号",
+   "seconds": 0.41,
+   "earCheck": "PASS"
+  },
+  "25981f04b505a24a": {
+   "file": "25981f04b505a24a.mp3",
+   "text": "星期",
+   "seconds": 0.55,
+   "earCheck": "PASS"
+  },
+  "8cdf4b6f88716db4": {
+   "file": "8cdf4b6f88716db4.mp3",
+   "text": "今天",
+   "seconds": 0.52,
+   "earCheck": "PASS"
+  },
+  "98cfd3b2848c9dbd": {
+   "file": "98cfd3b2848c9dbd.mp3",
+   "text": "明天",
+   "seconds": 0.53,
+   "earCheck": "PASS"
+  },
+  "f6599a5d202380a0": {
+   "file": "f6599a5d202380a0.mp3",
+   "text": "昨天",
+   "seconds": 0.51,
+   "earCheck": "PASS"
+  },
+  "c4d8d970765a52c3": {
+   "file": "c4d8d970765a52c3.mp3",
+   "text": "现在",
+   "seconds": 0.51,
+   "earCheck": "PASS"
+  },
+  "f719beee709af2a4": {
+   "file": "f719beee709af2a4.mp3",
+   "text": "点",
+   "seconds": 0.45,
+   "earCheck": "PASS"
+  },
+  "da7f0ddf87d19606": {
+   "file": "da7f0ddf87d19606.mp3",
+   "text": "分",
+   "seconds": 0.45,
+   "earCheck": "PASS"
+  },
+  "9595b18ff259153a": {
+   "file": "9595b18ff259153a.mp3",
+   "text": "半",
+   "seconds": 0.43,
+   "earCheck": "PASS"
+  },
+  "b245f057064784cc": {
+   "file": "b245f057064784cc.mp3",
+   "text": "二十二",
+   "seconds": 0.56,
+   "earCheck": "PASS"
+  },
+  "3b250cb633940fd0": {
+   "file": "3b250cb633940fd0.mp3",
+   "text": "九十九",
+   "seconds": 0.67,
+   "earCheck": "PASS"
+  },
+  "959a6507c37a0d56": {
+   "file": "959a6507c37a0d56.mp3",
+   "text": "一百零五",
+   "seconds": 0.81,
+   "earCheck": "PASS"
+  },
+  "bee93ace13a5cbbb": {
+   "file": "bee93ace13a5cbbb.mp3",
+   "text": "我们有一百个学生。",
+   "seconds": 1.31,
+   "earCheck": "PASS"
+  },
+  "424d1f7ea0006e1e": {
+   "file": "424d1f7ea0006e1e.mp3",
+   "text": "两千",
+   "seconds": 0.51,
+   "earCheck": "PASS"
+  },
+  "2b13ad9ccf009027": {
+   "file": "2b13ad9ccf009027.mp3",
+   "text": "我有两个朋友。",
+   "seconds": 1.02,
+   "earCheck": "PASS"
+  },
+  "273258e14dbb1bf4": {
+   "file": "273258e14dbb1bf4.mp3",
+   "text": "今天二号。",
+   "seconds": 0.82,
+   "earCheck": "PASS"
+  },
+  "332006243060e126": {
+   "file": "332006243060e126.mp3",
+   "text": "你多大？",
+   "seconds": 0.66,
+   "earCheck": "PASS"
+  },
+  "86537671a73263cc": {
+   "file": "86537671a73263cc.mp3",
+   "text": "我二十二岁。",
+   "seconds": 0.89,
+   "earCheck": "PASS"
+  },
+  "40e3c36a5fa18f6d": {
+   "file": "40e3c36a5fa18f6d.mp3",
+   "text": "今天星期三。",
+   "seconds": 1.03,
+   "earCheck": "PASS"
+  },
+  "64adec192bbc1a0b": {
+   "file": "64adec192bbc1a0b.mp3",
+   "text": "二〇二六年十二月二十三号",
+   "seconds": 2.21,
+   "earCheck": "PASS"
+  },
+  "23ca96a008cafdd3": {
+   "file": "23ca96a008cafdd3.mp3",
+   "text": "现在三点十分。",
+   "seconds": 1.31,
+   "earCheck": "PASS"
+  },
+  "47edcb3141d51434": {
+   "file": "47edcb3141d51434.mp3",
+   "text": "现在几点？",
+   "seconds": 0.87,
+   "earCheck": "PASS"
+  },
+  "cbfb92bafce09dff": {
+   "file": "cbfb92bafce09dff.mp3",
+   "text": "阿里，你多大？",
+   "seconds": 1.26,
+   "earCheck": "PASS"
+  },
+  "845825a635e8a23b": {
+   "file": "845825a635e8a23b.mp3",
+   "text": "我二十二岁。你呢？",
+   "seconds": 1.89,
+   "earCheck": "PASS"
+  },
+  "d0ca68047fb0ba0a": {
+   "file": "d0ca68047fb0ba0a.mp3",
+   "text": "我也二十二岁！",
+   "seconds": 0.99,
+   "earCheck": "PASS"
+  },
+  "a31c4e4e49336a23": {
+   "file": "a31c4e4e49336a23.mp3",
+   "text": "小明，你几岁？",
+   "seconds": 1.07,
+   "earCheck": "PASS"
+  },
+  "8c52fff1dc396757": {
+   "file": "8c52fff1dc396757.mp3",
+   "text": "我八岁。",
+   "seconds": 0.56,
+   "earCheck": "PASS"
+  },
+  "7f78c037559072a4": {
+   "file": "7f78c037559072a4.mp3",
+   "text": "今天几号？",
+   "seconds": 0.64,
+   "earCheck": "PASS"
+  },
+  "6b94c489a3b3830f": {
+   "file": "6b94c489a3b3830f.mp3",
+   "text": "今天十二月二十三号。",
+   "seconds": 1.66,
+   "earCheck": "PASS"
+  },
+  "d61eaefbcdc76ad1": {
+   "file": "d61eaefbcdc76ad1.mp3",
+   "text": "今天星期几？",
+   "seconds": 0.98,
+   "earCheck": "PASS"
+  },
+  "2ef026bca205b0d5": {
+   "file": "2ef026bca205b0d5.mp3",
+   "text": "今天星期三，明天星期四。",
+   "seconds": 2.22,
+   "earCheck": "PASS"
+  },
+  "b7fcfc3ccda426c5": {
+   "file": "b7fcfc3ccda426c5.mp3",
+   "text": "现在几点？",
+   "seconds": 0.63,
+   "earCheck": "PASS"
+  },
+  "1d40bef4de68691c": {
+   "file": "1d40bef4de68691c.mp3",
+   "text": "现在三点半。",
+   "seconds": 1.09,
+   "earCheck": "PASS"
+  },
+  "d04dd0fe8561cd76": {
+   "file": "d04dd0fe8561cd76.mp3",
+   "text": "今天五月一号。",
+   "seconds": 1.14,
+   "earCheck": "PASS"
+  },
+  "92075cec3bc49c52": {
+   "file": "92075cec3bc49c52.mp3",
+   "text": "现在九点半。",
+   "seconds": 1.05,
+   "earCheck": "PASS"
+  },
+  "87c38f582ec484c9": {
+   "file": "87c38f582ec484c9.mp3",
+   "text": "今天十二月二十三号，星期三。",
+   "seconds": 2.45,
+   "earCheck": "PASS"
+  },
+  "5307ba83e4a8a799": {
+   "file": "5307ba83e4a8a799.mp3",
+   "text": "你好！你多大？",
+   "seconds": 1.71,
+   "earCheck": "PASS"
+  }
+ }
 }

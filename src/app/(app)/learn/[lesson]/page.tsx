@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
 import { hasPracticeAccess } from "@/lib/billing/free-access";
 import { hasPaidAccess } from "@/lib/billing/plans";
 import { teacherReady, turnsLeft } from "@/lib/teach/ai";
 import { LESSONS, TARGET_STYLE, clientExercise, clientLesson, labelOf, lessonById } from "@/lib/teach/product";
+import { requireTeachUser } from "@/lib/teach/guest";
 import { lessonStates, profileOf, wordStates } from "@/lib/teach/store";
 import { isOpen, warmUp } from "@/teach/engine/path";
 import { LessonView } from "@/teach/ui/LessonView";
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Lesson", robots: { index: false } };
 export default async function LessonPage({ params }: { params: Promise<{ lesson: string }> }) {
   const lesson = lessonById((await params).lesson);
   if (!lesson) notFound();
-  const user = await requireUser();
+  const user = await requireTeachUser();
   if (!hasPracticeAccess(user)) redirect("/learn");
   const [p, done, words] = await Promise.all([profileOf(user.id), lessonStates(user.id), wordStates(user.id)]);
   if (!isOpen(LESSONS.lessons, p.start ?? "A1", done, lesson)) redirect("/learn");

@@ -11,6 +11,8 @@ export type Explain = Record<UiLang, string>;
 
 export const CEFR = ["A1", "A2", "B1", "B2", "C1"] as const;
 export type Cefr = (typeof CEFR)[number];
+/** The course begins here. */
+export const FIRST: Cefr = CEFR[0];
 
 /** A piece of the language being taught. `reading` = pinyin, kana, romaji … where the language needs one. */
 export interface Target {
@@ -48,6 +50,8 @@ export interface Lesson {
   id: string;
   level: Cefr;
   order: number;
+  /** A review lesson only practises what earlier lessons taught: it may have no new words and no new grammar. */
+  kind?: "review";
   title: Explain;
   /** The can-do aim of the lesson. */
   goal: Explain;
@@ -62,17 +66,31 @@ export interface Lesson {
   talk: { scene: Explain; role: string; opening: Target; aims: string[] };
   provenance: Provenance;
 }
-export interface Provenance { author: string; verifiedBy: string; verifiedOn: string }
+/** `native_speaker_review` may be "pending": it is allowed, and no screen may then claim a person checked the lesson. */
+export interface Provenance { author: string; verifiedBy: string; verifiedOn: string; native_speaker_review?: string }
 
 /** One placement question. Marked on the server; the key never leaves it before the test is over. */
 export interface PlacementItem {
   id: string;
-  level: Cefr;
+  /** One of the policy's levels. These are the EXAM's own levels; the engine never turns them into a lesson level by itself. */
+  level: string;
   prompt: Explain;
   show?: Target;
   options: Option[];
   correct: number;
   provenance: Provenance;
+}
+
+/** The rules and the messages of the placement test, both from the pack. */
+export interface PlacementPolicy {
+  /** In test order. The test stops at the first level not passed. */
+  levels: string[];
+  perLevel: number;
+  passRight: number;
+  /** What the learner is told: results[n] = n levels passed, so there is one more message than there are levels. */
+  results: Explain[];
+  /** The button that offers the first lessons to a learner who was placed above them. */
+  offerReview: Explain;
 }
 
 export interface TeachBundle {
@@ -81,8 +99,11 @@ export interface TeachBundle {
   importedAt: string | null;
   /** The product's exam level beside each CEFR level (shown beside A1, A2 …), only where the pack gives it WITH its source. */
   examLevels: Partial<Record<Cefr, { name: string; source: string }>>;
+  placementPolicy: PlacementPolicy | null;
   placement: PlacementItem[];
   lessons: Lesson[];
+  /** Words the pack declares beside its level's official list (names, grammar forms). */
+  declared?: string[];
   audio: Record<string, { file: string; text: string; seconds: number; earCheck: "PASS" }>;
 }
 
@@ -98,7 +119,12 @@ export interface TeachConfig {
   audioBase: string;
   voices: string[];
   /** Product rules for target text (script, reading marks). Empty = fine. */
-  checkTarget: (t: Target, level: Cefr, where: string) => string[];
+  checkTarget: (t: Target, level: string, where: string) => string[];
+  /** What a learner reads for a lesson level and for a placement level. The codes in the files (A1 …) are never shown. */
+  lessonLevelName: (level: Cefr) => string;
+  placementLevelName: (level: string) => string;
+  /** The first lesson level for a learner who passed this many placement levels; null = no such lessons yet. */
+  startAfter: (passed: number) => Cefr | null;
 }
 
 /** What the learner's record holds for the path. */

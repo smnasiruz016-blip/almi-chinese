@@ -1,15 +1,15 @@
 // The teacher's API: profile, placement, exercise, review, talk. Everything is decided on the server from the served bundle; the
 // browser sends only ids and answers. Only `talk` can cost money, and it runs inside the learner's daily cap (src/lib/teach/ai.ts).
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
 import { hasPracticeAccess, lockedCopy } from "@/lib/billing/free-access";
 import { hasPaidAccess } from "@/lib/billing/plans";
 import { talk, teacherReady } from "@/lib/teach/ai";
-import { LESSONS, clientPlacement, labelOf, lessonById } from "@/lib/teach/product";
+import { LESSONS, TEACH, clientPlacement, labelOf, lessonById } from "@/lib/teach/product";
+import { teachUser } from "@/lib/teach/guest";
 import { isCefr, isReviewWord, isUi, lessonStates, profileOf, recordExercise, recordResults, saveProfile, wordStates } from "@/lib/teach/store";
 import { markExercise } from "@/teach/engine/mark";
 import { isOpen, weakIds } from "@/teach/engine/path";
-import { placementStep, type PlacementAnswer } from "@/teach/engine/placement";
+import { placedCode, placementStep, type PlacementAnswer } from "@/teach/engine/placement";
 import { cleanTurns, talkResults } from "@/teach/engine/talk";
 import type { Lesson } from "@/teach/engine/types";
 
@@ -21,7 +21,7 @@ const yes = (data: object) => NextResponse.json({ ok: true, ...data });
 
 export async function POST(req: Request, { params }: { params: Promise<{ action: string }> }): Promise<NextResponse> {
   const { action } = await params;
-  const user = await getCurrentUser();
+  const user = await teachUser();
   if (!user) return no(401, "LOGIN");
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return no(400, "BODY"); }
@@ -36,13 +36,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
     }
 
     if (action === "placement") {
-      if (!LESSONS.placement.length) return no(404, "COMING");
+      const policy = LESSONS.placementPolicy;
+      if (!policy || !LESSONS.placement.length) return no(404, "COMING");
       const answers = (Array.isArray(b.answers) ? b.answers : []).slice(0, 100)
         .filter((a): a is PlacementAnswer => !!a && typeof a.id === "string" && (a.choice === null || Number.isInteger(a.choice)));
-      const s = placementStep(LESSONS.placement, answers);
-      if (!s.done) return yes({ done: false, level: s.level, items: s.items.map(clientPlacement) });
-      await saveProfile(user.id, { startLevel: s.start, placedBy: "TEST" });
-      return yes({ done: true, start: s.start, right: s.right, asked: s.asked, exam: LESSONS.examLevels[s.start]?.name ?? null });
+      const s = placementStep(LESSONS.placement, policy, answers);
+      if (!s.done) return yes({ done: false, level: TEACH.placementLevelName(s.level), items: s.items.map(clientPlacement) });
+      const start = TEACH.startAfter(s.passed);
+      await saveProfile(user.id, { startLevel: start ?? placedCode(s.passed), placedBy: "TEST" });
+      return yes({ done: true, message: policy.results[s.passed], offer: start ? null : policy.offerReview, right: s.right, asked: s.asked });
     }
 
     // everything below is practice: paid, or the free 48 hours

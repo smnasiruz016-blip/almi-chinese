@@ -4,32 +4,37 @@ import { prisma } from "@/lib/prisma";
 import { TEACH, LESSONS, wordById } from "./product";
 import { answered, dayNumber, newWord } from "@/teach/engine/review";
 import type { CapStore } from "@/teach/engine/cap";
+import { placedFrom } from "@/teach/engine/placement";
 import { CEFR, UI_LANGS, type Cefr, type Lesson, type LessonState, type UiLang, type WordState } from "@/teach/engine/types";
+import { guest, isGuest } from "./guest";
 
 const lang = TEACH.lang;
 export const isUi = (v: unknown): v is UiLang => (UI_LANGS as readonly unknown[]).includes(v);
 export const isCefr = (v: unknown): v is Cefr => (CEFR as readonly unknown[]).includes(v);
 export const today = () => dayNumber(Date.now());
 
-export async function profileOf(userId: string): Promise<{ ui: UiLang; start: Cefr | null }> {
-  const p = await prisma.teachProfile.findUnique({ where: { userId_lang: { userId, lang } } });
-  return { ui: isUi(p?.uiLang) ? p.uiLang : "en", start: isCefr(p?.startLevel) ? p.startLevel : null };
+export async function profileOf(userId: string): Promise<{ ui: UiLang; start: Cefr | null; placed: number | null }> {
+  const p = isGuest(userId) ? await guest.profile() : await prisma.teachProfile.findUnique({ where: { userId_lang: { userId, lang } } });
+  return { ui: isUi(p?.uiLang) ? p.uiLang : "en", start: isCefr(p?.startLevel) ? p.startLevel : null, placed: placedFrom(p?.startLevel, LESSONS.placementPolicy) };
 }
-export async function saveProfile(userId: string, data: { uiLang?: UiLang; startLevel?: Cefr; placedBy?: "TEST" | "CHOSEN" }) {
+export async function saveProfile(userId: string, data: { uiLang?: UiLang; /** a lesson level, or placedCode() */ startLevel?: string; placedBy?: "TEST" | "CHOSEN" }) {
+  if (isGuest(userId)) return guest.saveProfile(data);
   await prisma.teachProfile.upsert({ where: { userId_lang: { userId, lang } }, create: { userId, lang, ...data }, update: data });
 }
 
 export async function wordStates(userId: string): Promise<WordState[]> {
+  if (isGuest(userId)) return guest.words();
   const rows = await prisma.teachWord.findMany({ where: { userId, lang } });
   return rows.map((r) => ({ id: r.itemId, box: r.box, dueDay: r.dueDay, misses: r.misses }));
 }
 export async function lessonStates(userId: string): Promise<LessonState[]> {
-  const rows = await prisma.teachLesson.findMany({ where: { userId, lang } });
+  const rows = isGuest(userId) ? await guest.lessons() : await prisma.teachLesson.findMany({ where: { userId, lang } });
   return rows.map((r) => { const a = Object.values((r.answers ?? {}) as Record<string, boolean>); return { lessonId: r.lessonId, done: r.done, right: a.filter(Boolean).length, total: a.length }; });
 }
 
 /** Right and wrong answers move the words and grammar points they were about. */
 export async function recordResults(userId: string, results: { id: string; right: boolean }[]) {
+  if (isGuest(userId)) return guest.results(results.slice(0, 40), today());
   for (const { id, right } of results.slice(0, 40)) {
     const key = { userId_lang_itemId: { userId, lang, itemId: id } }, row = await prisma.teachWord.findUnique({ where: key });
     if (!row && right) continue; // nothing to improve yet; a finished lesson adds its words
@@ -41,6 +46,7 @@ export async function recordResults(userId: string, results: { id: string; right
 
 /** Saves one exercise result. The lesson is done when every exercise has an answer; its words then enter the review. */
 export async function recordExercise(userId: string, lesson: Lesson, exerciseId: string, right: boolean): Promise<{ done: boolean; right: number; total: number }> {
+  if (isGuest(userId)) return guest.exercise(lesson, exerciseId, right, today());
   const patch = JSON.stringify({ [exerciseId]: right }), pack = LESSONS.packVersion ?? "none";
   // merged inside the database, so two answers sent at the same moment are both kept
   const rows = await prisma.$queryRaw<{ answers: Record<string, boolean>; done: boolean }[]>`
