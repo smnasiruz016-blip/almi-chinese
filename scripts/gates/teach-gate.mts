@@ -154,6 +154,7 @@ async function check(w: World): Promise<string[]> {
     const claim = /\b(teachers?|native[- ]speakers?|humans?|experts?|linguists?|professionals?|professors?|tutors?)\b[^.]{0,40}\b(checked|verified|reviewed|approved|written|made|proofread)\b|\b(checked|verified|reviewed|approved|written|made|proofread)\b[^.]{0,20}\bby\b[^.]{0,25}\b(teachers?|native|humans?|experts?|linguists?|professionals?|professors?|tutors?)\b|(ustad|ahl-e-zaban|mahir\w*)\b[^.]{0,30}\b(check|verify|tasdeeq)|راجعه?ا? (معلم|مدرس|متحدث|خبير)|دققه?ا? (معلم|مدرس|متحدث|خبير)/iu;
     for (const [f, t] of Object.entries(w.files)) if (/\.tsx?$/.test(f) && /^src\/(app|components|teach|lib\/teach)\//.test(f)) { const m = claim.exec(t.replace(/^\s*(\/\/|\*|\/\*).*$/gm, "")); need("honesty", !m, `${f} claims a person checked the lessons: "${m?.[0]}"`); }
     const said = JSON.stringify([w.bundle.lessons, w.bundle.placement, w.bundle.placementPolicy], (k, v) => (k === "provenance" ? undefined : v)), m = claim.exec(said); need("honesty", !m, `the lessons claim a person checked them: "${m?.[0]}"`);
+    for (const [u, t] of Object.entries(w.strings!.STRINGS) as [string, Mod][]) need("honesty", (t.pro.match(/\d+/g) ?? []).join() === "15", `${u}: the note about paid accounts says ${t.pro.match(/\d+/g)}, the price is 15 dollars a month`);
     need("honesty", w.strings!.STRINGS.en.quality === "AI-written, AI-reviewed", "the quality line is not the agreed one");
   });
 
@@ -232,6 +233,7 @@ const PLANTS: [string, string, (w: World) => void][] = [
   ["a lesson with a word of a higher level", "words", (w) => { const b = withClips(good()); b.lessons[0].speaking[0].text = "我喝啤酒。"; w.bundle = b; w.clip = () => true; }],
   ["a lesson says a native speaker checked it", "honesty", (w) => { const b = withClips(good()); b.lessons[0].goal.en = "Reviewed by a native speaker."; w.bundle = b; w.clip = () => true; }],
   ["a page says teachers checked the lessons", "honesty", (w) => { w.files["src/app/page.tsx"] += '\nconst x = "Every lesson is checked by a Chinese teacher";'; }],
+  ["the Arabic screen shows the old price", "honesty", (w) => { const S = w.strings!.STRINGS; w.strings!.STRINGS = { ...S, ar: { ...S.ar, pro: S.ar.pro.replace("15", "12") } }; }],
   ["another quality line", "honesty", (w) => { const S = w.strings!.STRINGS; w.strings!.STRINGS = { ...S, en: { ...S.en, quality: "Verified lessons" } }; }],
   ["the guest exists in production", "guest", (w) => { w.guest!.guestsAllowed = () => true; }],
   ["the finished mark is counted as a right answer", "guest", (w) => { w.guest!.lessonRows = (l: Record<string, Record<string, 0 | 1>>) => Object.entries(l).map(([lessonId, answers]) => ({ lessonId, answers, done: "" in answers })) as never; }],
