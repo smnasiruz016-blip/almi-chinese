@@ -11,7 +11,7 @@ export type HomeProps = {
   ui: UiLang; start: Cefr | null; hasPlacement: boolean; home: string;
   /** The learner was placed above the lessons there are: the pack's message and its offer. */
   placed: { message: Explain; offer: Explain } | null;
-  next: { kind: "REVIEW"; count: number } | { kind: "AGAIN" | "LESSON"; id: string; title: Explain; focus: string[]; missed?: boolean } | { kind: "FINISHED" } | null;
+  next: { kind: "REVIEW"; count: number } | { kind: "AGAIN" | "LESSON"; id: string; title: Explain; focus: Explain[]; missed?: boolean } | { kind: "FINISHED" } | null;
   due: number;
   lessons: { id: string; level: Cefr; levelName: string; title: Explain; done: boolean; open: boolean; right: number; total: number }[];
   /** false = no verified lessons yet */
@@ -44,7 +44,7 @@ export function TeachHome(p: HomeProps) {
               {p.next.kind === "REVIEW" ? <><p className="mt-1 text-almi-text">{s.reviewDue}: <bdi>{p.next.count}</bdi></p><a href={`${home}/review`} className={`${BTN} mt-3`}>{s.reviewNow}</a></>
                 : p.next.kind === "FINISHED" ? <p className="mt-1 text-almi-text">{s.finished}</p>
                 : <><p className="mt-1 text-almi-text">{p.next.kind === "AGAIN" ? (p.next.missed ? s.missed : s.again) : s.nextLesson}</p><p className="text-lg font-semibold text-almi-ink">{say(p.next.title, ui)}</p>
-                    {p.next.focus.length ? <p className="text-sm text-almi-text">{p.next.kind === "AGAIN" ? "" : `${s.focus}: `}<bdi>{p.next.focus.join(" · ")}</bdi></p> : null}
+                    {p.next.focus.length ? <p className="text-sm text-almi-text">{p.next.kind === "AGAIN" ? "" : `${s.focus}: `}<bdi>{p.next.focus.map((x) => say(x, ui)).join(" · ")}</bdi></p> : null}
                     <a href={`${home}/${p.next.id}`} className={`${BTN} mt-3`}>{s.open}</a></>}
               {p.due > 0 && p.next.kind !== "REVIEW" ? <p className="mt-3"><a href={`${home}/review`} className="inline-flex min-h-[44px] items-center font-semibold text-almi-teal underline">{s.reviewDue}: {p.due}</a></p> : null}
             </section>

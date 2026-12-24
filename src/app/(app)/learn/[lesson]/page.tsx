@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { hasPracticeAccess } from "@/lib/billing/free-access";
 import { hasPaidAccess } from "@/lib/billing/plans";
 import { teacherReady, turnsLeft } from "@/lib/teach/ai";
-import { LESSONS, TARGET_STYLE, clientExercise, clientLesson, labelOf, lessonById } from "@/lib/teach/product";
+import { LESSONS, TARGET_STYLE, clientExercise, clientLesson, focusOf, lessonById } from "@/lib/teach/product";
 import { requireTeachUser } from "@/lib/teach/guest";
 import { lessonStates, profileOf, wordStates } from "@/lib/teach/store";
 import { isOpen, warmUp } from "@/teach/engine/path";
@@ -26,7 +26,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lesson:
   return (
     <LessonView
       lesson={clientLesson(lesson)} warmUp={warm.map((w) => ({ lessonId: w.lessonId, exercise: clientExercise(w.exercise) }))}
-      focus={weak.map(labelOf).filter((x): x is string => !!x)} ui={p.ui} tc={TARGET_STYLE} home="/learn"
+      focus={weak.map(focusOf).filter((x) => !!x)} ui={p.ui} tc={TARGET_STYLE} home="/learn"
       talk={{ state: state === "OPEN" && left === 0 ? "CAP" : state, left }}
     />
   );

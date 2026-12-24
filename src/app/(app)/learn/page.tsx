@@ -1,7 +1,7 @@
 // The Chinese teacher's home. With no verified pack in, it says lessons are coming; it never shows an invented one.
 import type { Metadata } from "next";
 import { hasPracticeAccess, lockedCopy } from "@/lib/billing/free-access";
-import { LESSONS, LESSONS_IN, TEACH, labelOf } from "@/lib/teach/product";
+import { LESSONS, LESSONS_IN, TEACH, focusOf } from "@/lib/teach/product";
 import { requireTeachUser } from "@/lib/teach/guest";
 import { lessonStates, profileOf, today, wordStates } from "@/lib/teach/store";
 import { byPath, dueWords, isOpen, nextStep } from "@/teach/engine/path";
@@ -13,7 +13,7 @@ export default async function LearnPage() {
   const user = await requireTeachUser();
   const [p, done, words] = await Promise.all([profileOf(user.id), lessonStates(user.id), wordStates(user.id)]);
   const all = LESSONS.lessons, start = p.start ?? "A1", n = nextStep(all, start, done, words, today());
-  const labels = (ids: string[]) => ids.map(labelOf).filter((x): x is string => !!x);
+  const labels = (ids: string[]) => ids.map(focusOf).filter((x) => !!x);
   const next: HomeProps["next"] = n.kind === "REVIEW" ? { kind: "REVIEW", count: n.words.length } : n.kind === "FINISHED" ? n : { kind: n.kind, id: n.lesson.id, title: n.lesson.title, focus: labels(n.focus), ...(n.kind === "AGAIN" ? { missed: n.missed } : {}) };
   const taught = new Set(all.flatMap((l) => l.words.map((w) => w.id)));
   const locked = LESSONS_IN && !hasPracticeAccess(user) ? lockedCopy(user) : null;

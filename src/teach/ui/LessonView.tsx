@@ -4,7 +4,7 @@
 import { useState } from "react";
 import type { Explain, GrammarPoint, Lesson, Target, UiLang, Word } from "../engine/types";
 import { ExerciseCard, type ExerciseForCard } from "./ExerciseCard";
-import { BTN, CARD, Listen, Said, Say, T, useFocusOn, type TargetStyle } from "./parts";
+import { say, BTN, CARD, Listen, Said, Say, T, useFocusOn, type TargetStyle } from "./parts";
 import { Speaking } from "./Speaking";
 import { STRINGS } from "./strings";
 import { Talk, type TalkState } from "./Talk";
@@ -12,7 +12,7 @@ import { Talk, type TalkState } from "./Talk";
 export type LessonForView = { id: string; level: string; title: Explain; goal: Explain; words: Word[]; grammar: GrammarPoint[]; dialogues: Lesson["dialogues"]; notes?: Lesson["notes"]; exercises: ExerciseForCard[]; speaking: Target[]; talk: { scene: Explain; opening: Target } };
 const ALL_PARTS = ["words", "grammar", "dialogue", "exercises", "speaking", "talk"] as const;
 
-export function LessonView({ lesson, warmUp, focus, ui, tc, talk, home }: { lesson: LessonForView; warmUp: { lessonId: string; exercise: ExerciseForCard }[]; focus: string[]; ui: UiLang; tc: TargetStyle; talk: TalkState; home: string }) {
+export function LessonView({ lesson, warmUp, focus, ui, tc, talk, home }: { lesson: LessonForView; warmUp: { lessonId: string; exercise: ExerciseForCard }[]; focus: Explain[]; ui: UiLang; tc: TargetStyle; talk: TalkState; home: string }) {
   // a review lesson has no new words, and perhaps no grammar: no empty part is offered
   const PARTS = ALL_PARTS.filter((p) => (p !== "words" || lesson.words.length) && (p !== "grammar" || lesson.grammar.length || lesson.notes?.length));
   const s = STRINGS[ui], [part, setPart] = useState<(typeof ALL_PARTS)[number]>(PARTS[0]), [at, setAt] = useState(0);
@@ -26,7 +26,7 @@ export function LessonView({ lesson, warmUp, focus, ui, tc, talk, home }: { less
         <p className="text-sm font-semibold text-almi-teal">{s.level} <bdi>{lesson.level}</bdi></p>
         <h1 className="text-3xl font-semibold text-almi-ink"><Say e={lesson.title} ui={ui} tc={tc} /></h1>
         <p className="mt-1 text-almi-text"><Say e={lesson.goal} ui={ui} tc={tc} /></p>
-        {focus.length ? <p className="mt-2 text-sm text-almi-text">{s.focus}: <bdi>{focus.join(" · ")}</bdi></p> : null}
+        {focus.length ? <p className="mt-2 text-sm text-almi-text">{s.focus}: <bdi>{focus.map((x) => say(x, ui)).join(" · ")}</bdi></p> : null}
       </header>
       <nav aria-label={s.path} className="flex flex-wrap gap-2">
         {PARTS.map((p) => <button key={p} type="button" aria-current={p === part ? "step" : undefined} onClick={() => { setPart(p); setAt(0); }} className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold ${p === part ? "border-almi-coral bg-almi-coral text-almi-ink" : "border-almi-ink/20 bg-white text-almi-ink"}`}>{s[p]}</button>)}

@@ -57,7 +57,7 @@ async function check(w: World): Promise<string[]> {
     need("placement", /placementStep\(LESSONS\.placement, policy, answers\)/.test(route) && /message: policy\.results\[s\.passed\]/.test(route) && /clientPlacement/.test(route), "the API does not mark it on the server");
   });
 
-  await part("path", [w.path, w.review, w.mark, fx, route], () => {
+  await part("path", [w.path, w.review, w.mark, fx, route, w.product], () => {
     const { nextStep, warmUp, isOpen } = w.path!, L = fx.lessons, D = 20000, did = (...ids: string[]) => ids.map((lessonId) => ({ lessonId, done: true, right: 6, total: 6 }));
     need("path", nextStep([...L].reverse(), "A1", [], [], D).lesson?.id === "fx-a1-1", "a beginner does not get lesson 1 first");
     need("path", nextStep(L, "A1", did("fx-a1-1"), [], D).lesson?.id === "fx-a1-2", "lesson 2 does not follow lesson 1");
@@ -69,6 +69,7 @@ async function check(w: World): Promise<string[]> {
     const due = L[0].words.concat(L[1].words).map((x: Mod) => ({ id: x.id, box: 1, dueDay: D, misses: 0 }));
     need("path", nextStep(L, "A1", did("fx-a1-1"), due, D).kind === "REVIEW", "due words are not reviewed first");
     need("path", !isOpen(L, "A1", [], L[1]) && isOpen(L, "A1", [], L[0]) && isOpen(L, "A1", did("fx-a1-1"), L[1]), "lessons open out of order");
+    for (const l of w.served) for (const g of l.grammar) need("path", JSON.stringify(w.product!.focusOf(g.id)) === JSON.stringify(g.title), `the next step names ${g.id} in one language only`);
     const rv = { ...L[1], id: "fx-review", order: 3, kind: "review", words: [], grammar: [], exercises: L[0].exercises.map((e: Mod) => ({ ...e, id: `rv-${e.id}`, back: ["fx-a1-1"] })) }, LR = [L[0], L[1], rv], allDid = did("fx-a1-1", "fx-a1-2", "fx-review");
     const missedIt = allDid.map((l) => (l.lessonId === "fx-review" ? { ...l, wrong: ["rv-fx-a1-1-e1"] } : l)), st = (misses: number) => [{ id: "fx-a1-1-w1", box: 0, dueDay: D + 9, misses }], go = nextStep(LR, "A1", missedIt, st(1), D);
     need("path", go.kind === "AGAIN" && go.missed && go.lesson.id === "fx-a1-1" && go.focus.join() === "fx-a1-1-w1", "a question missed ONCE in a review does not send the learner back to its unit");
@@ -198,6 +199,7 @@ const PLANTS: [string, string, (w: World) => void][] = [
   ["a Level 2 learner is sent into lessons that do not exist", "placement", (w) => { w.product!.TEACH = { ...w.product!.TEACH, startAfter: () => "A2" }; }],
   ["placement passes a level with 3 of 5", "placement", (w) => { const f = w.placement!.placementStep; w.placement!.placementStep = (b: Mod[], p: Mod, a: Mod[]) => f(b, { ...p, passRight: 3 }, a); }],
   ["the placement key is sent to the browser", "placement", (w) => { w.product!.clientPlacement = (i: unknown) => i; }],
+  ["the next step names a grammar point in English for everybody", "path", (w) => { const f = w.product!.focusOf; w.product = { ...w.product!, focusOf: (id: string) => { const t = f(id); return t && { en: t.en, "ur-Latn": t.en, ar: t.en }; } }; }],
   ["lessons in file order instead of path order", "path", (w) => { w.path!.nextStep = (all: Mod[]) => ({ kind: "LESSON", lesson: all[0], focus: [] }); }],
   ["weak words do not change the next lesson", "path", (w) => { w.path!.warmUp = () => []; }],
   ["every lesson is open at once", "path", (w) => { w.path!.isOpen = () => true; }],

@@ -2,7 +2,7 @@
 // The next language app writes its own copy of this file; the engine and the screens stay the same.
 import raw from "@/data/teach/bundle.json";
 import { checkZh } from "@/lib/hsk/validate";
-import type { Exercise, Lesson, Option, PlacementItem, Target, TeachBundle, TeachConfig, Word } from "@/teach/engine/types";
+import type { Explain, Exercise, Lesson, Option, PlacementItem, Target, TeachBundle, TeachConfig, Word } from "@/teach/engine/types";
 
 /** The free Edge voice of each role in the lessons, chosen to be told apart by ear: Teacher Wang is a calm grown man, Ali a young man,
  *  Mary a woman, Xiaoming a child. (The HSK practice clips have their own list, src/lib/hsk/types.ts.) */
@@ -73,6 +73,8 @@ const WORDS = new Map<string, Word>(LESSONS.lessons.flatMap((l) => l.words.map((
 const GRAMMAR = new Map<string, string>(LESSONS.lessons.flatMap((l) => l.grammar.map((g) => [g.id, g.title.en] as const)));
 export const wordById = (id: string) => WORDS.get(id) ?? null;
 /** What the AI is told about a weak id. Unknown ids (an older pack) give null and are left out. */
+/** The same for a screen: a grammar point in the learner's own language, a word as it is. */
+export const focusOf = (id: string): Explain | null => { const w = WORDS.get(id)?.text; return w ? { en: w, "ur-Latn": w, ar: w } : LESSONS.lessons.flatMap((l) => l.grammar).find((g) => g.id === id)?.title ?? null; };
 export const labelOf = (id: string): string | null => WORDS.get(id)?.text ?? GRAMMAR.get(id) ?? null;
 
 /** For the browser: clip ids become addresses; a clip that is not ear-checked has none. */
