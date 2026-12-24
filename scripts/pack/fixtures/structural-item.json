@@ -1,0 +1,14 @@
+{
+  "_note": "STRUCTURAL FIXTURE for gate RED proofs only. Not learner content, never imported, never served. The Chinese is the word 测试 ('test') so a validator has characters to check.",
+  "id": "hsk1-listening-001",
+  "level": "HSK1",
+  "skill": "LISTENING",
+  "taskType": "MCQ_SINGLE",
+  "section": "Section 1",
+  "instruction": { "en": "FIXTURE" },
+  "audio": { "id": "fixture-001", "lines": [{ "voice": "F1", "zh": "测试。" }] },
+  "question": { "zh": "测试", "pinyin": "cèshì" },
+  "options": [{ "zh": "测试一", "pinyin": "cèshì yī" }, { "zh": "测试二", "pinyin": "cèshì èr" }, { "zh": "测试三", "pinyin": "cèshì sān" }],
+  "answer": { "type": "MCQ_SINGLE", "correctIndex": 0 },
+  "provenance": { "author": "fixture", "verifiedBy": "fixture-check", "verifiedOn": "2026-12-21" }
+}

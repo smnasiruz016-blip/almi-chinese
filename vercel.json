@@ -1,4 +1,4 @@
 {
   "framework": "nextjs",
-  "ignoreCommand": "test ! -f package.json"
+  "ignoreCommand": "bash scripts/vercel-skip.sh"
 }

@@ -1,0 +1,41 @@
+{
+  "name": "almi-chinese",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AlmiChinese: practice for the HSK 3.0 Chinese proficiency test (CTI: HSK 1 to 6 as separate tests, HSK 7-9 as one paper), in the AlmiWorld family. Exam facts only from chinesetest.cn; learner content only from the verified content pack; per-skill practice estimates, never an official HSK result. Not affiliated with CTI. almichinese.almiworld.com.",
+  "scripts": {
+    "dev": "next dev",
+    "gates": "node scripts/gates/run-all.mjs",
+    "build": "node scripts/gates/run-all.mjs && prisma generate && node scripts/build/migrate-if-production.mjs && next build",
+    "start": "next start",
+    "postinstall": "prisma generate",
+    "pack:import": "tsx scripts/pack/import-pack.mts",
+    "pack:check": "tsx scripts/gates/hsk-content-gate.mts",
+    "test:marking": "tsx scripts/tests/marking.test.mts",
+    "pack:blind": "tsx scripts/pack/blind-export.mts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.91.1",
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "hanzi-writer": "^3.7.3",
+    "next": "16.2.6",
+    "prisma": "^6.19.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "resend": "^6.12.3",
+    "stripe": "^22.1.0",
+    "tsx": "^4.21.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "hanzi-writer-data": "^2.0.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
