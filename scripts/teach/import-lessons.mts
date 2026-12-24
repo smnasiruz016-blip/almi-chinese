@@ -8,11 +8,12 @@
 //   2. python scripts/audio/render-edge.py --jobs scripts/teach/audio/jobs.json --out-dir public/teach/audio --report scripts/teach/audio/renders.json
 //   3. python scripts/audio/ear-check.py --jobs scripts/teach/audio/jobs.json --renders scripts/teach/audio/renders.json --out-dir public/teach/audio --report scripts/teach/audio/ear-check.json
 //      python scripts/audio/one-syllable.py --jobs … --renders … --report … --sounds <pack>/hsk30_vocab_index.json, then again with --merge: one-syllable words
+//      python scripts/audio/near-choice.py (same options, then --merge): other short words and near-misses such as 您/你; it also judges 们
 //   4. run this again → the bundle is written, only when EVERY clip passed
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { ONE_SYLLABLE_RATE, TEACH, TEACH_VOICES, WORD_FROM, WORD_RATE, WORD_VOICE } from "../../src/lib/teach/product";
+import { ERHUA_VOICE, ERHUA_WORD_RATE, ONE_SYLLABLE_RATE, TEACH, TEACH_VOICES, VOICE_PITCH, WORD_FROM, WORD_RATE, WORD_VOICE, hasErhua, namedUnits, talkVoice } from "../../src/lib/teach/product";
 import { validateTeach } from "../../src/teach/engine/validate";
 import type { Explain, Lesson, PlacementItem, PlacementPolicy, Target, TeachBundle } from "../../src/teach/engine/types";
 import { checkDeclared, checkWords, declaredWords, type DeclaredFile } from "./words";
@@ -40,14 +41,23 @@ function readPolicy(p: { levels: string[]; itemsPerLevel: number; passRule: stri
   return { levels: p.levels, perLevel: p.itemsPerLevel, passRight: Number(rule![1]), results: keys.map((k) => m[k]), offerReview: m.offerLevel1Review };
 }
 
-const voices = TEACH_VOICES, jobs = new Map<string, { id: string; lines: { voice: string; zh: string; rate?: string; reading?: string; from?: string }[] }>();
+const voices = TEACH_VOICES, jobs = new Map<string, { id: string; lines: { voice: string; zh: string; rate?: string; pitch?: string; reading?: string; from?: string }[] }>();
 const clip = (t: Target | undefined, role?: string) => {
   if (!t?.text) return;
-  const one = /^\p{Script=Han}$|^〇$/u.test(t.text), voice = role ?? (one ? WORD_VOICE[t.text] : undefined) ?? "F1", rate = one ? WORD_RATE[t.text] ?? ONE_SYLLABLE_RATE : "", from = one ? WORD_FROM[t.text] : undefined; if (!voices[voice]) return;
-  const id = createHash("sha256").update(`${voice}|${t.text}${rate && `|${rate}`}${from ? `|${from}` : ""}`).digest("hex").slice(0, 16); t.audio = id;
-  jobs.set(id, { id, lines: [{ voice: voices[voice], zh: t.text, ...(one ? { rate, reading: t.reading, ...(from ? { from } : {}) } : {}) }] });
+  const one = /^\p{Script=Han}$|^〇$/u.test(t.text), er = !role && hasErhua(t), voice = role ?? WORD_VOICE[t.text] ?? (er ? ERHUA_VOICE : "F1"), rate = WORD_RATE[t.text] ?? (role ? "" : one ? ONE_SYLLABLE_RATE : er && t.text.length <= 3 ? ERHUA_WORD_RATE : ""), from = one ? WORD_FROM[t.text] : undefined; if (!voices[voice]) return; const pitch = VOICE_PITCH[voice];
+  const id = createHash("sha256").update(`${voice}|${t.text}${rate && `|${rate}`}${from ? `|${from}` : ""}${pitch ? `|pitch${pitch}` : ""}`).digest("hex").slice(0, 16); t.audio = id;
+  jobs.set(id, { id, lines: [{ voice: voices[voice], zh: t.text, ...(pitch ? { pitch } : {}), ...(rate ? { rate } : {}), ...(one ? { reading: t.reading, ...(from ? { from } : {}) } : {}) }] });
 };
-for (const l of lessons) { l.words?.forEach((t) => clip(t)); l.grammar?.forEach((g) => g.examples?.forEach((t) => clip(t))); l.dialogues?.forEach((d) => d.lines?.forEach((t) => clip(t, t.voice))); l.exercises?.forEach((e) => e.hear?.forEach((t) => clip(t, t.voice))); l.speaking?.forEach((t) => clip(t)); clip(l.talk?.opening); }
+for (const l of lessons) { l.words?.forEach((t) => clip(t)); l.grammar?.forEach((g) => g.examples?.forEach((t) => clip(t))); l.dialogues?.forEach((d) => d.lines?.forEach((t) => clip(t, t.voice))); l.exercises?.forEach((e) => e.hear?.forEach((t) => clip(t, t.voice))); l.speaking?.forEach((t) => clip(t)); clip(l.talk?.opening, talkVoice(l.talk?.role ?? "")); }
+
+// A review question names its units in its text. They become the lessons a learner is sent back to; the grammar it tests must be from them.
+const unitOf = new Map(lessons.flatMap((l) => (l.grammar ?? []).map((g) => [g.id, l] as const))), wrongUnits: string[] = [];
+for (const l of lessons) if (l.kind === "review") for (const e of l.exercises ?? []) {
+  const named = namedUnits(e.prompt?.en ?? ""), units = named.map((n) => lessons.find((x) => x.level === l.level && x.order === n && x.kind !== "review")), other = (e.tests ?? []).filter((id) => unitOf.has(id) && !units.includes(unitOf.get(id)));
+  if (!named.length || units.some((u) => !u) || other.length) wrongUnits.push(`${e.id}: names ${named.length ? `unit ${named.join(", ")}` : "no unit"}${other.length ? `, but ${other.join(", ")} is taught in another one` : ""}`);
+  else e.back = units.map((u) => u!.id);
+}
+if (wrongUnits.length) die(`review questions must name the units that taught them: ${wrongUnits.join("; ")}`);
 
 const bundle: TeachBundle = { packVersion: man.packVersion, importedAt: new Date().toLocaleDateString("sv") /* the calendar day here */, examLevels: man.examLevels ?? {}, placementPolicy: policy, placement, lessons, declared: declaredWords(declared), audio: {} };
 const bad = [...validateTeach(bundle, TEACH, { needAudio: false }), ...checkDeclared(declared), ...checkWords(bundle, bundle.declared!)];

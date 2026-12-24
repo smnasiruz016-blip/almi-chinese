@@ -44,7 +44,7 @@ export function LessonView({ lesson, warmUp, focus, ui, tc, talk, home }: { less
         {part === "grammar" ? lesson.notes?.map((n, i) => <article key={i} className={CARD}><h3 className="text-lg font-semibold text-almi-ink"><Say e={n.title} ui={ui} tc={tc} /></h3><p className="mt-1 whitespace-pre-line text-almi-text"><Say e={n.text} ui={ui} tc={tc} /></p></article>) : null}
         {part === "dialogue" ? lesson.dialogues.map((d, k) => <div key={k} className="space-y-3"><h3 className="text-lg font-semibold text-almi-ink"><Say e={d.title} ui={ui} tc={tc} /></h3><ol className="space-y-3">{d.lines.map((t, i) => <li key={i} className={`${CARD} flex items-start justify-between gap-3`}><div className="min-w-0"><p className="text-sm font-semibold text-almi-teal"><bdi>{t.speaker}</bdi></p><T t={t} tc={tc} ui={ui} gloss /></div><Listen t={t} ui={ui} /></li>)}</ol></div>) : null}
         {part === "exercises" ? (at < all.length
-          ? <ExerciseCard key={`${all[at].lessonId}/${all[at].exercise.id}`} lessonId={all[at].lessonId} e={all[at].exercise} ui={ui} tc={tc} onNext={() => setAt(at + 1)} />
+          ? <ExerciseCard key={`${all[at].lessonId}/${all[at].exercise.id}`} lessonId={all[at].lessonId} e={all[at].exercise} ui={ui} tc={tc} home={home} onNext={() => setAt(at + 1)} />
           : <p role="status" className={CARD}>{s.lessonDone}</p>) : null}
         {part === "speaking" ? <Speaking items={lesson.speaking} ui={ui} tc={tc} /> : null}
         {part === "talk" ? <Talk lessonId={lesson.id} scene={lesson.talk.scene} opening={lesson.talk.opening} ui={ui} tc={tc} start={talk} /> : null}

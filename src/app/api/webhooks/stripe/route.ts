@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { getStripeClient, isOwnEvent } from "@/lib/billing/stripe";
+import { getStripeClient, isOwnEvent, isOwnSubscription } from "@/lib/billing/stripe";
 import { verifyRouterSignature } from "@/lib/router-auth";
 import { prisma } from "@/lib/prisma";
 import { isBillingEnabled, priceIdToPlanLabel } from "@/lib/billing/plans";
@@ -118,6 +118,10 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session): Promis
 
   const stripe = getStripeClient();
   const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+  if (!isOwnSubscription(subscription)) {
+    console.error(`${logPrefix()} ignored: the checkout's subscription is not for AlmiChinese's price or product`, { subscriptionId });
+    return;
+  }
   await syncSubscriptionToUser(userId, subscription);
 
   // Subscription confirmation email — fires once per checkout (this event is

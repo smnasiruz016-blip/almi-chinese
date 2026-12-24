@@ -36,9 +36,9 @@ const unit4 = (): Any => {
     provenance: { author: "Writer", verifiedBy: "Second reader", verifiedOn: "2026-12-23", native_speaker_review: "pending" },
   };
 };
-/** A review lesson: no new words, no new grammar. */
-const review = (): Any => { const x = unit4(); return { ...x, id: "a1-05-review", kind: "review", words: [], grammar: [], exercises: x.exercises.map((q: Any) => ({ ...q, id: q.id.replace("04-dummy", "05-review") })) }; };
-const strip = (l: Lesson) => JSON.parse(JSON.stringify(l, (k, v) => (k === "audio" ? undefined : v))) as Any;
+/** A review lesson: no new words, no new grammar; each question names the unit it is about. */
+const review = (unit: string, order: number): Any => { const x = unit4(); return { ...x, id: "a1-05-review", order, kind: "review", words: [], grammar: [], exercises: x.exercises.map((q: Any) => ({ ...q, id: q.id.replace("04-dummy", "05-review"), prompt: { ...q.prompt, en: `Review${unit}. Dummy` } })) }; };
+const strip = (l: Lesson) => JSON.parse(JSON.stringify(l, (k, v) => (k === "audio" || k === "back" ? undefined : v))) as Any;
 const pol = LESSONS.placementPolicy!, m = pol.results;
 const base = () => ({
   lessons: [...LESSONS.lessons.map(strip), unit4()], placement: copy(LESSONS.placement) as Any[],
@@ -78,12 +78,15 @@ const REFUSED: [string, RegExp, (p: Pack) => void][] = [
   ["a message that promises a date", /promises a date or a notification/, (p) => { p.policy.messages.level2 = { ...m[1], en: "Level 2 opens in March." }; }],
   ["a message that promises a notification", /promises a date or a notification/, (p) => { p.policy.messages.level3 = { ...m[2], en: "We will send you an email." }; }],
   ["a normal lesson without words", /0 words, at least 5/, (p) => { p.lessons[3].words = []; }],
+  ["a review question that names no unit", /names no unit/, (p) => { p.lessons.push(review("", 5)); }],
+  ["a review question that names another unit", /names unit 2, but g-dummy-cup is taught in another one/, (p) => { p.lessons.push(review(" (Unit 2)", 5)); }],
+  ["a review question that names a unit there is not", /names unit 9/, (p) => { p.lessons.push(review(" (Unit 9)", 5)); }],
   ["two lessons with the same order", /order must be a whole number used once/, (p) => { p.lessons[3].order = 3; }],
 ];
 
 try {
   if (!LESSONS.lessons.length) throw new Error("no served lessons: nothing to add a Unit 4 to");
-  const next = Math.max(...LESSONS.lessons.map((l) => l.order)) + 1, good = base(); good.lessons[good.lessons.length - 1].order = next; good.lessons.push({ ...review(), order: next + 1 });
+  const next = Math.max(...LESSONS.lessons.map((l) => l.order)) + 1, good = base(); good.lessons[good.lessons.length - 1].order = next; good.lessons.push(review(` (Unit ${next})`, next + 1));
   const packs = REFUSED.map(([, , plant]) => { const p = base(); p.lessons.splice(3, p.lessons.length - 4); plant(p); return p; }); // the first 3 units + the dummy
   const [{ out, bundle }, ...results] = await Promise.all([run(good, true), ...packs.map((p) => run(p, false))]);
   if (!bundle) bad.push(`the pack with a Unit 4 was not imported: ${out.trim().split("\n").slice(-4).join(" | ")}`);
@@ -92,6 +95,8 @@ try {
     need(all.length === LESSONS.lessons.length + 2 && validateTeach(bundle, TEACH, { needAudio: true }).length === 0, "the new bundle is not valid");
     const step = nextStep(all, "A1", did, [], D); need(step.kind === "LESSON" && step.lesson.id === u4.id, "Unit 4 is not the next lesson after the served ones");
     const after = nextStep(all, "A1", [...did, { lessonId: u4.id, done: true, right: 6, total: 6 }], [], D); need(after.kind === "LESSON" && after.lesson.kind === "review", "the review lesson does not follow Unit 4");
+    const rv = all.find((l) => l.id === "a1-05-review")!, end = [...did, { lessonId: u4.id, done: true, right: 6, total: 6 }, { lessonId: rv.id, done: true, right: 5, total: 6, wrong: [rv.exercises[1].id] }], miss = nextStep(all, "A1", end, [{ id: "w-dummy-tea", box: 0, dueDay: D + 9, misses: 1 }], D);
+    need(miss.kind === "AGAIN" && miss.missed && miss.lesson.id === u4.id, "a miss in the review does not lead back to Unit 4");
     need(!isOpen(all, "A1", [], u4) && isOpen(all, "A1", did, u4), "Unit 4 opens out of order");
     const c = clientLesson(u4); need(c.level === "1" && c.exercises.length === 6 && !/correct"|accepted|provenance/.test(JSON.stringify(c)), "Unit 4 is not shown like the others");
     need(markExercise(u4.exercises[2], "bēi") && !markExercise(u4.exercises[0], 1), "Unit 4 is not marked");

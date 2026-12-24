@@ -103,7 +103,7 @@ export default async function AccountPage({
               className="inline-flex min-h-[40px] items-center justify-center bg-almi-coral px-4 py-2 text-sm font-semibold text-almi-ink hover:bg-almi-coral-deep"
               style={{ borderRadius: 6 }}
             >
-              Unlock for $12/month
+              Unlock for $15/month
             </Link>
           )}
         </div>
@@ -111,7 +111,7 @@ export default async function AccountPage({
           <p className="mt-3 text-sm text-almi-text-muted">
             Listening and reading practice is open to every account. For the first 48 hours after sign-up (no card) you can
             also practise writing, speaking and translation, with 1 AI-checked writing and 1 AI-checked speaking answer. Unlock for
-            $12/month for unlimited AI feedback; cancel anytime.
+            $15/month for unlimited AI feedback; cancel anytime.
           </p>
         )}
       </section>

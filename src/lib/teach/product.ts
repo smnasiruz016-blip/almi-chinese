@@ -13,11 +13,22 @@ export const TEACH_VOICES: Record<string, string> = {
   M2: "zh-CN-YunxiNeural", // Ali
   M3: "zh-CN-YunxiaNeural", // Xiaoming, a child
 };
+/** Yunxia's own pitch is too near a woman's. Raised, Xiaoming's median is about 410 Hz: Mary 242, F2 308, Ali 174, Teacher Wang 152. */
+export const VOICE_PITCH: Record<string, string> = { M3: "+40Hz" };
+/** Who opens the AI conversation: the people of the course keep their own voice; anybody else (shop assistant, doctor, neighbour …) is F2,
+ *  so a stranger never sounds like Mary. Read from the start of the lesson's role text, so a new lesson needs no code. */
+export const talkVoice = (role: string) => ({ "Teacher Wang": "M1", Mary: "F1", Ali: "M2", Xiaoming: "M3" })[/^(Teacher Wang|Mary|Ali|Xiaoming)\b/.exec(role)?.[1] ?? ""] ?? "F2";
+/** The units a review question names in its own words, "Review (Units 6 and 14). …" → [6, 14]. */
+export const namedUnits = (prompt: string): number[] => (/^Review \(Units? ([^)]*)\)/.exec(prompt)?.[1].match(/\d+/g) ?? []).map(Number);
 
-/** One-syllable words that Mary's voice says unclearly when they stand alone (measured, scripts/audio/one-syllable.py): the voice that says them well. */
-export const WORD_VOICE: Record<string, string> = { 二: "F2", 月: "F2", 哪: "M2" };
+/** Words that Mary's voice says unclearly when they stand alone (measured, scripts/audio/one-syllable.py and near-choice.py): the voice that says them well. */
+export const WORD_VOICE: Record<string, string> = { 二: "F2", 月: "F2", 女: "F2", 女士: "F2", 们: "F2", 哪: "M2", 雨: "M2", 雪: "M2", 觉得: "M2" };
 /** Words the voice says clearly only at another speed (same measurement). */
-export const WORD_RATE: Record<string, string> = { 也: "-50%", 五: "-15%" };
+export const WORD_RATE: Record<string, string> = { 也: "-50%", 五: "-15%", 弟弟: "-20%", 女士: "-20%", 觉得: "-35%", 们: "-20%", "您女儿呢？": "-15%" };
+/** 儿 at the end of a syllable (哪儿 nǎr). Of the free voices only Ali's really says the r: its third resonance falls to about 2,400 Hz in all
+ *  five words measured, in the other voices it does not. So what no character says (words, examples, sentences to repeat) is his. */
+export const ERHUA_VOICE = "M2", ERHUA_WORD_RATE = "-20%";
+export const hasErhua = (t: { text: string; reading?: string }) => t.text.includes("儿") && /r(?!\p{L})/u.test((t.reading ?? "").replace(/(^|[\s’'-])[éè]r/gu, "$1"));
 /** The free voices read 的 alone with a wrong vowel (nearly "da"). Its clip is the last syllable of this phrase, where the voice says it right. */
 export const WORD_FROM: Record<string, string> = { 的: "我的" };
 /** A one-syllable clip lasts under 0.3 s at normal speed, too short to learn from. */
@@ -74,6 +85,8 @@ export type ClientExercise = Pick<Exercise, "id" | "type" | "prompt" | "show"> &
 export type ClientLesson = Pick<Lesson, "id" | "title" | "goal" | "words" | "grammar" | "notes" | "dialogues" | "speaking"> & { level: string; exercises: ClientExercise[]; talk: { scene: Lesson["talk"]["scene"]; opening: Target } };
 
 export const clientExercise = (e: Exercise): ClientExercise => ({ id: e.id, type: e.type, prompt: e.prompt, show: e.show, hear: e.hear?.map((t) => clientTarget(t).audio ?? ""), ...(e.type === "CHOICE" ? { options: e.options } : e.type === "ORDER" ? { pieces: e.pieces } : {}) });
+/** After a missed review question: where to go back to. */
+export const backTo = (e: Exercise): { id: string; title: Lesson["title"] }[] => (e.back ?? []).flatMap((id) => { const l = lessonById(id); return l ? [{ id, title: l.title }] : []; });
 /** No key, no reason, no provenance, and nothing of the AI's instructions leaves the server. */
 export function clientLesson(l: Lesson): ClientLesson {
   return {

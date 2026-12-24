@@ -15,7 +15,9 @@ const send = async (type: string, object: unknown, sign = true) => {
   try { const r = await POST(new Request("http://gate.invalid/", { method: "POST", body, headers: { "x-almi-router-signature": `t=${t},v1=${v1}` } })); return `${r.status} ${await r.text()}`; }
   catch (e) { return /reach database|P1001|database server/i.test(String(e)) ? "acted" : `error ${String(e).slice(0, 200)}`; }
 };
-const base = { id: "x_gate", customer: "cus_gate", subscription: "sub_gate", status: "active", items: { data: [] } };
+const OWN = { id: "price_1UpyoNQ5pPhPaj6VJKQNtLkK", product: "prod_VriE7OXl3RskGm" }, FOREIGN = { id: "price_other", product: "prod_other" }, LATER = { id: "price_later", product: OWN.product };
+const priced = (p: object | null) => ({ items: { data: p ? [{ price: p }] : [] }, lines: { data: p ? [{ price: p }] : [] } });
+const base = { id: "x_gate", customer: "cus_gate", subscription: "sub_gate", status: "active", ...priced(OWN) };
 const own = { product: "almi-chinese" }, other = { product: "almi-visibility" };
 const TYPES = ["checkout.session.completed", "customer.subscription.updated", "customer.subscription.deleted"], INVOICES = ["invoice.payment_failed", "invoice.payment_succeeded"];
 const cases: [string, string, Promise<string>][] = [];
@@ -26,12 +28,24 @@ for (const t of INVOICES) {
   add(`${t}, own tag, older shape`, "acted", send(t, { ...base, subscription_details: { metadata: own } }));
   add(`${t}, another product`, "ignored", send(t, { ...base, metadata: {}, parent: { subscription_details: { metadata: other } } }));
 }
+const tagOn = (t: string) => (t.startsWith("invoice.") ? { metadata: {}, parent: { subscription_details: { metadata: own } } } : { metadata: own });
+for (const t of [...TYPES.slice(1), ...INVOICES]) {
+  add(`${t}, own tag, another product's price`, "ignored", send(t, { ...base, ...priced(FOREIGN), ...tagOn(t) }));
+  add(`${t}, own tag, no price`, "ignored", send(t, { ...base, ...priced(null), ...tagOn(t) }));
+  add(`${t}, own tag, a later price of our product`, "acted", send(t, { ...base, ...priced(LATER), ...tagOn(t) }));
+  add(`${t}, own price, another product's tag`, "ignored", send(t, { ...base, metadata: other }));
+}
+for (const t of INVOICES) add(`${t}, newer invoice line`, "acted", send(t, { ...base, ...tagOn(t), lines: { data: [{ pricing: { price_details: { price: OWN.id, product: OWN.product } } }] } }));
 add("own tag, wrong signature", "refused", send(TYPES[0], { ...base, metadata: own }, false));
 
 const fails: string[] = [];
+// a checkout session has no price: its subscription is read from Stripe, and this decides before the account is changed
+const { isOwnSubscription } = await import("../../src/lib/billing/stripe"), code = (await import("node:fs")).readFileSync("src/app/api/webhooks/stripe/route.ts", "utf8");
+if (!isOwnSubscription(priced(OWN)) || !isOwnSubscription(priced(LATER)) || isOwnSubscription(priced(FOREIGN)) || isOwnSubscription(priced(null))) fails.push("a checkout's subscription is not judged by its price or product");
+if (!/subscriptions\.retrieve\(subscriptionId\);\s*if \(!isOwnSubscription\(subscription\)\) \{[\s\S]{0,250}?return;\s*\}\s*await syncSubscriptionToUser/.test(code)) fails.push("checkout.session.completed changes an account before the price is checked");
 for (const [name, want, r] of cases) {
   const got = await r, is = got === "acted" ? "acted" : /^200 .*"ignored":true/.test(got) ? "ignored" : /^400/.test(got) ? "refused" : got;
   if (is !== want) fails.push(`${name}: ${is}, expected ${want}`);
 }
 if (fails.length) { console.log(`webhook-product RED (${fails.length} of ${cases.length}):\n  - ${fails.join("\n  - ")}`); process.exit(1); }
-console.log(`webhook-product GREEN: ${cases.length} signed events; only those of almi-chinese are acted on`); process.exit(0);
+console.log(`webhook-product GREEN: ${cases.length} signed events; only those with almi-chinese's tag and its own price or product are acted on`); process.exit(0);

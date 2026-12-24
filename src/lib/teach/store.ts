@@ -29,7 +29,7 @@ export async function wordStates(userId: string): Promise<WordState[]> {
 }
 export async function lessonStates(userId: string): Promise<LessonState[]> {
   const rows = isGuest(userId) ? await guest.lessons() : await prisma.teachLesson.findMany({ where: { userId, lang } });
-  return rows.map((r) => { const a = Object.values((r.answers ?? {}) as Record<string, boolean>); return { lessonId: r.lessonId, done: r.done, right: a.filter(Boolean).length, total: a.length }; });
+  return rows.map((r) => { const a = Object.entries((r.answers ?? {}) as Record<string, boolean>); return { lessonId: r.lessonId, done: r.done, right: a.filter(([, ok]) => ok).length, total: a.length, wrong: a.filter(([, ok]) => !ok).map(([id]) => id) }; });
 }
 
 /** Right and wrong answers move the words and grammar points they were about. */

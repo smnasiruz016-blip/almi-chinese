@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { OWN_PRICE_ID, OWN_PRODUCT_ID } from "@/lib/billing/stripe";
 
 // Read-only billing self-check. Exposes NO secret values — only key MODE
 // (live/test), boolean validity, and price IDs. Any value that is not a clean
@@ -71,6 +72,7 @@ export async function GET() {
         active: p.active,
         recurring: p.recurring?.interval ?? "one-time",
         amount: p.unit_amount,
+        ownPrice: p.id === OWN_PRICE_ID || p.product === OWN_PRODUCT_ID,
         modeMatch: (mode === "live") === p.livemode,
       };
     } catch (e) {
@@ -81,7 +83,7 @@ export async function GET() {
 
   const anyPrice = Object.keys(present).length > 0;
   const pricesOk = anyPrice && Object.values(prices).every(
-    (p) => (p as { valid?: boolean }).valid && (p as { modeMatch?: boolean }).modeMatch && (p as { cleanFormat?: boolean }).cleanFormat,
+    (p) => (p as { valid?: boolean }).valid && (p as { modeMatch?: boolean }).modeMatch && (p as { cleanFormat?: boolean }).cleanFormat && (p as { ownPrice?: boolean }).ownPrice,
   );
   out.ok = keyValid && portalReachable && pricesOk;
   return NextResponse.json(out);

@@ -63,7 +63,7 @@ def readings_of(heard):
 
 
 def load_sounds(path):
-    s = {}
+    s = {"李": {"lǐ"}}  # a surname the word list does not have; the listener writes 阿李 for 阿里
     for w in json.loads(pathlib.Path(path).read_text(encoding="utf-8"))["words"]:
         word = re.sub(r"\d+$", "", w["word"])
         syl = SYL.findall(w["pinyin"].lower())

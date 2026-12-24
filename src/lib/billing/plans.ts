@@ -3,9 +3,9 @@ import { isOwner } from "@/lib/auth/owner-check";
 
 // Price IDs are sourced from env — founder sets them in Vercel after creating
 // the "AlmiChinese Pro" product in the shared AlmiWorld Stripe account.
-// Until set, billing is disabled at runtime by isBillingEnabled().
+// Until set, billing is disabled at runtime by isBillingEnabled(). At launch: STRIPE_PRICE_ID_MONTHLY = OWN_PRICE_ID (./stripe.ts).
 export const STRIPE_PRICE_MONTHLY = process.env.STRIPE_PRICE_ID_MONTHLY ?? "";
-// One plan only ($12/month). No yearly price exists, so no yearly env is read; "" makes every yearly request fail closed.
+// One plan only ($15/month). No yearly price exists, so no yearly env is read; "" makes every yearly request fail closed.
 export const STRIPE_PRICE_YEARLY = "";
 
 export type PlanKey = "FREE" | "PRO_MONTHLY" | "PRO_YEARLY";
@@ -125,7 +125,7 @@ export function priceIdToPlanLabel(
  * the build-cache trap. Dropping it removes that footgun: set the Stripe env
  * vars and any redeploy turns billing on.)
  *
- * AlmiChinese ships a single $12/month plan — there is no yearly price, so the
+ * AlmiChinese ships a single $15/month plan — there is no yearly price, so the
  * yearly scaffolding stays dormant (STRIPE_PRICE_YEARLY === "" makes
  * priceIdToPlanLabel + the checkout allowlist reject any "yearly" request).
  */

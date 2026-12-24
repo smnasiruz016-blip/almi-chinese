@@ -14,7 +14,7 @@ export default async function LearnPage() {
   const [p, done, words] = await Promise.all([profileOf(user.id), lessonStates(user.id), wordStates(user.id)]);
   const all = LESSONS.lessons, start = p.start ?? "A1", n = nextStep(all, start, done, words, today());
   const labels = (ids: string[]) => ids.map(labelOf).filter((x): x is string => !!x);
-  const next: HomeProps["next"] = n.kind === "REVIEW" ? { kind: "REVIEW", count: n.words.length } : n.kind === "FINISHED" ? n : { kind: n.kind, id: n.lesson.id, title: n.lesson.title, focus: labels(n.focus) };
+  const next: HomeProps["next"] = n.kind === "REVIEW" ? { kind: "REVIEW", count: n.words.length } : n.kind === "FINISHED" ? n : { kind: n.kind, id: n.lesson.id, title: n.lesson.title, focus: labels(n.focus), ...(n.kind === "AGAIN" ? { missed: n.missed } : {}) };
   const taught = new Set(all.flatMap((l) => l.words.map((w) => w.id)));
   const locked = LESSONS_IN && !hasPracticeAccess(user) ? lockedCopy(user) : null;
   return (

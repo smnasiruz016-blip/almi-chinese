@@ -34,8 +34,8 @@ const run = (r: Rates, n: number) => first(r) + later(r) * (n - 1), capDay = DAI
 
 console.log("COMPUTED, NOT MEASURED. Prices read 23 Dec 2026.");
 console.log(`Input tokens per message: ${sys} fixed + ${usr} new, ${how}. Output: ${OUTPUT_TOKENS} assumed, ${MAX_TOKENS} hard limit.\n`);
-console.log("| Computed, not measured | Lesson without AI talk | Lesson with a 10-message AI talk | Learner per day at the cap | Learner per month (31 days at the cap) | Share of $12 |");
+console.log("| Computed, not measured | Lesson without AI talk | Lesson with a 10-message AI talk | Learner per day at the cap | Learner per month (31 days at the cap) | Share of $15 |");
 console.log("|---|---|---|---|---|---|");
-for (const [m, r] of MODELS_SHOWN) { const day = Math.min(run(r, DAILY_TURNS), capDay); console.log(`| ${m}${m === MODELS.TEACHER ? " (built in)" : ""} | $0 | ${usd(run(r, TURNS_PER_LESSON))} | ${usd(day)}${day === capDay ? " (money cap)" : ""} | $${(day * 31).toFixed(2)} | ${((day * 31 / 12) * 100).toFixed(0)}% |`); }
-console.log(`| HARD MAXIMUM, any model | $0 | | ${usd(capDay)} | $${(capDay * 31).toFixed(2)} | ${((capDay * 31 / 12) * 100).toFixed(0)}% |`);
+for (const [m, r] of MODELS_SHOWN) { const day = Math.min(run(r, DAILY_TURNS), capDay); console.log(`| ${m}${m === MODELS.TEACHER ? " (built in)" : ""} | $0 | ${usd(run(r, TURNS_PER_LESSON))} | ${usd(day)}${day === capDay ? " (money cap)" : ""} | $${(day * 31).toFixed(2)} | ${((day * 31 / 15) * 100).toFixed(0)}% |`); }
+console.log(`| HARD MAXIMUM, any model | $0 | | ${usd(capDay)} | $${(capDay * 31).toFixed(2)} | ${((capDay * 31 / 15) * 100).toFixed(0)}% |`);
 console.log(`\nThe hard maximum does not depend on any estimate: the most a call can cost is reserved before it is made (${ceilingUnits(PRICING_USD_PER_MTOK[MODELS.TEACHER], p.bytes, MAX_TOKENS)} units for the message above, 1 unit = $0.0001), and nothing passes ${DAILY_UNITS} units or ${DAILY_TURNS} messages a day.`);

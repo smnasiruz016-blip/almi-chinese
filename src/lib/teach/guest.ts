@@ -9,6 +9,7 @@ import { deflateSync, inflateSync } from "node:zlib";
 import { getCurrentUser } from "@/lib/auth";
 import { answered, newWord } from "@/teach/engine/review";
 import type { Lesson, WordState } from "@/teach/engine/types";
+import { LESSONS } from "./product";
 
 const GUEST_ID = "preview-guest", COOKIE = "teach_preview_guest";
 export const guestsAllowed = () => process.env.VERCEL_ENV === "preview";
@@ -25,16 +26,32 @@ export async function requireTeachUser(): Promise<User> {
   return (await teachUser()) ?? redirect("/login");
 }
 
-type Saved = { p?: { uiLang?: string; startLevel?: string }; w: Record<string, [box: number, dueDay: number, misses: number]>; l: Record<string, Record<string, 0 | 1>> };
+export type Saved = { p?: { uiLang?: string; startLevel?: string }; w: Record<string, [box: number, dueDay: number, misses: number]>; l: Record<string, Record<string, 0 | 1>> };
+const IDS = LESSONS.lessons.flatMap((l) => [...l.words, ...l.grammar].map((x) => x.id)), at = (n: number) => String.fromCharCode(48 + n);
+/** A cookie holds 4 KB, and a learner who has done every lesson has some 700 records. So each id is only a PLACE in the served pack: two
+ *  signs a word (box and misses, days until due), one sign an exercise. A cookie of another pack is an empty record. */
+export function pack(s: Saved): string {
+  const base = Math.min(...Object.values(s.w).map((x) => x[1]), 1e9);
+  const w = IDS.map((id) => { const x = s.w[id]; return x ? at(x[0] * 5 + x[2]) + at(x[1] - base) : "  "; }).join("");
+  const l = LESSONS.lessons.map((x) => { const a = s.l[x.id]; return a ? x.exercises.map((e) => a[e.id] ?? "-").join("") + ("" in a ? "!" : "") : ""; });
+  return deflateSync(JSON.stringify({ v: LESSONS.packVersion, p: s.p, b: base, w, l }), { level: 9 }).toString("base64url");
+}
+export function unpack(c: string): Saved {
+  const o = JSON.parse(inflateSync(Buffer.from(c, "base64url"), { maxOutputLength: 100_000 }).toString("utf8")) as { v: string; p?: Saved["p"]; b: number; w: string; l: string[] }, s: Saved = { p: o.p, w: {}, l: {} };
+  if (o.v !== LESSONS.packVersion) return s;
+  IDS.forEach((id, i) => { const k = o.w.charCodeAt(2 * i) - 48; if (k >= 0) s.w[id] = [Math.floor(k / 5), o.b + o.w.charCodeAt(2 * i + 1) - 48, k % 5]; });
+  LESSONS.lessons.forEach((x, i) => { const t = o.l[i]; if (!t) return; const a: Record<string, 0 | 1> = (s.l[x.id] = {}); x.exercises.forEach((e, k) => { if (t[k] !== "-") a[e.id] = t[k] === "1" ? 1 : 0; }); if (t.endsWith("!")) a[""] = 1; });
+  return s;
+}
 async function read(): Promise<Saved> {
   try {
     const c = (await cookies()).get(COOKIE)?.value;
-    if (c) return JSON.parse(inflateSync(Buffer.from(c, "base64url"), { maxOutputLength: 100_000 }).toString("utf8")) as Saved;
+    if (c) return unpack(c);
   } catch { /* a broken cookie is an empty record */ }
   return { w: {}, l: {} };
 }
 async function write(s: Saved) {
-  (await cookies()).set(COOKIE, deflateSync(JSON.stringify(s)).toString("base64url"), { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 86_400 });
+  (await cookies()).set(COOKIE, pack(s), { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 86_400 });
 }
 const word = (id: string, [box, dueDay, misses]: Saved["w"][string]): WordState => ({ id, box, dueDay, misses });
 

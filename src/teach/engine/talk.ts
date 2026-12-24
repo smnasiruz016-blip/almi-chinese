@@ -46,8 +46,9 @@ export function buildTalk(cfg: TeachConfig, lesson: Lesson, ui: UiLang, weak: { 
   const lang = UI_LANGS.includes(ui) ? ui : "en";
   const system = [
     `You are a patient ${cfg.languageName} teacher in a short spoken-style role play with a ${lesson.level} learner.`,
-    `Role: ${lesson.talk.role}. Stay in the scene. Use only ${lesson.level} language; prefer the lesson's words and grammar.`,
+    `Role: ${lesson.talk.role.replace(/\.$/, "")}. Stay in the scene, unless the role itself tells you to step out of it. Use only ${lesson.level} language; prefer the lesson's words and grammar.`,
     `"say": your next line in ${cfg.languageName}, 1 or 2 short sentences, ending with something the learner can answer.`,
+    `Never give medical, legal or money advice, in any scene. When the role or this rule makes you step out of the scene, say it plainly in "meaning", in full, and keep "say" to one short kind line.`,
     cfg.readingName ? `"reading": ${cfg.readingName} for that line.` : `"reading": an empty string.`,
     `"meaning" and every "why" are in ${EXPLAIN_IN[lang]}. Write nothing to the learner in any other explanation language.`,
     `"corrections": the learner's real mistakes in their LAST message, at most 3, most important first; empty when it was right. "said" = their words, "better" = the correct form, "why" = one short reason. Never invent a mistake and never correct style.`,

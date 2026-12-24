@@ -10,9 +10,27 @@ import { SITE_URL } from "@/lib/site";
 // string and nothing fails. It must equal the tag the owner registers for THIS product in almi-billing-router.
 const ROUTER_PRODUCT_TAG = "almi-chinese";
 
-/** Is this event ours? All products share one Stripe account. Reads the tag where the router reads it: on the session or subscription,
- *  or on an invoice's subscription. No tag means not ours: every AlmiChinese checkout sets it. */
+// AlmiChinese's own product and its USD 15/month price in the shared Stripe account (made by the owner, 23 Dec 2026). Not secrets.
+export const OWN_PRODUCT_ID = "prod_VriE7OXl3RskGm";
+export const OWN_PRICE_ID = "price_1UpyoNQ5pPhPaj6VJKQNtLkK";
+
+type PriceRef = { id?: string; product?: string | { id: string } | null } | null;
+/** The product is accepted beside the price, so a later price of AlmiChinese works without a code change. */
+const isOwnPrice = (p: PriceRef | undefined) => !!p && (p.id === OWN_PRICE_ID || (typeof p.product === "string" ? p.product : p.product?.id) === OWN_PRODUCT_ID);
+export const isOwnSubscription = (s: { items?: { data?: { price?: PriceRef }[] } }) => !!s.items?.data?.some((i) => isOwnPrice(i.price));
+type InvoiceLine = { price?: PriceRef; plan?: PriceRef; pricing?: { price_details?: { price?: string; product?: string } | null } | null };
+const isOwnLine = (l: InvoiceLine) => isOwnPrice(l.price) || isOwnPrice(l.plan) || isOwnPrice({ id: l.pricing?.price_details?.price, product: l.pricing?.price_details?.product });
+
+/** Is this event ours? All products share one Stripe account. It must carry our tag, where the router reads it (on the session or
+ *  subscription, or on an invoice's subscription), AND, for a subscription or an invoice, our price or product. A checkout session carries
+ *  no price: the webhook reads its subscription and checks that (isOwnSubscription) before it changes an account. */
 export function isOwnEvent(event: Stripe.Event): boolean {
+  const o = event.data.object as unknown as { items?: { data?: { price?: PriceRef }[] }; lines?: { data?: InvoiceLine[] } };
+  if (event.type.startsWith("customer.subscription.") && !isOwnSubscription(o)) return false;
+  if (event.type.startsWith("invoice.") && !o.lines?.data?.some(isOwnLine)) return false;
+  return hasOwnTag(event);
+}
+function hasOwnTag(event: Stripe.Event): boolean {
   type Meta = { metadata?: Record<string, string> | null } | null;
   const o = event.data.object as unknown as { metadata?: Record<string, string> | null; subscription_details?: Meta; parent?: { subscription_details?: Meta } | null };
   return (o.metadata?.product ?? o.parent?.subscription_details?.metadata?.product ?? o.subscription_details?.metadata?.product) === ROUTER_PRODUCT_TAG;
@@ -97,7 +115,7 @@ export async function createCheckoutSession(input: {
     customer: customerId,
     line_items: [{ price: input.priceId, quantity: 1 }],
     subscription_data: {
-      ...trialForNewCheckout(), // RR-397: Stripe is told nothing about a trial; $12 is charged at checkout, then monthly
+      ...trialForNewCheckout(), // RR-397: Stripe is told nothing about a trial; $15 is charged at checkout, then monthly
       metadata: { userId: input.userId, plan: planLabel, product: ROUTER_PRODUCT_TAG },
     },
     metadata: { userId: input.userId, plan: planLabel, product: ROUTER_PRODUCT_TAG },

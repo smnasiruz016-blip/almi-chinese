@@ -6,6 +6,7 @@
 #   3. Only for 的 and 呢: Chinese has no word read "dè" or "nè", so step 1 has nothing right to choose and picks 大 / 那. For these two the
 #      consonant must match in step 1 and the VOWEL is measured: its first resonance must lie nearer to 个 热 课 than to 那 大 他,
 #      in the same voice at the same speed.
+# 们 is a suffix, never written alone, so scoring it against single words does not work: near-choice.py judges it.
 # A clip that passes is marked in ear-check.json with "by" and the evidence. Nobody has listened to it; the report says so.
 #
 #   python scripts/audio/one-syllable.py --jobs J --renders R --report E --sounds pack2026/hsk30_vocab_index.json [--part 1/3]
@@ -27,6 +28,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 LEAD, LEAD_VOICE, SR = "请跟我读这个字。", "zh-CN-XiaoxiaoNeural", 16000
+ALSO = {"谁": {"shui"}}  # a second standard reading that the list does not give (shéi, shuí); never used to pass 谁 itself
 NO_NEIGHBOUR = {"的": "d", "呢": "n"}
 MARKS = {"\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4}
 
@@ -43,14 +45,19 @@ def load(path, rate=SR):
     return np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
 
 
+def trim(x):
+    """without the quiet at both ends; a clip and the recordings it is compared with are always trimmed alike"""
+    loud = np.where(np.abs(x) > 0.004)[0]
+    return x[loud[0]:loud[-1]]
+
+
 def speak(text, voice, rate="+0%"):
     import edge_tts
     p = pathlib.Path(tempfile.gettempdir()) / f"one-syllable-{abs(hash((text, voice, rate)))}.mp3"
     asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(str(p)))
     x = load(p)
     p.unlink()
-    loud = np.where(np.abs(x) > 0.004)[0]
-    return x[loud[0]:loud[-1]]
+    return trim(x)
 
 
 def pitch(x):
@@ -129,7 +136,7 @@ def judge(ear, x, word, reading, sound, voice, rate, refs, after_third=False):
     syl, tone = syllable(reading)
     top = ear.best(x)[:3]
     good, shape = tone_ok(x, tone, after_third)
-    heard = {syllable(p)[0] for p in sound[top[0]]}
+    heard = {syllable(p)[0] for p in sound[top[0]]} | (ALSO.get(top[0], set()) if word != top[0] else set())
     ev = f"best of {len(ear.words)} words: {' '.join(top)}; tone {tone or 'neutral'}: {shape}"
     if syl in heard:
         return good, "syllable chosen, tone measured", ev
@@ -176,7 +183,7 @@ def main():
     jobs = [j for j in read(a.jobs)["jobs"] if j["lines"][0].get("reading")]
     if a.red:
         by = {j["lines"][0]["zh"]: j for j in jobs}
-        clip = lambda z: load(renders[by[z]["id"]]["pieces"][0])
+        clip = lambda z: trim(load(renders[by[z]["id"]]["pieces"][0]))
         x = clip("口")
         faults = {"口 judged as 狗": judge(ear, x, "狗", "gǒu", sound, "", "", refs)[0], "口 cut after 40%": judge(ear, x[: int(len(x) * 0.4)], "口", "kǒu", sound, "", "", refs)[0], "口 with a falling tone wanted": judge(ear, x, "口", "kòu", sound, "", "", refs)[0]}
         good = judge(ear, x, "口", "kǒu", sound, "", "", refs)[0]
@@ -185,10 +192,10 @@ def main():
         print(f"ONE SYLLABLE --red: {'planted faults caught, and the good clip passes' if good and not any(faults.values()) else 'FAIL'}")
         sys.exit(0 if good and not any(faults.values()) else 1)
     n, of = map(int, a.part.split("/"))
-    todo, out = [j for j in jobs if not report["clips"][j["id"]]["pass"]][n - 1:: of], {}
+    todo, out = [j for j in jobs if not report["clips"][j["id"]]["pass"] and j["lines"][0]["zh"] != "们"][n - 1:: of], {}
     for j in todo:
         l = j["lines"][0]
-        ok, how, ev = judge(ear, load(renders[j["id"]]["pieces"][0]), l["zh"], l["reading"], sound, l["voice"], l.get("rate", "+0%"), refs, bool(l.get("from")))
+        ok, how, ev = judge(ear, trim(load(renders[j["id"]]["pieces"][0])), l["zh"], l["reading"], sound, l["voice"], l.get("rate", "+0%"), refs, bool(l.get("from")))
         out[j["id"]] = {"pass": bool(ok), "evidence": ev, **({"by": how} if ok else {})}
         print(f"{'PASS' if ok else 'FAIL'} {l['zh']} {l['reading']} · {ev}", flush=True)
     (parts / f"one-syllable-part-{n}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")

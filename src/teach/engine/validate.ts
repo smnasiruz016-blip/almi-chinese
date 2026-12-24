@@ -66,7 +66,7 @@ export function validateTeach(b: TeachBundle, cfg: TeachConfig, opts: { needAudi
   // a placement whose keys sit mostly in one place can be passed by guessing it
   for (const l of levels) { const ks = b.placement.filter((i) => i.level === l).map((i) => i.correct); if (ks.length > 1 && new Set(ks).size < 2) bad(`placement ${l}: every key is at the same place`); }
 
-  const orders = new Set<string>(), taught = new Set<string>();
+  const orders = new Set<string>(), taught = new Set<string>(), before = new Set<string>();
   const sorted = [...b.lessons].sort((x, y) => CEFR.indexOf(x.level) - CEFR.indexOf(y.level) || x.order - y.order);
   for (const l of sorted) {
     const w = `lesson ${l.id}`; uniq(l.id, w); if (/ü/.test(l.id)) bad(`${w}: a lesson id is part of its web address, so no ü`);
@@ -85,11 +85,13 @@ export function validateTeach(b: TeachBundle, cfg: TeachConfig, opts: { needAudi
     (l.exercises ?? []).forEach((e) => {
       const y = `${w} exercise ${e.id}`; uniq(e.id, w); explain(e.prompt, `${y}.prompt`); explain(e.why, `${y}.why`); if (e.show) target(e.show, l.level, `${y}.show`, false); if (e.hear) { if (!e.hear.length) bad(`${y}: nothing to hear`); e.hear.forEach((t, i) => { target(t, l.level, `${y}.hear[${i}]`, true); voice(t.voice, `${y}.hear[${i}]`); }); }
       if (!e.tests?.length) bad(`${y}: tests nothing`); (e.tests ?? []).forEach((t) => { if (!taught.has(t)) bad(`${y}: tests "${t}", not taught in this lesson or before`); });
+      if (l.kind === "review" ? !e.back?.length || new Set(e.back).size !== e.back.length || e.back.some((id) => !before.has(id)) : e.back) bad(`${y}: ${l.kind === "review" ? "a review question must name the earlier lessons that taught it" : "only a review question sends the learner back"}`);
       if (e.type === "CHOICE") choice(e.options, e.correct, l.level, y, 2);
       else if (e.type === "ORDER") { const n = e.pieces?.length ?? 0; (e.pieces ?? []).forEach((t, i) => target(t, l.level, `${y}.pieces[${i}]`, false)); if (n < 2 || e.order?.length !== n || [...e.order].sort((p, q) => p - q).some((v, i) => v !== i)) bad(`${y}: order must use every piece once`); else if (e.order.every((v, i) => v === i)) bad(`${y}: pieces are shown already in order`); }
       else if (e.type === "FILL") { if (!e.accepted?.length || e.accepted.some((s) => typeof s !== "string" || !s.trim())) bad(`${y}: accepted answers missing`); }
       else bad(`${y}: unknown type`);
     });
+    if (l.kind !== "review") before.add(l.id);
   }
   return errs;
 }

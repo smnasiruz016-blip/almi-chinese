@@ -18,13 +18,13 @@ const t = async (name: string, fn: () => unknown | Promise<unknown>) => {
     await t(`${kind}: inside the 48 hours, not used yet: "1 free AI check in your 48 hours"`, () => {
       assert.deepEqual(aiBadge({ paid: false, tasteActive: true, kind, used: 0 }), { label: "1 free AI check in your 48 hours", tone: "free" });
     });
-    await t(`${kind}: inside the 48 hours, once used: "Used · Unlock for $12/month"`, () => {
-      assert.deepEqual(aiBadge({ paid: false, tasteActive: true, kind, used: 1 }), { label: "Used · Unlock for $12/month", tone: "used" });
-      assert.equal(aiBadge({ paid: false, tasteActive: true, kind, used: 3 })?.label, "Used · Unlock for $12/month");
+    await t(`${kind}: inside the 48 hours, once used: "Used · Unlock for $15/month"`, () => {
+      assert.deepEqual(aiBadge({ paid: false, tasteActive: true, kind, used: 1 }), { label: "Used · Unlock for $15/month", tone: "used" });
+      assert.equal(aiBadge({ paid: false, tasteActive: true, kind, used: 3 })?.label, "Used · Unlock for $15/month");
     });
-    await t(`${kind}: after the 48 hours: "Unlock for $12/month"`, () => {
-      assert.deepEqual(aiBadge({ paid: false, tasteActive: false, kind, used: 0 }), { label: "Unlock for $12/month", tone: "locked" });
-      assert.deepEqual(aiBadge({ paid: false, tasteActive: false, kind, used: 1 }), { label: "Unlock for $12/month", tone: "locked" });
+    await t(`${kind}: after the 48 hours: "Unlock for $15/month"`, () => {
+      assert.deepEqual(aiBadge({ paid: false, tasteActive: false, kind, used: 0 }), { label: "Unlock for $15/month", tone: "locked" });
+      assert.deepEqual(aiBadge({ paid: false, tasteActive: false, kind, used: 1 }), { label: "Unlock for $15/month", tone: "locked" });
     });
     await t(`${kind}: a paying user sees no badge`, () => {
       assert.equal(aiBadge({ paid: true, tasteActive: false, kind, used: 0 }), null);

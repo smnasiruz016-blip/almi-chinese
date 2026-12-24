@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { hasPracticeAccess, lockedCopy } from "@/lib/billing/free-access";
 import { hasPaidAccess } from "@/lib/billing/plans";
 import { talk, teacherReady } from "@/lib/teach/ai";
-import { LESSONS, TEACH, clientPlacement, labelOf, lessonById } from "@/lib/teach/product";
+import { LESSONS, TEACH, backTo, clientPlacement, labelOf, lessonById } from "@/lib/teach/product";
 import { teachUser } from "@/lib/teach/guest";
 import { isCefr, isReviewWord, isUi, lessonStates, profileOf, recordExercise, recordResults, saveProfile, wordStates } from "@/lib/teach/store";
 import { markExercise } from "@/teach/engine/mark";
@@ -68,7 +68,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
       await recordResults(user.id, e.tests.map((id) => ({ id, right })));
       const p = await recordExercise(user.id, lesson, e.id, right);
       const answer = e.type === "CHOICE" ? e.options[e.correct] : { text: e.type === "ORDER" ? e.order.map((i) => e.pieces[i].text).join("") : e.accepted[0] };
-      return yes({ right, answer, heard: e.hear ?? null, why: e.why, done: p.done });
+      return yes({ right, answer, heard: e.hear ?? null, why: e.why, back: right ? [] : backTo(e), done: p.done });
     }
 
     // talk

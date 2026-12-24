@@ -7,9 +7,9 @@ import { BTN, BTN2, CARD, Choices, Listen, Opt, Say, T, post, type TargetStyle }
 import { STRINGS } from "./strings";
 
 export type ExerciseForCard = { id: string; type: "CHOICE" | "ORDER" | "FILL"; prompt: Explain; show?: Target; /** clip addresses: the text comes only with the answer */ hear?: string[]; options?: Option[]; pieces?: Target[] };
-type Marked = { right: boolean; answer: Option; heard: Target[] | null; why: Explain; done: boolean };
+type Marked = { right: boolean; answer: Option; heard: Target[] | null; why: Explain; /** missed in a review lesson: the lessons that teach it */ back?: { id: string; title: Explain }[]; done: boolean };
 
-export function ExerciseCard({ lessonId, e, ui, tc, onNext }: { lessonId: string; e: ExerciseForCard; ui: UiLang; tc: TargetStyle; onNext: () => void }) {
+export function ExerciseCard({ lessonId, e, ui, tc, home, onNext }: { lessonId: string; e: ExerciseForCard; ui: UiLang; tc: TargetStyle; home: string; onNext: () => void }) {
   const s = STRINGS[ui];
   const [pick, setPick] = useState<number | null | undefined>(undefined), [order, setOrder] = useState<number[]>([]), [text, setText] = useState("");
   const [busy, setBusy] = useState(false), [bad, setBad] = useState(false), [m, setM] = useState<Marked | null>(null);
@@ -50,6 +50,7 @@ export function ExerciseCard({ lessonId, e, ui, tc, onNext }: { lessonId: string
             {!m.right ? <div className="text-almi-ink"><span>{s.answerIs}</span> <Opt o={m.answer} tc={tc} ui={ui} /></div> : null}
             {m.heard ? <div className="text-almi-ink"><span>{s.youHeard}</span>{m.heard.map((t, i) => <T key={i} t={t} tc={tc} ui={ui} />)}</div> : null}
             <p className="text-almi-text"><Say e={m.why} ui={ui} tc={tc} /></p>
+            {m.back?.length ? <div className="mt-2 rounded-xl bg-almi-bg-peach px-3 py-2 text-almi-ink"><p>{s.missed}</p>{m.back.map((l) => <p key={l.id}><a href={`${home}/${l.id}`} className="inline-flex min-h-[44px] items-center font-semibold underline"><Say e={l.title} ui={ui} tc={tc} /></a></p>)}</div> : null}
           </div>
         ) : bad ? <p className="text-almi-coral-deep">{s.tryAgain}</p> : null}
       </div>

@@ -4,8 +4,8 @@
  *
  *   paid (subscriber, comp, owner)          no badge
  *   inside the free 48 hours, not used yet  "1 free AI check in your 48 hours"
- *   inside the free 48 hours, used          "Used · Unlock for $12/month"
- *   after the 48 hours (or none to give)    "Unlock for $12/month"
+ *   inside the free 48 hours, used          "Used · Unlock for $15/month"
+ *   after the 48 hours (or none to give)    "Unlock for $15/month"
  *
  * Pure: the page passes hasPaidAccess(), isTasteActive() and the used count (the same ledger count the AI route uses).
  */

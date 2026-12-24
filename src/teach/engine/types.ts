@@ -40,6 +40,8 @@ export type Exercise = {
   /** Listening: the learner hears these lines; their text is shown only after the answer. */
   hear?: Line[];
   why: Explain;
+  /** Review lessons only, written by the importer: the lessons that taught this, where a learner who misses it is sent back to. */
+  back?: string[];
 } & (
   | { type: "CHOICE"; options: Option[]; correct: number }
   | { type: "ORDER"; pieces: Target[]; order: number[] }
@@ -129,4 +131,5 @@ export interface TeachConfig {
 
 /** What the learner's record holds for the path. */
 export interface WordState { id: string; box: number; dueDay: number; misses: number }
-export interface LessonState { lessonId: string; done: boolean; right: number; total: number }
+/** `wrong`: the exercises whose last answer was wrong. */
+export interface LessonState { lessonId: string; done: boolean; right: number; total: number; wrong?: string[] }

@@ -46,17 +46,23 @@ def duration(path):
     return int(h) * 3600 + int(mi) * 60 + float(s)
 
 
-async def synth(text, voice, path, rate="+0%"):
+async def synth(text, voice, path, rate="+0%", pitch="+0Hz"):
     last = None
     for _ in range(20):
         try:
-            await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate).save(str(path)), timeout=60)
+            await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path)), timeout=60)
             if path.stat().st_size > 0:
                 return
         except Exception as e:  # edge-tts drops connections now and then; short retries get through
             last = e
         await asyncio.sleep(1.5)
     raise SystemExit(f"edge-tts failed for {voice}: {last}")
+
+
+def trim(mp3, wav):
+    """silence off both ends, but 80 ms stay: a soft consonant (the j of 觉) begins below the threshold and would be cut off"""
+    end = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08"
+    ff(["-i", str(mp3), "-ar", "24000", "-ac", "1", "-af", f"{end},areverse,{end},areverse", str(wav)])
 
 
 def last_syllable(path):
@@ -86,9 +92,9 @@ async def render(job, out_dir, pieces_dir):
         if line["voice"] not in ALLOWED:
             raise SystemExit(f"{job['id']}: voice {line['voice']} is not one of the free zh-CN voices")
         mp3 = pdir / f"{k:02d}.mp3"
-        await synth(line.get("from", line["zh"]), line["voice"], mp3, line.get("rate", "+0%"))
+        await synth(line.get("from", line["zh"]), line["voice"], mp3, line.get("rate", "+0%"), line.get("pitch", "+0Hz"))
         wav = pdir / f"{k:02d}.wav"
-        ff(["-i", str(mp3), "-ar", "24000", "-ac", "1", "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse", str(wav)])
+        trim(mp3, wav)
         if line.get("from"):  # this one syllable, cut out of a phrase
             last_syllable(wav)
         wavs.append(wav)

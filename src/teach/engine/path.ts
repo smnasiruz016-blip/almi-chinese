@@ -1,5 +1,6 @@
 // THE LESSON PATH · what to do next. Order of work: (1) review the words that are due when enough of them wait, (2) go back to a
 // finished lesson whose grammar or words the learner keeps getting wrong, (3) the next new lesson at the learner's level and above.
+// A question missed in a review lesson sends the learner back at once to the lesson that taught it.
 // Mistakes come from exercises, reviews AND the AI conversation, so a mistake made in conversation changes the next lesson.
 import { CEFR, type Cefr, type Exercise, type Lesson, type LessonState, type WordState } from "./types";
 
@@ -13,7 +14,7 @@ export const idsOf = (l: Lesson) => [...l.words.map((w) => w.id), ...l.grammar.m
 
 export type Next =
   | { kind: "REVIEW"; words: string[] }
-  | { kind: "AGAIN"; lesson: Lesson; focus: string[] }
+  | { kind: "AGAIN"; lesson: Lesson; focus: string[]; /** true: missed in a review lesson */ missed?: boolean }
   | { kind: "LESSON"; lesson: Lesson; focus: string[] }
   | { kind: "FINISHED" };
 
@@ -37,6 +38,21 @@ export function warmUp(all: Lesson[], current: Lesson, lessons: LessonState[], w
   return out;
 }
 
+/** The first lesson to go back to after a review lesson: a question there was missed and what it tests is still not known. Answering
+ *  that right, in the lesson or in the review, takes the miss off, so the learner is not kept there. */
+export function backFromReview(all: Lesson[], lessons: LessonState[], words: WordState[]): { lesson: Lesson; focus: string[] } | null {
+  const missed = new Set(words.filter((w) => w.misses > 0).map((w) => w.id));
+  for (const r of [...all].sort(byPath)) {
+    if (r.kind !== "review") continue;
+    const wrong = lessons.find((l) => l.lessonId === r.id)?.wrong ?? [];
+    for (const e of r.exercises) {
+      const lesson = wrong.includes(e.id) ? all.find((l) => l.id === e.back?.[0]) : undefined, focus = e.tests.filter((id) => missed.has(id));
+      if (lesson && focus.length) return { lesson, focus };
+    }
+  }
+  return null;
+}
+
 /** A learner may open any lesson already done, and new ones only in order from their starting level. */
 export function isOpen(all: Lesson[], start: Cefr, lessons: LessonState[], lesson: Lesson): boolean {
   const done = new Set(lessons.filter((l) => l.done).map((l) => l.lessonId));
@@ -50,6 +66,8 @@ export function nextStep(all: Lesson[], start: Cefr, lessons: LessonState[], wor
   const due = dueWords(words, today).filter((id) => isWord.has(id)), weak = weakIds(words), done = new Set(lessons.filter((l) => l.done).map((l) => l.lessonId));
   if (due.length >= REVIEW_FIRST_AT) return { kind: "REVIEW", words: due };
   const path = lessonsFrom(all, start);
+  const back = backFromReview(all, lessons, words);
+  if (back) return { kind: "AGAIN", ...back, missed: true };
   // a grammar point that stays weak sends the learner back to the finished lesson that teaches it
   const again = [...all].sort(byPath).filter((l) => done.has(l.id)).map((l) => ({ l, focus: l.grammar.map((g) => g.id).filter((id) => weak.includes(id)) })).find((x) => x.focus.length);
   if (again) return { kind: "AGAIN", lesson: again.l, focus: again.focus };
