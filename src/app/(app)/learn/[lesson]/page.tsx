@@ -18,7 +18,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lesson:
   const user = await requireTeachUser();
   if (!hasPracticeAccess(user)) redirect("/learn");
   const [p, done, words] = await Promise.all([profileOf(user.id), lessonStates(user.id), wordStates(user.id)]);
-  if (!isOpen(LESSONS.lessons, p.start ?? "A1", done, lesson)) redirect("/learn");
+  if (!isOpen(LESSONS.lessons, p.start ?? "A1", done, lesson, p.above)) redirect("/learn");
   const warm = warmUp(LESSONS.lessons, lesson, done, words);
   const weak = [...new Set(warm.flatMap((w) => w.exercise.tests))].filter((id) => words.some((x) => x.id === id && x.misses > 1));
   const state: TalkState["state"] = !hasPaidAccess(user) ? "PRO" : !teacherReady() ? "NO_AI" : "OPEN";

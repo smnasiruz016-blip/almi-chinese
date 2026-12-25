@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { hasPracticeAccess, lockedCopy } from "@/lib/billing/free-access";
 import { hasPaidAccess } from "@/lib/billing/plans";
 import { talk, teacherReady } from "@/lib/teach/ai";
-import { LESSONS, TEACH, backTo, clientPlacement, labelOf, lessonById } from "@/lib/teach/product";
+import { LESSONS, REVIEW_ID, TEACH, backTo, clientPlacement, labelOf, lessonById } from "@/lib/teach/product";
 import { teachUser } from "@/lib/teach/guest";
 import { isCefr, isReviewWord, isUi, lessonStates, profileOf, recordExercise, recordResults, saveProfile, wordStates } from "@/lib/teach/store";
 import { markExercise } from "@/teach/engine/mark";
@@ -44,7 +44,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
       if (!s.done) return yes({ done: false, level: TEACH.placementLevelName(s.level), items: s.items.map(clientPlacement) });
       const start = TEACH.startAfter(s.passed);
       await saveProfile(user.id, { startLevel: start ?? placedCode(s.passed), placedBy: "TEST" });
-      return yes({ done: true, message: policy.results[s.passed], offer: start ? null : policy.offerReview, right: s.right, asked: s.asked });
+      return yes({ done: true, message: policy.results[s.passed], offer: start || !REVIEW_ID ? null : { text: policy.offerReview, id: REVIEW_ID }, right: s.right, asked: s.asked });
     }
 
     // everything below is practice: paid, or the free 48 hours
@@ -92,5 +92,5 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
 
 async function mayOpen(userId: string, lesson: Lesson): Promise<boolean> {
   const [p, done] = await Promise.all([profileOf(userId), lessonStates(userId)]);
-  return isOpen(LESSONS.lessons, p.start ?? "A1", done, lesson);
+  return isOpen(LESSONS.lessons, p.start ?? "A1", done, lesson, p.above);
 }

@@ -5,6 +5,7 @@
 // HSK 7-9 short answers) are self-rated, or get AI feedback (/api/hsk/grade) within the account's access.
 import { useState } from "react";
 import type { ClientItem } from "@/lib/hsk/bundle";
+import { DAILY_MARKS } from "@/lib/hsk/mark-cap";
 import type { Zh as ZhText } from "@/lib/hsk/types";
 import { Zh } from "./Zh";
 
@@ -276,6 +277,7 @@ function OneItem({ item }: { item: ClientItem }) {
               Get AI feedback
             </button>
           )}
+          <p className="text-sm text-almi-text-muted">AI marking: up to {DAILY_MARKS} answers a day.</p>
           {reveal.aiNote ? <p className="text-sm text-almi-text">{reveal.aiNote}</p> : null}
         </div>
       ) : null}

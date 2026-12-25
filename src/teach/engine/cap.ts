@@ -20,6 +20,11 @@ export const ceilingUnits = (r: Rates, inputBytes: number, maxTokens: number) =>
 
 export const utcDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
+/** One daily allowance. `kind` gives it a row of its own beside the conversation's row, so one never uses up the other. */
+export type DailyCap = { turns: number; units: number; kind?: string };
+export const TALK_CAP: DailyCap = { turns: DAILY_TURNS, units: DAILY_UNITS };
+export const capDay = (ms: number, cap: DailyCap) => (cap.kind ? `${utcDay(ms)}#${cap.kind}` : utcDay(ms));
+
 export type Left = { turns: number; units: number };
 export interface CapStore {
   /** One atomic step: add 1 turn and `units` to today's row ONLY IF both stay inside the caps. false = refused, nothing changed. */
@@ -34,14 +39,14 @@ export type Capped<T> = { ok: true; value: T | null; left: number } | { ok: fals
 
 /** Run one AI call under the cap. `call` returns its real cost, or realUnits null when the cost is unknown (a timeout): then the
  *  whole reservation is kept, because the provider may have charged for it. */
-export async function underCap<T>(store: CapStore, userId: string, now: number, units: number, call: () => Promise<Outcome<T>>): Promise<Capped<T>> {
-  const day = utcDay(now);
-  if (units > DAILY_UNITS || !(await store.reserve(userId, day, units, DAILY_TURNS, DAILY_UNITS))) return { ok: false, reason: "CAP" };
+export async function underCap<T>(store: CapStore, userId: string, now: number, units: number, call: () => Promise<Outcome<T>>, cap: DailyCap = TALK_CAP): Promise<Capped<T>> {
+  const day = capDay(now, cap);
+  if (units > cap.units || !(await store.reserve(userId, day, units, cap.turns, cap.units))) return { ok: false, reason: "CAP" };
   let out: Outcome<T> = { value: null, realUnits: null };
   try { out = await call(); } finally {
     const real = out.realUnits === null ? units : Math.min(Math.max(0, Math.ceil(out.realUnits)), units);
     await store.settle(userId, day, units, real, out.value === null && real === 0);
   }
   const u = await store.used(userId, day);
-  return { ok: true, value: out.value, left: Math.max(0, DAILY_TURNS - u.turns) };
+  return { ok: true, value: out.value, left: Math.max(0, cap.turns - u.turns) };
 }

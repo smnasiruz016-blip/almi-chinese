@@ -13,7 +13,7 @@ export type PlanKey = "FREE" | "PRO_MONTHLY" | "PRO_YEARLY";
 export type PlanConfig = {
   /** Practice attempts per month — Infinity = unlimited. */
   attemptsPerMonth: number;
-  /** AI-evaluated productive tasks per month — Infinity = unlimited. */
+  /** AI-evaluated productive tasks per month — Infinity = no MONTHLY limit. The limit is DAILY: src/lib/hsk/mark-cap.ts. */
   aiEvaluationsPerMonth: number;
   /** Access to all DET task types vs. a limited preview. */
   allTasks: boolean;

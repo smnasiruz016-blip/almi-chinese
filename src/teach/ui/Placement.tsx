@@ -2,13 +2,13 @@
 
 // The placement test: one question at a time, one level at a time. The server holds the keys and decides when to stop.
 import { useEffect, useState } from "react";
-import { FIRST, type Explain, type Option, type Target, type UiLang } from "../engine/types";
+import { type Explain, type Option, type Target, type UiLang } from "../engine/types";
 import { BTN, BTN2, CARD, Choices, Said, Say, T, post, useFocusOn, type TargetStyle } from "./parts";
 import { STRINGS } from "./strings";
 
 type Item = { id: string; prompt: Explain; show?: Target; options: Option[] };
-/** `offer`: the learner is above the lessons there are; this button takes them to the first ones all the same. */
-type Result = { message: Explain; offer: Explain | null; right: number; asked: number };
+/** `offer`: the learner is above the lessons there are; this link opens the review for them. */
+type Result = { message: Explain; offer: { text: Explain; id: string } | null; right: number; asked: number };
 
 export function Placement({ ui, tc, home }: { ui: UiLang; tc: TargetStyle; home: string }) {
   const s = STRINGS[ui];
@@ -26,7 +26,6 @@ export function Placement({ ui, tc, home }: { ui: UiLang; tc: TargetStyle; home:
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { void ask([]); }, []);
 
-  const review = async () => { setBusy(true); const r = await post("profile", { start: FIRST }); setBad(!r.ok); if (r.ok) window.location.assign(home); else setBusy(false); };
 
   const next = () => {
     if (!item || pick === undefined) return;
@@ -41,7 +40,7 @@ export function Placement({ ui, tc, home }: { ui: UiLang; tc: TargetStyle; home:
         <div className={CARD}>
           <h2 ref={head} tabIndex={-1} className="text-xl font-semibold text-almi-ink"><Say e={end.message} ui={ui} tc={tc} /></h2>
           <p className="mt-1 text-almi-text"><bdi dir="ltr">{end.right} / {end.asked}</bdi> {s.rightOf}</p>
-          {end.offer ? <div className="mt-4 flex flex-wrap gap-3"><button type="button" className={BTN} disabled={busy} onClick={() => void review()}>{end.offer[ui]}</button><a href={home} className={BTN2}>{s.begin}</a></div>
+          {end.offer ? <div className="mt-4 flex flex-wrap gap-3"><a href={`${home}/${end.offer.id}`} className={BTN}>{end.offer.text[ui]}</a><a href={home} className={BTN2}>{s.begin}</a></div>
             : <a href={home} className={`${BTN} mt-4`}>{s.begin}</a>}
         </div>
       ) : item ? (

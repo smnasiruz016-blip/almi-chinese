@@ -13,6 +13,7 @@ import { isTasteActive, isTasteOver, tasteMayUseAi, TASTE_AI_LIMITS, type TasteA
 import { freeAiAllowedToday, FREE_AI_BUSY_MESSAGE } from "./free-ai-budget";
 import { claimFreeAi, releaseFreeAi } from "./free-ai-claim";
 import { TASTE_OVER_TITLE, UNLOCK_LABEL } from "./offer";
+import { DAILY_MARKS } from "@/lib/hsk/mark-cap";
 
 /** RR-399: the account's id is part of the access type, so the free use can be reserved for exactly this account. */
 type AccessUser = Parameters<typeof hasPaidAccess>[0] & TasteUser & { id: string };
@@ -56,7 +57,7 @@ export async function aiGate(user: AccessUser, kind: TasteAiKind, countUsed: () 
   // RR-399 A4: an unverified free account is refused here, before any count, claim or AI call.
   const verify = freeAiEmailRefusal(user);
   if (verify) return { ok: false, ...verify };
-  const usedLine = `Your free 48 hours include ${TASTE_AI_LIMITS[kind]} AI-scored ${KIND_WORD[kind]}, and you have used it. ${UNLOCK_LABEL} for unlimited AI feedback.`;
+  const usedLine = `Your free 48 hours include ${TASTE_AI_LIMITS[kind]} AI-scored ${KIND_WORD[kind]}, and you have used it. ${UNLOCK_LABEL} for AI marking of up to ${DAILY_MARKS} answers a day.`;
   const usedOfKind = await countUsed();
   if (usedOfKind >= TASTE_AI_LIMITS[kind]) return shut("USED", usedLine);
   const verdict = tasteMayUseAi({ user, kind, usedOfKind, budgetOk: await freeAiAllowedToday(now), now });
