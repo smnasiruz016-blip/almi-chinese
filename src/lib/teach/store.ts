@@ -13,9 +13,10 @@ export const isUi = (v: unknown): v is UiLang => (UI_LANGS as readonly unknown[]
 export const isCefr = (v: unknown): v is Cefr => (CEFR as readonly unknown[]).includes(v);
 export const today = () => dayNumber(Date.now());
 
-export async function profileOf(userId: string): Promise<{ ui: UiLang; start: Cefr | null; placed: number | null }> {
+export async function profileOf(userId: string): Promise<{ ui: UiLang; start: Cefr | null; placed: number | null; /** the test placed them above the lessons there are */ above: boolean }> {
   const p = isGuest(userId) ? await guest.profile() : await prisma.teachProfile.findUnique({ where: { userId_lang: { userId, lang } } });
-  return { ui: isUi(p?.uiLang) ? p.uiLang : "en", start: isCefr(p?.startLevel) ? p.startLevel : null, placed: placedFrom(p?.startLevel, LESSONS.placementPolicy) };
+  const placed = placedFrom(p?.startLevel, LESSONS.placementPolicy);
+  return { ui: isUi(p?.uiLang) ? p.uiLang : "en", start: isCefr(p?.startLevel) ? p.startLevel : null, placed, above: placed !== null && placed > 0 };
 }
 export async function saveProfile(userId: string, data: { uiLang?: UiLang; /** a lesson level, or placedCode() */ startLevel?: string; placedBy?: "TEST" | "CHOSEN" }) {
   if (isGuest(userId)) return guest.saveProfile(data);

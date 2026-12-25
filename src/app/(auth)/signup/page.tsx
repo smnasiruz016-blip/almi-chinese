@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LANGUAGES_LINE, LESSONS_LINE } from "@/lib/whats-inside";
 import { redirect } from "next/navigation";
 import { createHash, randomBytes } from "crypto";
 import { prisma } from "@/lib/prisma";
@@ -70,7 +71,7 @@ export default async function SignupPage({
     <div className="rounded-2xl border border-almi-bg-peach bg-almi-paper p-8 shadow-sm">
       <h1 className="text-2xl font-semibold text-almi-ink">Create your account</h1>
       <p className="mt-2 text-sm text-almi-text-muted">
-        Practise for HSK 3.0, from HSK 1 to the HSK 7-9 paper, with honest estimates and AI feedback.
+        {LESSONS_LINE}. {LANGUAGES_LINE}.
       </p>
 
       {error === "taken" && (

@@ -9,8 +9,8 @@ import { STRINGS } from "./strings";
 
 export type HomeProps = {
   ui: UiLang; start: Cefr | null; hasPlacement: boolean; home: string;
-  /** The learner was placed above the lessons there are: the pack's message and its offer. */
-  placed: { message: Explain; offer: Explain } | null;
+  /** The learner was placed above the lessons there are: the pack's message, and the review it offers (null: practice is locked). */
+  placed: { message: Explain; offer: { text: Explain; id: string } | null } | null;
   next: { kind: "REVIEW"; count: number } | { kind: "AGAIN" | "LESSON"; id: string; title: Explain; focus: Explain[]; missed?: boolean } | { kind: "FINISHED" } | null;
   due: number;
   lessons: { id: string; level: Cefr; levelName: string; title: Explain; done: boolean; open: boolean; right: number; total: number }[];
@@ -35,10 +35,10 @@ export function TeachHome(p: HomeProps) {
           {p.placed ? (
             <section className={CARD}>
               <p className="text-almi-ink">{say(p.placed.message, ui)}</p>
-              <button type="button" className={`${BTN} mt-3`} disabled={busy} onClick={() => void begin(FIRST)}>{say(p.placed.offer, ui)}</button>
+              {p.placed.offer ? <a href={`${home}/${p.placed.offer.id}`} className={`${BTN} mt-3`}>{say(p.placed.offer.text, ui)}</a> : null}
             </section>
           ) : null}
-          {p.start && p.next ? (
+          {p.next && (p.start || (p.placed && (p.next.kind === "REVIEW" || p.next.kind === "AGAIN"))) ? (
             <section className={CARD} aria-labelledby="teach-next">
               <h2 id="teach-next" className="text-xl font-semibold text-almi-ink">{s.nextStep}</h2>
               {p.next.kind === "REVIEW" ? <><p className="mt-1 text-almi-text">{s.reviewDue}: <bdi>{p.next.count}</bdi></p><a href={`${home}/review`} className={`${BTN} mt-3`}>{s.reviewNow}</a></>

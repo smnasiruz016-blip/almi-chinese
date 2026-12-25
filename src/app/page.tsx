@@ -6,13 +6,13 @@ import { TestimonialsSection } from "@/components/reviews/TestimonialsSection";
 import { HEADLINE, LEVEL_FACTS } from "@/lib/hsk/facts";
 import { LEVELS, SKILL_LABEL } from "@/lib/hsk/levels";
 import { COMING_LINE, PACK_IN, countFor } from "@/lib/hsk/bundle";
+import { COST_SIGNED_IN, COST_SIGNED_OUT, LANGUAGES_LINE, LESSONS_LINE, LESSON_COUNT, PLACEMENT_LINE, PLAN_LINES, PRICE_SIGNED_IN, QUALITY_LINE, TALK_LINE } from "@/lib/whats-inside";
 
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: { absolute: "AlmiChinese | HSK 3.0 Practice, Levels 1 to 6 and 7-9" },
-  description:
-    "Practice for HSK 3.0, the new HSK officially launched worldwide on 13 December 2026: HSK 1 to 6 and the HSK 7-9 paper. Exam facts from CTI's own site, with sources. Not affiliated with CTI.",
+  title: { absolute: "AlmiChinese | Learn Chinese for HSK 3.0, starting with HSK 1" },
+  description: `${LESSONS_LINE}. A placement test. ${LANGUAGES_LINE}. Facts about HSK 3.0, launched worldwide on 13 December 2026, from CTI's own site. Not affiliated with CTI.`,
   alternates: { canonical: "/" },
 };
 
@@ -20,23 +20,15 @@ export const metadata: Metadata = {
 const PROMISES = [
   { title: "HSK 3.0, not the old six-level HSK", detail: "HSK 1 to 6 as separate tests and HSK 7-9 as one paper, as CTI runs them now." },
   { title: "Facts with sources", detail: "Every number about the exam is read on CTI's own site and linked; what we could not confirm, we do not show." },
-  { title: "Simplified characters, pinyin on or off", detail: "Tone-marked pinyin you can show or hide with one switch, and stroke-order practice for writing characters." },
-  { title: "Estimates, never fake scores", detail: "Listening and reading are marked automatically; writing, speaking and translation get a model answer and AI feedback labelled an estimate." },
+  { title: "Simplified characters, pinyin on or off", detail: PACK_IN ? "Tone-marked pinyin you can show or hide with one switch, and stroke-order practice for writing characters." : "Every word and sentence of the lessons is in simplified characters, with tone-marked pinyin you can show or hide." },
+  { title: "Estimates, never fake scores", detail: PACK_IN ? "Listening and reading are marked automatically; writing, speaking and translation get a model answer and AI feedback labelled an estimate." : "Every lesson exercise is marked at once, with the reason. No result here is an HSK score." },
 ] as const;
 
-const PRICING_LINES = [
-  "Listening and reading practice, marked automatically",
-  "Writing, speaking and translation with model answers and AI feedback, always an estimate, never an HSK score",
-  "Character writing with stroke order",
-  "Flat $15/month with one-click cancellation inside your account",
-] as const;
+const INSIDE = [LESSONS_LINE, PLACEMENT_LINE, LANGUAGES_LINE, TALK_LINE];
 
 // RR-495 · what a signed-in learner sees instead of the "Try free for 48 hours" offer (their 48 hours started at sign-up).
 const COST_Q = "How much does AlmiChinese cost?";
-const PRICE_SIGNED_IN = "$15/month unlocks writing, speaking, translation and unlimited AI feedback. Cancel anytime.";
-const COST_SIGNED_IN =
-  "$15/month. Cancel anytime. Listening and reading practice are open to every account; writing, speaking and translation with unlimited AI feedback are part of the subscription.";
-const GO = { href: "/practice", label: "Go to your practice" };
+const GO = { href: "/learn", label: "Go to your lessons" };
 const CTA_BTN =
   "inline-flex min-h-[48px] items-center justify-center rounded-full bg-almi-coral px-7 py-3 text-base font-semibold text-almi-ink hover:bg-almi-coral-deep";
 const HERO_BTN = `${CTA_BTN} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-almi-coral/30`;
@@ -47,8 +39,8 @@ const FAQ = [
     a: `The new one, HSK 3.0. ${HEADLINE.launch.text} ${HEADLINE.framework.text}`,
   },
   {
-    q: "Which levels can I practise?",
-    a: "HSK 1, 2, 3, 4, 5 and 6, each its own test, and HSK 7-9, which is one paper rated Below HSK 7, HSK 7, HSK 8 or HSK 9.",
+    q: "Which levels can I learn now?",
+    a: `HSK 1: ${LESSON_COUNT} lessons with audio. The placement test tells you if you are at Level 1, 2 or 3. Lessons for the next levels are being written.${PACK_IN ? "" : " Practice questions in the form of the exam are being written too and are not open yet."}`,
   },
   {
     q: "Is speaking part of the test?",
@@ -56,7 +48,7 @@ const FAQ = [
   },
   {
     q: "Are these real HSK questions?",
-    a: "No. Every question, recording and model answer is original AlmiWorld material, written to match the published task types. Nothing is copied from real papers.",
+    a: "No. Every lesson, question and recording is original AlmiWorld material. Nothing is copied from real papers.",
   },
   {
     q: "Is my AlmiChinese result my HSK score?",
@@ -64,7 +56,7 @@ const FAQ = [
   },
   {
     q: COST_Q,
-    a: "Try free for 48 hours, no card. Then $15/month. Cancel anytime. Listening and reading practice are open to every account. In your free 48 hours you can also practise writing, speaking and translation, with 1 AI-checked writing and 1 AI-checked speaking answer; unlimited AI feedback is part of the subscription.",
+    a: COST_SIGNED_OUT,
   },
 ] as const;
 
@@ -84,19 +76,28 @@ export default function Home() {
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 z-0 h-96 w-96 rounded-full bg-almi-accent/20 blur-3xl" />
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
           <div className="min-w-0">
-            <p className="text-sm font-bold uppercase tracking-widest text-almi-accent-deep">AlmiChinese · HSK 3.0 practice</p>
+            <p className="text-sm font-bold uppercase tracking-widest text-almi-accent-deep">AlmiChinese · HSK 3.0</p>
             <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.08] text-almi-ink sm:text-5xl">
-              Prepare for the new HSK, <span className="text-almi-coral">level by level.</span>
+              Learn Chinese for the new HSK, <span className="text-almi-coral">starting with HSK 1.</span>
             </h1>
             <p className="mt-5 text-lg text-almi-text">
-              {HEADLINE.launch.text} AlmiChinese follows it: <strong>HSK 1 to 6</strong> and the one <strong>HSK 7-9</strong> paper, with
-              listening, reading, writing, speaking and translation where CTI tests them.
+              {HEADLINE.launch.text} Inside AlmiChinese now:
             </p>
-            {!PACK_IN ? <p className="mt-4 rounded-xl border border-almi-accent/40 bg-almi-accent/10 px-4 py-3 text-sm text-almi-ink">{COMING_LINE}</p> : null}
+            <ul className="mt-3 space-y-1 text-almi-ink">
+              {INSIDE.map((line) => (
+                <li key={line} className="flex items-start gap-2">
+                  <span aria-hidden className="flex-shrink-0 select-none font-bold text-almi-teal">✓</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-almi-text-muted">
+              {QUALITY_LINE}. {!PACK_IN ? <span>{COMING_LINE}</span> : null}
+            </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <BySignIn
                 signedOut={<Link href="/signup" className={HERO_BTN}>Try free for 48 hours</Link>}
-                signedIn={<Link href={GO.href} className={HERO_BTN}>Continue practising</Link>}
+                signedIn={<Link href={GO.href} className={HERO_BTN}>Continue learning</Link>}
               />
               <HeroAccountLink />
             </div>
@@ -116,14 +117,14 @@ export default function Home() {
                   <li key={l.level} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                     <Link href={`/hsk-3-0/${l.slug}`} className="font-semibold text-almi-ink hover:underline">{l.name}</Link>
                     <span className="text-almi-text-muted">
-                      {LEVEL_FACTS[l.level].totalItems} questions · {n ? `${n} to practise` : "practice coming"}
+                      {LEVEL_FACTS[l.level].totalItems} questions · {n ? `${n} to practise` : l.level === "HSK1" ? `${LESSON_COUNT} lessons` : "coming"}
                     </span>
                   </li>
                 );
               })}
             </ul>
             <p className="mt-4 text-xs text-almi-text-muted">
-              Question counts are CTI&apos;s own (<Link href="/hsk-3-0" className="underline">sources</Link>).
+              Question counts are those of CTI&apos;s own papers (<Link href="/hsk-3-0" className="underline">sources</Link>).
             </p>
           </div>
         </div>
@@ -151,7 +152,7 @@ export default function Home() {
       {/* Levels and skills */}
       <section className="px-6 py-16">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-center text-3xl font-semibold text-almi-ink">Start from your level</h2>
+          <h2 className="text-center text-3xl font-semibold text-almi-ink">What each level tests</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {LEVELS.map((l) => (
               <div key={l.level} className="min-w-0 rounded-2xl border border-almi-bg-peach bg-almi-paper p-6">
@@ -190,7 +191,7 @@ export default function Home() {
             <BySignIn signedOut="Try free for 48 hours, no card. Then $15/month. Cancel anytime." signedIn={PRICE_SIGNED_IN} />
           </p>
           <ul className="mx-auto mt-6 max-w-xl space-y-2 text-left text-sm text-almi-text">
-            {PRICING_LINES.map((line) => (
+            {PLAN_LINES.map((line) => (
               <li key={line} className="flex items-start gap-2">
                 <span aria-hidden className="mt-0.5 flex-shrink-0 select-none font-bold text-almi-teal">✓</span>
                 <span>{line}</span>
@@ -236,7 +237,7 @@ export default function Home() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-semibold text-almi-ink">Practise honestly. Walk in ready.</h2>
           <p className="mt-3 text-base text-almi-text">
-            HSK 3.0 practice at your level, honest estimates, 100% original material.{" "}
+            {LESSONS_LINE}, 100% original material.{" "}
             <BySignIn signedOut="Try free for 48 hours, no card. Then $15/month. Cancel anytime." signedIn={PRICE_SIGNED_IN} />
           </p>
           <div className="mt-8">

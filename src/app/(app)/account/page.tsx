@@ -1,6 +1,7 @@
 // Account page — plan, email status, the HSK level you are preparing for, and your practice so far.
 
 import Link from "next/link";
+import { COST_SIGNED_IN } from "@/lib/whats-inside";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -109,9 +110,7 @@ export default async function AccountPage({
         </div>
         {!proActive && (
           <p className="mt-3 text-sm text-almi-text-muted">
-            Listening and reading practice is open to every account. For the first 48 hours after sign-up (no card) you can
-            also practise writing, speaking and translation, with 1 AI-checked writing and 1 AI-checked speaking answer. Unlock for
-            $15/month for unlimited AI feedback; cancel anytime.
+            {COST_SIGNED_IN} Without a card you can use the lessons for the first 48 hours after sign-up.
           </p>
         )}
       </section>

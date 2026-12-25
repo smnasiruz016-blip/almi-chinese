@@ -2,6 +2,7 @@
 import { prisma } from "@/lib/prisma";
 import type { TasteAiKind } from "@/lib/billing/taste";
 import { LEVELS, SKILL_LABEL } from "./levels";
+import { MAX_ANSWER_CHARS } from "./mark-cap";
 import type { HskItem } from "./types";
 
 export type Band = "CLEAR" | "BORDERLINE" | "BELOW";
@@ -42,7 +43,7 @@ export function buildGradePrompt(item: HskItem, response: string): { system: str
     item.audio ? `Recording the learner heard: ${item.audio.lines.map((l) => l.zh).join(" ")}` : null,
     item.length ? `Length asked: ${item.length.minChars} to ${item.length.maxChars} characters.` : null,
     item.criteria?.length ? `Criteria:\n- ${item.criteria.join("\n- ")}` : null,
-    `\nLearner's answer:\n"""${response.slice(0, 6000)}"""`,
+    `\nLearner's answer:\n"""${response.slice(0, MAX_ANSWER_CHARS)}"""`,
   ].filter(Boolean).join("\n");
   return { system, user };
 }

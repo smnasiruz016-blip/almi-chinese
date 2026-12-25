@@ -4,22 +4,13 @@ import { getCurrentUser } from "@/lib/auth";
 import { isBillingEnabled } from "@/lib/billing/plans";
 // Family GlobalHeader + GlobalFooter come from the root layout.
 import { PricingCheckoutButton } from "./PricingCheckoutButton";
-import { LEVELS } from "@/lib/hsk/levels";
+import { LANGUAGES_LINE, LESSONS_LINE, PLAN_LINES, TALK_LINE } from "@/lib/whats-inside";
 
 export const metadata: Metadata = {
   title: "Pricing — try free for 48 hours, no card",
   description:
-    "AlmiChinese Pro — try free for 48 hours, no card. Then $15/month. Cancel anytime. AI feedback on writing, speaking and translation for HSK 3.0, always an estimate. Listening and reading practice are open to every account.",
+    `AlmiChinese Pro — try free for 48 hours, no card. Then $15/month. Cancel anytime. ${LESSONS_LINE}. ${LANGUAGES_LINE}. ${TALK_LINE}.`,
 };
-
-const FEATURES = [
-  "AI feedback on writing, speaking (typed as text) and translation, always an estimate, never an HSK score",
-  "Model answers for every writing, speaking and translation task",
-  // Listed from the level registry so the plan can never advertise a level we do not have.
-  `Every HSK 3.0 level — ${LEVELS.map((l) => l.name).join(", ")}`,
-  "100% original material — never copied from real HSK papers",
-  "Cancel anytime from your account",
-];
 
 export default async function PricingPage({
   searchParams,
@@ -36,10 +27,10 @@ export default async function PricingPage({
         <div className="text-center">
           <h1 className="text-4xl font-semibold text-almi-ink">
             {/* RR-495: a signed-in learner's 48 hours started at sign-up, so the offer is not theirs to take */}
-            {user ? "$15/month unlocks writing, speaking, translation and unlimited AI feedback." : "Try free for 48 hours, no card. Then $15/month."}
+            {user ? "$15/month unlocks every lesson and the AI conversation practice." : "Try free for 48 hours, no card. Then $15/month."}
           </h1>
           <p className="mt-3 text-base text-almi-text-muted">
-            One subscription. Honest AI feedback at every HSK 3.0 level. Cancel anytime.
+            One subscription. {TALK_LINE}. Cancel anytime.
           </p>
         </div>
 
@@ -61,7 +52,7 @@ export default async function PricingPage({
             price="$15"
             period="/month"
             blurb="One subscription. Cancel anytime."
-            features={FEATURES}
+            features={PLAN_LINES}
             plan="monthly"
             isLoggedIn={Boolean(user)}
             billingLive={billingLive}
@@ -107,7 +98,7 @@ function PlanCard({
     >
       {featured && (
         <p className="mb-3 inline-block rounded-md bg-almi-coral px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-almi-ink">
-          Best value
+          One plan
         </p>
       )}
       <h2 className="text-xl font-semibold text-almi-ink">{name}</h2>

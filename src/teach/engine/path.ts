@@ -53,10 +53,14 @@ export function backFromReview(all: Lesson[], lessons: LessonState[], words: Wor
   return null;
 }
 
-/** A learner may open any lesson already done, and new ones only in order from their starting level. */
-export function isOpen(all: Lesson[], start: Cefr, lessons: LessonState[], lesson: Lesson): boolean {
+/** A learner may open any lesson already done, and new ones only in order from their starting level.
+ *  `above`: the test placed the learner above the lessons there are. The review they are offered is open to them, and so is a unit that
+ *  a question they missed in it sends them back to; the other lessons keep their order. */
+export function isOpen(all: Lesson[], start: Cefr, lessons: LessonState[], lesson: Lesson, above = false): boolean {
   const done = new Set(lessons.filter((l) => l.done).map((l) => l.lessonId));
   if (done.has(lesson.id)) return true;
+  if (above && lesson.kind === "review") return true;
+  if (above && all.some((r) => r.kind === "review" && r.exercises.some((e) => e.back?.includes(lesson.id) && lessons.some((l) => l.lessonId === r.id && l.wrong?.includes(e.id))))) return true;
   const path = lessonsFrom(all, start);
   return path.find((l) => !done.has(l.id))?.id === lesson.id || (CEFR.indexOf(lesson.level) < CEFR.indexOf(start));
 }

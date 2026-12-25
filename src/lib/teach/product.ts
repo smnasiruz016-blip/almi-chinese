@@ -67,6 +67,8 @@ export const TARGET_STYLE = { langTag: TEACH.langTag, readingTag: TEACH.readingT
 /** The served lessons. IMPORTED, so the build always ships them with the code. Empty until the verified pack is imported. */
 export const LESSONS = raw as unknown as TeachBundle;
 export const LESSONS_IN = LESSONS.packVersion !== null && LESSONS.lessons.length > 0;
+/** The review lesson that a learner placed above the lessons is offered. */
+export const REVIEW_ID = LESSONS.lessons.find((l) => l.kind === "review")?.id ?? null;
 export const lessonById = (id: string): Lesson | null => LESSONS.lessons.find((l) => l.id === id) ?? null;
 
 const WORDS = new Map<string, Word>(LESSONS.lessons.flatMap((l) => l.words.map((w) => [w.id, w] as const)));

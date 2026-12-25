@@ -69,6 +69,19 @@ async function check(w: World): Promise<string[]> {
     const due = L[0].words.concat(L[1].words).map((x: Mod) => ({ id: x.id, box: 1, dueDay: D, misses: 0 }));
     need("path", nextStep(L, "A1", did("fx-a1-1"), due, D).kind === "REVIEW", "due words are not reviewed first");
     need("path", !isOpen(L, "A1", [], L[1]) && isOpen(L, "A1", [], L[0]) && isOpen(L, "A1", did("fx-a1-1"), L[1]), "lessons open out of order");
+    // the review of Level 1: open to a learner placed above it, locked for everybody else until the units before it are done
+    const real = w.served, rev = real.find((l: Mod) => l.kind === "review"), units = real.filter((l: Mod) => l.kind !== "review"), allUnits = units.map((l: Mod) => ({ lessonId: l.id, done: true, right: 1, total: 1 }));
+    if (rev) {
+      need("path", isOpen(real, "A1", [], rev, true), "a learner placed at Level 2 or 3 cannot open the review they are offered");
+      need("path", !isOpen(real, "A1", [], rev) && !isOpen(real, "A1", allUnits.slice(0, -1), rev, false) && isOpen(real, "A1", allUnits, rev), "the review is open to a learner who was not placed above Level 1, or stays shut after the units");
+      need("path", units.slice(1).every((l: Mod) => !isOpen(real, "A1", [], l, true)), "a placed learner may open every unit, not only the review");
+      const q = rev.exercises.find((e: Mod) => e.back?.length && e.back[0] !== units[0].id), missed = [{ lessonId: rev.id, done: false, right: 0, total: 1, wrong: [q.id] }], unit = real.find((l: Mod) => l.id === q.back[0]);
+      need("path", isOpen(real, "A1", missed, unit, true), "the unit a missed review question sends a placed learner to is locked");
+      need("path", w.product!.REVIEW_ID === rev.id, "the offer leads to another lesson than the review");
+    }
+    const LP = w.files["src/app/(app)/learn/[lesson]/page.tsx"], HP = w.files["src/app/(app)/learn/page.tsx"], UH = w.files["src/teach/ui/Home.tsx"], UP = w.files["src/teach/ui/Placement.tsx"];
+    need("path", /done, lesson, p\.above\)/.test(route) && /done, lesson, p\.above\)/.test(LP) && /isOpen\(all, start, done, l, p\.above\)/.test(HP) && /above: placed !== null && placed > 0/.test(store), "the page, the API or the list does not know that the learner was placed above Level 1");
+    need("path", /\$\{home\}\/\$\{p\.placed\.offer\.id\}/.test(UH) && /\$\{home\}\/\$\{end\.offer\.id\}/.test(UP) && !/post\("profile", \{ start: FIRST/.test(UP), "the offer does not open the review");
     for (const l of w.served) for (const g of l.grammar) need("path", JSON.stringify(w.product!.focusOf(g.id)) === JSON.stringify(g.title), `the next step names ${g.id} in one language only`);
     const rv = { ...L[1], id: "fx-review", order: 3, kind: "review", words: [], grammar: [], exercises: L[0].exercises.map((e: Mod) => ({ ...e, id: `rv-${e.id}`, back: ["fx-a1-1"] })) }, LR = [L[0], L[1], rv], allDid = did("fx-a1-1", "fx-a1-2", "fx-review");
     const missedIt = allDid.map((l) => (l.lessonId === "fx-review" ? { ...l, wrong: ["rv-fx-a1-1-e1"] } : l)), st = (misses: number) => [{ id: "fx-a1-1-w1", box: 0, dueDay: D + 9, misses }], go = nextStep(LR, "A1", missedIt, st(1), D);
@@ -150,11 +163,11 @@ async function check(w: World): Promise<string[]> {
 
   await part("words", [w.words, w.bundle], () => { for (const e of w.words!.checkWords(w.bundle, w.bundle.declared ?? []) as string[]) need("words", false, e); });
 
-  await part("honesty", [w.strings, w.bundle], () => {
+  await part("honesty", [w.strings, w.bundle, w.cap], () => {
     const claim = /\b(teachers?|native[- ]speakers?|humans?|experts?|linguists?|professionals?|professors?|tutors?)\b[^.]{0,40}\b(checked|verified|reviewed|approved|written|made|proofread)\b|\b(checked|verified|reviewed|approved|written|made|proofread)\b[^.]{0,20}\bby\b[^.]{0,25}\b(teachers?|native|humans?|experts?|linguists?|professionals?|professors?|tutors?)\b|(ustad|ahl-e-zaban|mahir\w*)\b[^.]{0,30}\b(check|verify|tasdeeq)|راجعه?ا? (معلم|مدرس|متحدث|خبير)|دققه?ا? (معلم|مدرس|متحدث|خبير)/iu;
     for (const [f, t] of Object.entries(w.files)) if (/\.tsx?$/.test(f) && /^src\/(app|components|teach|lib\/teach)\//.test(f)) { const m = claim.exec(t.replace(/^\s*(\/\/|\*|\/\*).*$/gm, "")); need("honesty", !m, `${f} claims a person checked the lessons: "${m?.[0]}"`); }
     const said = JSON.stringify([w.bundle.lessons, w.bundle.placement, w.bundle.placementPolicy], (k, v) => (k === "provenance" ? undefined : v)), m = claim.exec(said); need("honesty", !m, `the lessons claim a person checked them: "${m?.[0]}"`);
-    for (const [u, t] of Object.entries(w.strings!.STRINGS) as [string, Mod][]) need("honesty", (t.pro.match(/\d+/g) ?? []).join() === "15", `${u}: the note about paid accounts says ${t.pro.match(/\d+/g)}, the price is 15 dollars a month`);
+    for (const [u, t] of Object.entries(w.strings!.STRINGS) as [string, Mod][]) need("honesty", (t.pro.match(/\d+/g) ?? []).join() === `15,${w.cap!.DAILY_TURNS}`, `${u}: the note about paid accounts says ${t.pro.match(/\d+/g)}, the price is 15 dollars a month with ${w.cap!.DAILY_TURNS} messages a day`);
     need("honesty", w.strings!.STRINGS.en.quality === "AI-written, AI-reviewed", "the quality line is not the agreed one");
   });
 
@@ -204,6 +217,11 @@ const PLANTS: [string, string, (w: World) => void][] = [
   ["lessons in file order instead of path order", "path", (w) => { w.path!.nextStep = (all: Mod[]) => ({ kind: "LESSON", lesson: all[0], focus: [] }); }],
   ["weak words do not change the next lesson", "path", (w) => { w.path!.warmUp = () => []; }],
   ["every lesson is open at once", "path", (w) => { w.path!.isOpen = () => true; }],
+  ["a placed learner cannot open the review", "path", (w) => { const f = w.path!.isOpen; w.path!.isOpen = (a: Mod[], s: string, l: Mod[], x: Mod) => f(a, s, l, x); }],
+  ["the review is open to everybody", "path", (w) => { const f = w.path!.isOpen; w.path!.isOpen = (a: Mod[], s: string, l: Mod[], x: Mod, y?: boolean) => x.kind === "review" || f(a, s, l, x, y); }],
+  ["a placed learner may open every unit", "path", (w) => { const f = w.path!.isOpen; w.path!.isOpen = (a: Mod[], s: string, l: Mod[], x: Mod, y?: boolean) => y || f(a, s, l, x, y); }],
+  ["the API does not know who was placed", "path", (w) => src(w, R, "done, lesson, p.above)", "done, lesson)")],
+  ["the offer sends a placed learner to Unit 1 again", "path", (w) => src(w, "src/teach/ui/Placement.tsx", "${home}/${end.offer.id}", "${home}")],
   ["a missed review question leads nowhere", "path", (w) => { const f = w.path!.nextStep; w.path!.nextStep = (a: Mod[], s: string, l: Mod[], ...r: unknown[]) => f(a, s, l.map((x) => ({ ...x, wrong: [] })), ...r); }],
   ["a review question leads to another unit", "path", (w) => { w.served.find((l) => l.kind === "review")!.exercises[0].back = [w.served[0].id]; }],
   ["the answer has no link to the unit", "path", (w) => src(w, R, "back: right ? [] : backTo(e), ", "")],

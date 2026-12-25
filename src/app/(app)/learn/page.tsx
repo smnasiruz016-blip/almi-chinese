@@ -1,7 +1,7 @@
 // The Chinese teacher's home. With no verified pack in, it says lessons are coming; it never shows an invented one.
 import type { Metadata } from "next";
 import { hasPracticeAccess, lockedCopy } from "@/lib/billing/free-access";
-import { LESSONS, LESSONS_IN, TEACH, focusOf } from "@/lib/teach/product";
+import { LESSONS, LESSONS_IN, REVIEW_ID, TEACH, focusOf } from "@/lib/teach/product";
 import { requireTeachUser } from "@/lib/teach/guest";
 import { lessonStates, profileOf, today, wordStates } from "@/lib/teach/store";
 import { byPath, dueWords, isOpen, nextStep } from "@/teach/engine/path";
@@ -22,9 +22,9 @@ export default async function LearnPage() {
       {locked ? <p className="rounded-2xl border border-almi-accent/40 bg-almi-accent/10 px-4 py-4 text-almi-ink">{locked.title}. {locked.line} <a href={locked.href} className="font-semibold text-almi-teal underline">{locked.cta}</a></p> : null}
       <TeachHome
         ui={p.ui} start={p.start} home="/learn" ready={LESSONS_IN} hasPlacement={LESSONS.placement.length > 0}
-        placed={p.placed !== null && p.start === null ? { message: LESSONS.placementPolicy!.results[p.placed], offer: LESSONS.placementPolicy!.offerReview } : null}
+        placed={p.above ? { message: LESSONS.placementPolicy!.results[p.placed!], offer: REVIEW_ID && !locked ? { text: LESSONS.placementPolicy!.offerReview, id: REVIEW_ID } : null } : null}
         next={next} due={dueWords(words, today()).filter((id) => taught.has(id)).length}
-        lessons={[...all].sort(byPath).map((l) => { const d = done.find((x) => x.lessonId === l.id); return { id: l.id, level: l.level, levelName: TEACH.lessonLevelName(l.level), title: l.title, done: !!d?.done, open: !locked && isOpen(all, start, done, l), right: d?.right ?? 0, total: l.exercises.length }; })}
+        lessons={[...all].sort(byPath).map((l) => { const d = done.find((x) => x.lessonId === l.id); return { id: l.id, level: l.level, levelName: TEACH.lessonLevelName(l.level), title: l.title, done: !!d?.done, open: !locked && isOpen(all, start, done, l, p.above), right: d?.right ?? 0, total: l.exercises.length }; })}
       />
     </div>
   );
