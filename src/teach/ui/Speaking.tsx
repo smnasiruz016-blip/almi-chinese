@@ -67,7 +67,7 @@ function One({ t, ui, tc, canHear }: { t: Target; ui: UiLang; tc: TargetStyle; c
         {noMic ? <p>{s.noMic}</p> : null}
         {heard !== null ? (
           <p>{s.heard} <bdi lang={tc.langTag} className={tc.textClass}>{heard}</bdi><br />
-            <span lang={tc.langTag} dir="ltr" className={`${tc.textClass} text-xl`}>{heardMarks(t.text, heard).map((c, i) => c.ok ? <span key={i} className="text-almi-teal">{c.ch}</span> : <del key={i} className="text-almi-coral-deep">{c.ch}</del>)}</span></p>
+            <span lang={tc.langTag} dir="ltr" className={`${tc.textClass} text-xl`}>{heardMarks(t.text, heard, tc.spaced).map((c, i) => c.ok ? <span key={i} className="text-almi-teal">{i && tc.spaced ? " " : ""}{c.ch}</span> : <del key={i} className="text-almi-coral-deep">{i && tc.spaced ? " " : ""}{c.ch}</del>)}</span></p>
         ) : null}
       </div>
     </div>

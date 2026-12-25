@@ -10,6 +10,8 @@ export const WEAK_AT = 2;
 
 export const byPath = (a: Lesson, b: Lesson) => CEFR.indexOf(a.level) - CEFR.indexOf(b.level) || a.order - b.order;
 export const lessonsFrom = (all: Lesson[], start: Cefr) => all.filter((l) => CEFR.indexOf(l.level) >= CEFR.indexOf(start)).sort(byPath);
+/** The starter lesson (order 0): always open, and never the next step by itself. */
+export const isStarter = (l: Lesson) => l.order === 0;
 export const idsOf = (l: Lesson) => [...l.words.map((w) => w.id), ...l.grammar.map((g) => g.id)];
 
 export type Next =
@@ -58,10 +60,10 @@ export function backFromReview(all: Lesson[], lessons: LessonState[], words: Wor
  *  a question they missed in it sends them back to; the other lessons keep their order. */
 export function isOpen(all: Lesson[], start: Cefr, lessons: LessonState[], lesson: Lesson, above = false): boolean {
   const done = new Set(lessons.filter((l) => l.done).map((l) => l.lessonId));
-  if (done.has(lesson.id)) return true;
+  if (done.has(lesson.id) || isStarter(lesson)) return true;
   if (above && lesson.kind === "review") return true;
   if (above && all.some((r) => r.kind === "review" && r.exercises.some((e) => e.back?.includes(lesson.id) && lessons.some((l) => l.lessonId === r.id && l.wrong?.includes(e.id))))) return true;
-  const path = lessonsFrom(all, start);
+  const path = lessonsFrom(all, start).filter((l) => !isStarter(l));
   return path.find((l) => !done.has(l.id))?.id === lesson.id || (CEFR.indexOf(lesson.level) < CEFR.indexOf(start));
 }
 
@@ -69,7 +71,7 @@ export function nextStep(all: Lesson[], start: Cefr, lessons: LessonState[], wor
   const isWord = new Set(all.flatMap((l) => l.words.map((w) => w.id)));
   const due = dueWords(words, today).filter((id) => isWord.has(id)), weak = weakIds(words), done = new Set(lessons.filter((l) => l.done).map((l) => l.lessonId));
   if (due.length >= REVIEW_FIRST_AT) return { kind: "REVIEW", words: due };
-  const path = lessonsFrom(all, start);
+  const path = lessonsFrom(all, start).filter((l) => !isStarter(l));
   const back = backFromReview(all, lessons, words);
   if (back) return { kind: "AGAIN", ...back, missed: true };
   // a grammar point that stays weak sends the learner back to the finished lesson that teaches it

@@ -7,9 +7,9 @@ import { talk, teacherReady } from "@/lib/teach/ai";
 import { LESSONS, REVIEW_ID, TEACH, backTo, clientPlacement, labelOf, lessonById } from "@/lib/teach/product";
 import { teachUser } from "@/lib/teach/guest";
 import { isCefr, isReviewWord, isUi, lessonStates, profileOf, recordExercise, recordResults, saveProfile, wordStates } from "@/lib/teach/store";
-import { markExercise } from "@/teach/engine/mark";
+import { joined, markExercise } from "@/teach/engine/mark";
 import { isOpen, weakIds } from "@/teach/engine/path";
-import { placedCode, placementStep, type PlacementAnswer } from "@/teach/engine/placement";
+import { placedCode, placementStep, starterFor, type PlacementAnswer } from "@/teach/engine/placement";
 import { cleanTurns, talkResults } from "@/teach/engine/talk";
 import type { Lesson } from "@/teach/engine/types";
 
@@ -42,9 +42,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
         .filter((a): a is PlacementAnswer => !!a && typeof a.id === "string" && (a.choice === null || Number.isInteger(a.choice)));
       const s = placementStep(LESSONS.placement, policy, answers);
       if (!s.done) return yes({ done: false, level: TEACH.placementLevelName(s.level), items: s.items.map(clientPlacement) });
-      const start = TEACH.startAfter(s.passed);
+      const start = TEACH.startAfter(s.passed), first = starterFor(LESSONS.placement, policy, answers);
       await saveProfile(user.id, { startLevel: start ?? placedCode(s.passed), placedBy: "TEST" });
-      return yes({ done: true, message: policy.results[s.passed], offer: start || !REVIEW_ID ? null : { text: policy.offerReview, id: REVIEW_ID }, right: s.right, asked: s.asked });
+      return yes({ done: true, message: policy.results[s.passed], offer: start || !REVIEW_ID ? null : { text: policy.offerReview, id: REVIEW_ID }, ...(first ? { starter: { message: first.message, text: first.offer, id: first.lesson } } : {}), right: s.right, asked: s.asked });
     }
 
     // everything below is practice: paid, or the free 48 hours
@@ -64,10 +64,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
     if (action === "exercise") {
       const e = lesson.exercises.find((x) => x.id === b.exercise);
       if (!e) return no(404, "EXERCISE");
-      const right = markExercise(e, b.response);
+      const right = markExercise(e, b.response, TEACH.spaced);
       await recordResults(user.id, e.tests.map((id) => ({ id, right })));
       const p = await recordExercise(user.id, lesson, e.id, right);
-      const answer = e.type === "CHOICE" ? e.options[e.correct] : { text: e.type === "ORDER" ? e.order.map((i) => e.pieces[i].text).join("") : e.accepted[0] };
+      const answer = e.type === "CHOICE" ? e.options[e.correct] : { text: e.type === "ORDER" ? joined(e.order.map((i) => e.pieces[i].text), TEACH.spaced) : e.accepted[0] };
       return yes({ right, answer, heard: e.hear ?? null, why: e.why, back: right ? [] : backTo(e), done: p.done });
     }
 

@@ -51,6 +51,7 @@ export type Exercise = {
 export interface Lesson {
   id: string;
   level: Cefr;
+  /** From 1. Order 0 is a STARTER lesson (letters and sounds): open to everybody, offered, never a step the learner must take. */
   order: number;
   /** A review lesson only practises what earlier lessons taught: it may have no new words and no new grammar. */
   kind?: "review";
@@ -78,6 +79,10 @@ export interface PlacementItem {
   level: string;
   prompt: Explain;
   show?: Target;
+  /** Listening question: only the sound is sent; the text never leaves the server. */
+  hear?: Line[];
+  /** How often each line may be played; left out = as often as the learner likes. */
+  plays?: number;
   options: Option[];
   correct: number;
   provenance: Provenance;
@@ -93,6 +98,9 @@ export interface PlacementPolicy {
   results: Explain[];
   /** The button that offers the first lessons to a learner who was placed above them. */
   offerReview: Explain;
+  /** The question that shows whether the learner can read the script at all. Not answered right: the starter lesson is offered with the
+   *  result, whatever the score. */
+  starter?: { item: string; lesson: string; message: Explain; offer: Explain };
 }
 
 export interface TeachBundle {
@@ -110,6 +118,9 @@ export interface TeachBundle {
 }
 
 export interface TeachConfig {
+  /** true: the taught language puts spaces between its words. Ordering pieces are then joined with a space, a typed answer needs its
+   *  spaces, and speaking is compared word by word. Left out: no spaces, compared sign by sign. */
+  spaced?: boolean;
   /** Database key of the language, e.g. "zh". */
   lang: string;
   /** BCP 47 tag put on every piece of the target language. */

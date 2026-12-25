@@ -3,6 +3,7 @@
 // One exercise. Marked on the server; the answer and the reason come back only after the learner has answered.
 import { useState } from "react";
 import type { Explain, Option, Target, UiLang } from "../engine/types";
+import { joined } from "../engine/mark";
 import { BTN, BTN2, CARD, Choices, Listen, Opt, Say, T, post, type TargetStyle } from "./parts";
 import { STRINGS } from "./strings";
 
@@ -34,7 +35,7 @@ export function ExerciseCard({ lessonId, e, ui, tc, home, onNext }: { lessonId: 
         {e.type === "ORDER" ? (
           <div className="space-y-3">
             <p className="text-sm text-almi-text">{s.tapOrder}</p>
-            <p lang={tc.langTag} dir="ltr" aria-live="polite" className={`${tc.textClass} min-h-[44px] rounded-xl border border-dashed border-almi-ink/30 px-3 py-2 text-xl text-almi-ink`}>{order.map((i) => e.pieces![i].text).join("")}</p>
+            <p lang={tc.langTag} dir="ltr" aria-live="polite" className={`${tc.textClass} min-h-[44px] rounded-xl border border-dashed border-almi-ink/30 px-3 py-2 text-xl text-almi-ink`}>{joined(order.map((i) => e.pieces![i].text), tc.spaced)}</p>
             <div dir="ltr" className="flex flex-wrap gap-2">
               {e.pieces!.map((p, i) => <button key={i} type="button" className={BTN2} disabled={order.includes(i) || !!m} onClick={() => setOrder([...order, i])}><T t={p} tc={tc} ui={ui} /></button>)}
             </div>

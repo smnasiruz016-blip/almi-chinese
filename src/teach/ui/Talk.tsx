@@ -42,7 +42,7 @@ export function Talk({ lessonId, scene, opening, ui, tc, start }: { lessonId: st
           <li key={i} className={CARD}>
             <p className={`text-sm font-semibold ${t.who === "teacher" ? "text-almi-teal" : "text-almi-ink"}`}>{t.who === "teacher" ? s.teacher : s.you}</p>
             <T t={t.t} tc={tc} ui={ui} />
-            {t.meaning ? <p className="text-sm text-almi-text">{t.meaning}</p> : null}
+            {t.meaning && t.meaning !== t.t.text ? <p className="text-sm text-almi-text">{t.meaning}</p> : null}
             {t.fixes?.map((f, k) => (
               <div key={k} className="mt-2 rounded-xl bg-almi-bg-peach px-3 py-2 text-almi-ink">
                 <p>{s.better} <bdi lang={tc.langTag} className={`${tc.textClass} font-semibold`}>{f.better}</bdi></p>
