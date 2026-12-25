@@ -6449,16 +6449,6 @@
    "C:\\Projects\\almi-chinese\\.audio-pieces\\2c64ddb08ab31c19\\00.wav"
   ]
  },
- "3e561fe8b0257a8e": {
-  "file": "3e561fe8b0257a8e.mp3",
-  "voices": [
-   "zh-CN-XiaoxiaoNeural"
-  ],
-  "seconds": 2.2,
-  "pieces": [
-   "C:\\Projects\\almi-chinese\\.audio-pieces\\3e561fe8b0257a8e\\00.wav"
-  ]
- },
  "9d9821039f16653a": {
   "file": "9d9821039f16653a.mp3",
   "voices": [
@@ -8087,6 +8077,16 @@
   "seconds": 0.44,
   "pieces": [
    "C:\\Projects\\almi-chinese\\.audio-pieces\\b7ed1c1d0c24004e\\00.wav"
+  ]
+ },
+ "933d3c4f88d99e56": {
+  "file": "933d3c4f88d99e56.mp3",
+  "voices": [
+   "zh-CN-XiaoxiaoNeural"
+  ],
+  "seconds": 2.19,
+  "pieces": [
+   "C:\\Projects\\almi-chinese\\.audio-pieces\\933d3c4f88d99e56\\00.wav"
   ]
  }
 }

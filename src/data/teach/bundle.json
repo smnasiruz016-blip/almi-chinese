@@ -1,6 +1,6 @@
 {
- "packVersion": "2026-12-23.3",
- "importedAt": "2026-12-24",
+ "packVersion": "2026-12-26.1",
+ "importedAt": "2026-12-26",
  "examLevels": {},
  "placementPolicy": {
   "levels": [
@@ -310,9 +310,9 @@
    "id": "place-hsk2-03",
    "level": "HSK2",
    "prompt": {
-    "en": "Choose the sentence that means 'I came by plane.' (stressing how I came)",
-    "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main hawai jahaz se aaya'. (zor is par ke kaise aaya)",
-    "ar": "اختر الجملة التي تعني «جئتُ بالطائرة». (مع التركيز على وسيلة المجيء)"
+    "en": "Choose the sentence that means 'I came by plane.' (The coming is already over; the sentence stresses how I came.)",
+    "ur-Latn": "Woh jumla chunein jis ka matlab hai 'main hawai jahaz se aaya'. (Aana ho chuka hai; jumla is par zor deta hai ke main kaise aaya.)",
+    "ar": "اختر الجملة التي تعني «جئتُ بالطائرة». (المجيء حدث وانتهى، والجملة تُركّز على وسيلة المجيء.)"
    },
    "options": [
     {
@@ -320,16 +320,16 @@
      "reading": "Wǒ zuò fēijī shì lái de."
     },
     {
-     "text": "我是来坐飞机的。",
-     "reading": "Wǒ shì lái zuò fēijī de."
+     "text": "我是坐来飞机的。",
+     "reading": "Wǒ shì zuò lái fēijī de."
     },
     {
      "text": "我是坐飞机来的。",
      "reading": "Wǒ shì zuò fēijī lái de."
     },
     {
-     "text": "我来是坐飞机的。",
-     "reading": "Wǒ lái shì zuò fēijī de."
+     "text": "我是坐飞机的来。",
+     "reading": "Wǒ shì zuò fēijī de lái."
     }
    ],
    "correct": 2,
@@ -392,30 +392,26 @@
    "id": "place-hsk2-05",
    "level": "HSK2",
    "prompt": {
-    "en": "Choose the word for the gap: 'The door is open.' (a state that continues)",
-    "ur-Latn": "Khaali jagah ke liye lafz chunein: 'darwaza khula hai'. (aisi halat jo jaari hai)",
-    "ar": "اختر الكلمة المناسبة للفراغ: «الباب مفتوح». (حالة مستمرّة)"
-   },
-   "show": {
-    "text": "门开＿＿。",
-    "reading": "Mén kāi ＿＿."
+    "en": "Which sentence describes a state that is still going on now?",
+    "ur-Latn": "Kaun sa jumla aisi halat batata hai jo abhi bhi jaari hai?",
+    "ar": "أيّ جملة تصف حالةً ما زالت مستمرّة الآن؟"
    },
    "options": [
     {
-     "text": "过",
-     "reading": "guo"
+     "text": "他来过我家。",
+     "reading": "Tā láiguo wǒ jiā."
     },
     {
-     "text": "得",
-     "reading": "de"
+     "text": "他昨天来了。",
+     "reading": "Tā zuótiān lái le."
     },
     {
-     "text": "着",
-     "reading": "zhe"
+     "text": "门开着。",
+     "reading": "Mén kāizhe."
     },
     {
-     "text": "是",
-     "reading": "shì"
+     "text": "我明天去学校。",
+     "reading": "Wǒ míngtiān qù xuéxiào."
     }
    ],
    "correct": 2,
@@ -4943,34 +4939,34 @@
       "w-xianzai"
      ],
      "prompt": {
-      "en": "Put the words in order: 'What time is it now?'",
-      "ur-Latn": "Alfaaz ko tarteeb dein: 'abhi kitne baje hain?'",
-      "ar": "رتّب الكلمات: «كم الساعة الآن؟»"
+      "en": "Put the words in order: 'It's three o'clock now.'",
+      "ur-Latn": "Alfaaz ko tarteeb dein: 'abhi teen baje hain.'",
+      "ar": "رتّب الكلمات: «الساعة الآن الثالثة.»"
      },
      "why": {
-      "en": "现在 comes first, then the question 几点.",
-      "ur-Latn": "Pehle 现在, phir sawal 几点.",
-      "ar": "تأتي 现在 أوّلًا، ثم السؤال 几点."
+      "en": "The time word 现在 comes first, then the clock time: 现在三点。",
+      "ur-Latn": "Pehle waqt ka lafz 现在, phir ghari ka waqt: 现在三点。",
+      "ar": "تأتي كلمة الزمن 现在 أوّلًا، ثم الساعة: 现在三点。"
      },
      "type": "ORDER",
      "pieces": [
-      {
-       "text": "现在",
-       "reading": "xiànzài"
-      },
       {
        "text": "点",
        "reading": "diǎn"
       },
       {
-       "text": "几",
-       "reading": "jǐ"
+       "text": "现在",
+       "reading": "xiànzài"
+      },
+      {
+       "text": "三",
+       "reading": "sān"
       }
      ],
      "order": [
-      0,
+      1,
       2,
-      1
+      0
      ]
     },
     {
@@ -5295,34 +5291,34 @@
       "w-jintian"
      ],
      "prompt": {
-      "en": "Put the words in order: 'What's the date today?'",
-      "ur-Latn": "Alfaaz ko tarteeb dein: 'aaj kya tareekh hai?'",
-      "ar": "رتّب الكلمات: «ما تاريخ اليوم؟»"
+      "en": "Put the words in order: 'Today is the 5th.'",
+      "ur-Latn": "Alfaaz ko tarteeb dein: 'aaj paanch tareekh hai.'",
+      "ar": "رتّب الكلمات: «اليوم هو الخامس من الشهر.»"
      },
      "why": {
-      "en": "Time word first, then 几号: 今天几号？",
-      "ur-Latn": "Pehle waqt ka lafz, phir 几号: 今天几号？",
-      "ar": "كلمة الزمن أوّلًا ثم 几号: 今天几号؟"
+      "en": "The time word 今天 comes first, then the date: 今天五号。",
+      "ur-Latn": "Pehle waqt ka lafz 今天, phir tareekh: 今天五号。",
+      "ar": "تأتي كلمة الزمن 今天 أوّلًا، ثم التاريخ: 今天五号。"
      },
      "type": "ORDER",
      "pieces": [
       {
-       "text": "几",
-       "reading": "jǐ"
-      },
-      {
-       "text": "今天",
-       "reading": "jīntiān"
+       "text": "五",
+       "reading": "wǔ"
       },
       {
        "text": "号",
        "reading": "hào"
+      },
+      {
+       "text": "今天",
+       "reading": "jīntiān"
       }
      ],
      "order": [
-      1,
+      2,
       0,
-      2
+      1
      ]
     }
    ],
@@ -13362,9 +13358,9 @@
       "ar": "رتّب الكلمات: «من فضلك، كيف أذهب إلى الجامعة؟»"
      },
      "why": {
-      "en": "请问 first, then 怎么 + 去 + place: 请问怎么去大学？",
-      "ur-Latn": "Pehle 请问, phir 怎么 + 去 + jagah: 请问怎么去大学？",
-      "ar": "请问 أوّلًا، ثم 怎么 + 去 + المكان: 请问怎么去大学؟"
+      "en": "请问， opens the question (it is followed by a comma), then 怎么 + 去 + place: 请问，怎么去大学？",
+      "ur-Latn": "请问， sawal ko shuru karta hai (is ke baad comma aata hai), phir 怎么 + 去 + jagah: 请问，怎么去大学？",
+      "ar": "请问， تفتتح السؤال (وتليها فاصلة)، ثم 怎么 + 去 + المكان: 请问，怎么去大学؟"
      },
      "type": "ORDER",
      "pieces": [
@@ -13377,8 +13373,8 @@
        "reading": "qù dàxué"
       },
       {
-       "text": "请问",
-       "reading": "qǐngwèn"
+       "text": "请问，",
+       "reading": "qǐngwèn,"
       }
      ],
      "order": [
@@ -21136,16 +21132,16 @@
        "audio": "9d9821039f16653a"
       },
       {
-       "text": "下午下课了，他们做什么？",
-       "reading": "Xiàwǔ xiàkè le, tāmen zuò shénme?",
+       "text": "下午下课后，他们做什么？",
+       "reading": "Xiàwǔ xiàkè hòu, tāmen zuò shénme?",
        "gloss": {
-        "en": "When classes finish in the afternoon, what do they do?",
-        "ur-Latn": "Sehpehar ko class khatam ho jaye to woh kya karte hain?",
-        "ar": "حين تنتهي الدروس بعد الظهر، ماذا يفعلان؟"
+        "en": "What do they do after classes finish in the afternoon?",
+        "ur-Latn": "Sehpehar ko class khatam hone ke baad woh kya karte hain?",
+        "ar": "ماذا يفعلان بعد انتهاء الدروس بعد الظهر؟"
        },
        "speaker": "玛丽",
        "voice": "F1",
-       "audio": "3e561fe8b0257a8e"
+       "audio": "933d3c4f88d99e56"
       },
       {
        "text": "我弟弟和同学们在外边玩，还看书。我妹妹喜欢读书。",
@@ -30560,10 +30556,10 @@
    "seconds": 2.57,
    "earCheck": "PASS"
   },
-  "3e561fe8b0257a8e": {
-   "file": "3e561fe8b0257a8e.mp3",
-   "text": "下午下课了，他们做什么？",
-   "seconds": 2.2,
+  "933d3c4f88d99e56": {
+   "file": "933d3c4f88d99e56.mp3",
+   "text": "下午下课后，他们做什么？",
+   "seconds": 2.19,
    "earCheck": "PASS"
   },
   "1316f88a722b779e": {
