@@ -62,7 +62,8 @@ export function validateTeach(b: TeachBundle, cfg: TeachConfig, opts: { needAudi
     for (const l of levels) { const n = b.placement.filter((i) => i.level === l).length; if (n !== pol.perLevel) bad(`placement ${l}: ${n} questions, ${pol.perLevel} needed`); }
   }
   if (b.lessons.length && !b.placement.length) bad("lessons without a placement test");
-  b.placement.forEach((i: PlacementItem) => { const w = `placement ${i.id}`; uniq(i.id, w); if (!levels.includes(i.level)) bad(`${w}: unknown level ${i.level}`); explain(i.prompt, `${w}.prompt`); if (i.show) target(i.show, i.level, `${w}.show`, false); choice(i.options, i.correct, i.level, w, 3); prov(i.provenance, w); });
+  b.placement.forEach((i: PlacementItem) => { const w = `placement ${i.id}`; uniq(i.id, w); if (!levels.includes(i.level)) bad(`${w}: unknown level ${i.level}`); explain(i.prompt, `${w}.prompt`); if (i.show) target(i.show, i.level, `${w}.show`, false); if (i.hear) { if (!i.hear.length) bad(`${w}: nothing to hear`); i.hear.forEach((t, n) => { target(t, i.level, `${w}.hear[${n}]`, true); if (!cfg.voices.includes(t.voice)) bad(`${w}.hear[${n}]: voice "${t.voice}" is not one of ${cfg.voices.join(", ")}`); }); } if (i.plays !== undefined && (!i.hear || !Number.isInteger(i.plays) || i.plays < 1)) bad(`${w}: plays needs a clip and a whole number from 1`); choice(i.options, i.correct, i.level, w, 3); prov(i.provenance, w); });
+  if (pol?.starter) { const s = pol.starter, y = "placement policy.starter"; explain(s.message, `${y}.message`); explain(s.offer, `${y}.offer`); if (!b.placement.some((i) => i.id === s.item)) bad(`${y}: no question "${s.item}"`); if (!b.lessons.some((l) => l.id === s.lesson && l.order === 0)) bad(`${y}: no starter lesson "${s.lesson}"`); }
   // a placement whose keys sit mostly in one place can be passed by guessing it
   for (const l of levels) { const ks = b.placement.filter((i) => i.level === l).map((i) => i.correct); if (ks.length > 1 && new Set(ks).size < 2) bad(`placement ${l}: every key is at the same place`); }
 
@@ -72,7 +73,7 @@ export function validateTeach(b: TeachBundle, cfg: TeachConfig, opts: { needAudi
     const w = `lesson ${l.id}`; uniq(l.id, w); if (/ü/.test(l.id)) bad(`${w}: a lesson id is part of its web address, so no ü`);
     if (l.kind !== undefined && l.kind !== "review") bad(`${w}: unknown kind "${l.kind}"`);
     if (!CEFR.includes(l.level)) { bad(`${w}: unknown level ${l.level}`); continue; }
-    if (!Number.isInteger(l.order) || l.order < 1 || orders.has(`${l.level}${l.order}`)) bad(`${w}: order must be a whole number used once in ${l.level}`); orders.add(`${l.level}${l.order}`);
+    if (!Number.isInteger(l.order) || l.order < 0 || orders.has(`${l.level}${l.order}`)) bad(`${w}: order must be a whole number used once in ${l.level}`); orders.add(`${l.level}${l.order}`);
     explain(l.title, `${w}.title`); explain(l.goal, `${w}.goal`); prov(l.provenance, w);
     for (const k of Object.keys(MIN) as (keyof typeof MIN)[]) if (!Array.isArray(l[k]) || l[k].length < (l.kind === "review" && (k === "words" || k === "grammar") ? 0 : MIN[k])) bad(`${w}: ${l[k]?.length ?? 0} ${k}, at least ${MIN[k]}`);
     (l.words ?? []).forEach((x) => { uniq(x.id, w); taught.add(x.id); target(x, l.level, `${w} word ${x.id}`, true); explain(x.gloss, `${w} word ${x.id}.gloss`); });

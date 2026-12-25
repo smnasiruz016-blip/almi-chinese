@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Explain, Option, Target, UiLang } from "../engine/types";
 import { STRINGS, dirOf } from "./strings";
 
-export type TargetStyle = { langTag: string; readingTag?: string; textClass: string; readingClass: string; /** regex class of the taught script, to mark its words inside an explanation */ script?: string };
+export type TargetStyle = { langTag: string; readingTag?: string; textClass: string; readingClass: string; /** regex class of the taught script, to mark its words inside an explanation */ script?: string; /** the explanation languages where that script can be told apart; left out = all */ scriptIn?: readonly UiLang[]; /** the taught language puts spaces between words */ spaced?: boolean };
 
 export const BTN = "inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full bg-almi-coral px-6 font-semibold text-almi-ink hover:bg-almi-coral-deep disabled:opacity-50";
 export const BTN2 = "inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border border-almi-ink/20 bg-white px-5 font-semibold text-almi-ink hover:border-almi-teal disabled:opacity-50";
@@ -26,17 +26,22 @@ export function T({ t, tc, ui, big = false, gloss = false }: { t: Target; tc: Ta
         {t.reading ? <span lang={tc.readingTag} className={tc.readingClass}>{t.reading}</span> : null}
         <span>{t.text}</span>
       </span>
-      {gloss && t.gloss ? <span className="block text-sm text-almi-text">{t.gloss[ui]}</span> : null}
+      {gloss && t.gloss && t.gloss[ui] !== t.text ? <span className="block text-sm text-almi-text">{t.gloss[ui]}</span> : null}
     </span>
   );
 }
 
-/** Plays one clip. No clip: no button, never a dead one. The label names the sentence so buttons can be told apart by ear. */
-export function Listen({ t, ui }: { t: Pick<Target, "audio"> & { text?: string; reading?: string }; ui: UiLang }) {
-  const ref = useRef<HTMLAudioElement | null>(null);
+/** Plays one clip. No clip: no button, never a dead one. The label names the sentence so buttons can be told apart by ear.
+ *  `plays`: the clip may be started only this often; a start that the browser refused is not counted. */
+export function Listen({ t, ui, plays }: { t: Pick<Target, "audio"> & { text?: string; reading?: string }; ui: UiLang; plays?: number }) {
+  const ref = useRef<HTMLAudioElement | null>(null), [used, setUsed] = useState(0), [on, setOn] = useState(false);
   useEffect(() => () => ref.current?.pause(), []);
   if (!t.audio) return null;
   const play = () => { ref.current ??= new Audio(t.audio); ref.current.currentTime = 0; void ref.current.play().catch(() => {}); };
+  if (plays !== undefined) {
+    const left = plays - used, once = async () => { const a = (ref.current ??= new Audio(t.audio)); a.onended = () => setOn(false); a.currentTime = 0; setOn(true); try { await a.play(); setUsed((n) => n + 1); } catch { setOn(false); } };
+    return <span className="inline-flex items-center gap-2"><button type="button" onClick={() => void once()} disabled={on || left < 1} aria-label={`${STRINGS[ui].listen}: ${t.text ?? ""}`} className={`${BTN2} shrink-0 px-4`}><span aria-hidden>▶</span></button><span role="status" className="text-sm text-almi-text"><bdi>{left}</bdi> {STRINGS[ui].playsLeft}</span></span>;
+  }
   return <button type="button" onClick={play} aria-label={`${STRINGS[ui].listen}: ${t.reading ?? t.text ?? ""}`} className={`${BTN2} shrink-0 px-4`}><span aria-hidden>▶</span></button>;
 }
 
@@ -44,7 +49,7 @@ export const say = (e: Explain, ui: UiLang) => e[ui];
 
 /** An explanation in the learner's language. Words of the taught language inside it get their own lang tag. */
 export function Say({ e, ui, tc }: { e: Explain; ui: UiLang; tc: TargetStyle }) {
-  if (!tc.script) return <>{e[ui]}</>;
+  if (!tc.script || (tc.scriptIn && !tc.scriptIn.includes(ui))) return <>{e[ui]}</>;
   const parts = e[ui].split(new RegExp(`(${tc.script}+)`, "u"));
   return <>{parts.map((x, i) => (i % 2 ? <bdi key={i} lang={tc.langTag} className={tc.textClass}>{x}</bdi> : x))}</>;
 }

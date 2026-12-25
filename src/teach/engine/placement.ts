@@ -26,6 +26,12 @@ export function placementStep(bank: PlacementItem[], policy: PlacementPolicy, an
   return { done: true, passed, right, asked };
 }
 
+/** The starter lesson, when the learner did not answer its question right (the first answer counts, as above). */
+export function starterFor(bank: PlacementItem[], policy: PlacementPolicy, answers: PlacementAnswer[]): PlacementPolicy["starter"] | null {
+  const s = policy.starter, q = s && bank.find((i) => i.id === s.item), a = q && answers.find((x) => x.id === q.id);
+  return s && q && a && a.choice !== q.correct ? s : null;
+}
+
 /** How a placement result is kept in the learner's profile while there are no lessons at that level yet. */
 export const PLACED = "PLACED:";
 export const placedCode = (passed: number) => `${PLACED}${passed}`;

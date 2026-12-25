@@ -20,10 +20,10 @@ export function Review({ words, ui, tc, home }: { words: Word[]; ui: UiLang; tc:
       {w ? (
         <div className={CARD}>
           <div className="flex items-start justify-between gap-3"><T t={open ? w : { text: w.text }} tc={tc} ui={ui} big /><Listen t={w} ui={ui} /></div>
-          <div role="status">{open ? <p className="mt-2 text-lg text-almi-ink">{w.gloss[ui]}</p> : null}</div>
+          <div role="status">{open && w.gloss[ui] !== w.text ? <p className="mt-2 text-lg text-almi-ink">{w.gloss[ui]}</p> : null}</div>
           <div className="mt-4 flex flex-wrap gap-3">
             {open ? <><button type="button" className={BTN} disabled={busy} onClick={() => void answer(true)}>{s.knew}</button><button type="button" className={BTN2} disabled={busy} onClick={() => void answer(false)}>{s.forgot}</button></>
-              : <button type="button" className={BTN} onClick={() => setOpen(true)}>{s.reveal}</button>}
+              : <button type="button" className={BTN} onClick={() => setOpen(true)}>{w.gloss[ui] === w.text ? s.check : s.reveal}</button>}
           </div>
           <p role="alert" className="mt-2 text-sm text-almi-coral-deep">{bad ? s.tryAgain : ""}</p>
         </div>
