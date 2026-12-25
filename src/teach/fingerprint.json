@@ -1,0 +1,22 @@
+{
+ "engine": "b802c103cf4d5b33",
+ "files": {
+  "engine/cap.ts": "a782914ce0c47f848b8edd4843c9ccbf22cb89cebdb985db7b47c1f83bddcab9",
+  "engine/mark.ts": "cadb452659d1bbbe1c5566ce24f15ec70832cb8f3a7420d1557a8e13efafbc2d",
+  "engine/path.ts": "d0032e37c5617b0c22300bc0db806b41ff05bae18ac806e14119d86926f1713d",
+  "engine/placement.ts": "15b4bcb2d9b41cb474e3ec6126015c0b1ee1b65574bfaca32b0ea61eb6de67db",
+  "engine/review.ts": "11038d9a07e1e5cc35cb63670cd7a6e1652e3978736bc709f6ca6ba8733e94ab",
+  "engine/talk.ts": "cce208e5392c3fe622e8b642a6c6a4f271b13a6d2af1c42ff1053c9206f98b6d",
+  "engine/types.ts": "f7dbe1391d371252f199f41b49371846bb9627a3496e50c425d2382f23b78d43",
+  "engine/validate.ts": "81cba2f5374dd45ebca9e99fee813008c6bbb7ed8e064fccfb2d2716f6be53fd",
+  "ui/ExerciseCard.tsx": "1732afe69cb0deabd669ddb7a85f714645b1323f4b53f01a93e20c47370d36f4",
+  "ui/Home.tsx": "07566a131d59ddb4ea59816ed6953a094e6d86a890febe9d1e4c499d1de3ac66",
+  "ui/LessonView.tsx": "c3797c24889c63d97f4e41e64155eff078a34c1cb01211eeac9889d2864eef36",
+  "ui/Placement.tsx": "27c4b417b05769515a1bad3c41178bf4d2a0d082d1d1cff5b078a4a7e4431390",
+  "ui/Review.tsx": "d71d117aa99a150a47a924e1ab9fdf8af51ad5b7703b6929b510e8e813779e84",
+  "ui/Speaking.tsx": "a5e0625d9f00d9436f292fb3e793f378875c58f16813049285cce1a0b91c5d9c",
+  "ui/Talk.tsx": "e6de451bf88cfabbf0f4e10dc839ef43a91ad4a3943e5f32c8c8ac59ababf5af",
+  "ui/parts.tsx": "f185488f028fbe01300852df471bc3cc031a4e88b6dbed91b7d36653f21be8cc",
+  "ui/strings.ts": "11ba62d6b17e18779a694a1c65db0763ebd872b606e516b66113609b68ae8765"
+ }
+}

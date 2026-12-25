@@ -101,5 +101,5 @@ export function clientLesson(l: Lesson): ClientLesson {
     talk: { scene: l.talk.scene, opening: clientTarget(l.talk.opening) },
   };
 }
-export type ClientPlacement = Pick<PlacementItem, "id" | "prompt" | "show" | "options">;
-export const clientPlacement = (i: PlacementItem): ClientPlacement => ({ id: i.id, prompt: i.prompt, show: i.show, options: i.options });
+export type ClientPlacement = Pick<PlacementItem, "id" | "prompt" | "show" | "options" | "plays"> & { hear?: string[] };
+export const clientPlacement = (i: PlacementItem): ClientPlacement => ({ id: i.id, prompt: i.prompt, show: i.show, options: i.options, ...(i.hear ? { hear: i.hear.map((t) => clientTarget(t).audio ?? ""), plays: i.plays } : {}) });
