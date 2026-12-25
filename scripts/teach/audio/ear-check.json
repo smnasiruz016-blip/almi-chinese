@@ -1,5 +1,5 @@
 {
- "packVersion": "2026-12-23.3",
+ "packVersion": "2026-12-26.1",
  "model": "small",
  "rule": "char similarity >= 0.85 per sentence, joined length within 0.35 s; same sound with tone, or the same number in digits (field 'by'); short clips it could not confirm: scripts/audio/near-choice.py; one-syllable clips it could not confirm: scripts/audio/one-syllable.py",
  "clips": {
@@ -10322,18 +10322,18 @@
     }
    ]
   },
-  "3e561fe8b0257a8e": {
+  "933d3c4f88d99e56": {
    "pass": true,
-   "seconds": 2.2,
-   "piecesSeconds": 2.2,
+   "seconds": 2.19,
+   "piecesSeconds": 2.19,
    "lengthOk": true,
    "lines": [
     {
-     "zh": "下午下课了，他们做什么？",
-     "heard": "下午下课了,他们做什么?",
+     "zh": "下午下课后，他们做什么？",
+     "heard": "下午下课后,他们做什么?",
      "score": 1,
      "pass": true,
-     "model": "small"
+     "model": "large-v3"
     }
    ]
   },

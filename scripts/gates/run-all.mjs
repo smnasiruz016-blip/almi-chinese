@@ -32,6 +32,8 @@ const GATES = [
   ["languages with spaces", [tsx, "scripts/teach/word-languages.test.mts"]],
   ["languages with spaces --red", [tsx, "scripts/teach/word-languages.test.mts", "--red"]],
   ["a new lesson needs no code", [tsx, "scripts/teach/unit4.test.mts"]],
+  ["ORDER questions have one answer", [tsx, "scripts/teach/order-check.mts"]],
+  ["ORDER questions --red", [tsx, "scripts/teach/order-check.mts", "--red"]],
   ["webhook product", [tsx, "scripts/gates/webhook-product.test.mts"]],
   ["marking", [tsx, "scripts/tests/marking.test.mts"]],
   ["marking --red", [tsx, "scripts/tests/marking.test.mts", "--red"]],
