@@ -47,11 +47,18 @@ export function Listen({ t, ui, plays }: { t: Pick<Target, "audio"> & { text?: s
 
 export const say = (e: Explain, ui: UiLang) => e[ui];
 
-/** An explanation in the learner's language. Words of the taught language inside it get their own lang tag. */
+/** Full-width sentence marks. An Arabic text has its own (، ؛ ؟), so these always belong to the taught words beside them. */
+const MARKS = "[，。？！、；：…·]";
+/** A number written together with the taught word after it (1st, 12°C). */
+const NUMBER = "(?:[0-9°][0-9.,:/°]*)?";
+
+/** An explanation in the learner's language. Words of the taught language inside it get their own lang tag.
+ *  In a right-to-left explanation a taught sentence is ONE left-to-right piece, marks and numbers included: two pieces with a comma between them
+ *  would stand in the wrong order on the screen. Gate: scripts/gates/rtl-runs.mts. */
 export function Say({ e, ui, tc }: { e: Explain; ui: UiLang; tc: TargetStyle }) {
   if (!tc.script || (tc.scriptIn && !tc.scriptIn.includes(ui))) return <>{e[ui]}</>;
-  const parts = e[ui].split(new RegExp(`(${tc.script}+)`, "u"));
-  return <>{parts.map((x, i) => (i % 2 ? <bdi key={i} lang={tc.langTag} className={tc.textClass}>{x}</bdi> : x))}</>;
+  const rtl = dirOf(ui) === "rtl", parts = e[ui].split(new RegExp(rtl ? `(${MARKS}*(?:${NUMBER}${tc.script}+${MARKS}*)+)` : `(${tc.script}+)`, "u"));
+  return <>{parts.map((x, i) => (i % 2 ? <bdi key={i} dir={rtl ? "ltr" : undefined} lang={tc.langTag} className={tc.textClass}>{x}</bdi> : x))}</>;
 }
 
 /** One answer to choose, or the right answer after marking. */
