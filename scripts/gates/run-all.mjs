@@ -25,6 +25,8 @@ const GATES = [
   ["HSK content --red", [tsx, "scripts/gates/hsk-content-gate.mts", "--red"]],
   ["language teacher", [tsx, "scripts/gates/teach-gate.mts"]],
   ["language teacher --red", [tsx, "scripts/gates/teach-gate.mts", "--red"]],
+  ["taught words inside Arabic", [tsx, "scripts/gates/rtl-runs.mts"]],
+  ["taught words inside Arabic --red", [tsx, "scripts/gates/rtl-runs.mts", "--red"]],
   ["honest offer", [tsx, "scripts/gates/honest-offer.mts"]],
   ["honest offer --red", [tsx, "scripts/gates/honest-offer.mts", "--red"]],
   ["shared engine", ["node", "scripts/gates/engine-fingerprint.mjs"]],

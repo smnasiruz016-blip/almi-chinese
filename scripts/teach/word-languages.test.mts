@@ -55,7 +55,7 @@ function check(w: World): string[] {
   // what the learner reads
   const tc = { langTag: "xx", textClass: "w", readingClass: "r", script: "[A-Za-z]", scriptIn: ["ar"] as const, spaced: true }, show = (ui: "en" | "ur-Latn" | "ar") => html(h(w.T, { t: { text: "tea", gloss: { en: "tea", "ur-Latn": "chai", ar: "شاي" } }, tc, ui, gloss: true }));
   need((show("en").match(/tea/g) ?? []).length === 1 && /chai/.test(show("ur-Latn")) && /شاي/.test(show("ar")), "a word is shown twice where its meaning is the word itself, or a meaning is lost");
-  const line = (ui: "ur-Latn" | "ar") => html(h(w.Say, { e: { en: "", "ur-Latn": "tea yani chai", ar: "كلمة tea" }, ui, tc })); need(!/<bdi/.test(line("ur-Latn")) && /<bdi lang="xx" class="w">tea<\/bdi>/.test(line("ar")), "the taught words are marked in a script they share with the explanation, or not marked in Arabic");
+  const line = (ui: "ur-Latn" | "ar") => html(h(w.Say, { e: { en: "", "ur-Latn": "tea yani chai", ar: "كلمة tea" }, ui, tc })); need(!/<bdi/.test(line("ur-Latn")) && /<bdi dir="ltr" lang="xx" class="w">tea<\/bdi>/.test(line("ar")), "the taught words are marked in a script they share with the explanation, or not marked in Arabic");
   need(/<bdi>2<\/bdi>/.test(html(h(w.Listen, { t: { audio: "a.mp3", text: "1" }, ui: "en", plays: 2 }))) && !/<bdi>/.test(html(h(w.Listen, { t: { audio: "a.mp3", text: "1" }, ui: "en" }))), "the number of plays is not shown, or shown where there is no limit");
   return bad;
 }
